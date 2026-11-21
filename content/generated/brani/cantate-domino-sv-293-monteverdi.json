@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "slug": "cantate-domino-sv-293-monteverdi",
+  "linea": "coro",
+  "rank": "487",
+  "ranks": [
+    "487"
+  ],
+  "titolo": "Cantate Domino (SV 293)",
+  "compositore": {
+    "id": "claudio-monteverdi",
+    "nome": "Claudio Monteverdi",
+    "breve": "Monteverdi",
+    "date": "1567–1643",
+    "nascita": "1567",
+    "morte": 1643,
+    "alias": [
+      "Monteverdi"
+    ]
+  },
+  "generi": [
+    "sacro"
+  ],
+  "lingua": "la",
+  "organico": "SSAATB",
+  "tempo_bpm": [
+    200,
+    352
+  ],
+  "fonte_spartito": "PDMX / MuseScore",
+  "licenza_spartito": "PD",
+  "edizioni_verifica": [
+    {
+      "edizione": "Claudio Monteverdi, Cantate Domino a 6 voci SV 293 (Raccolta Bianchi, Mottetti libro I, 1620), Tutte le opere a cura di G. F. Malipiero",
+      "editore": "Universal Edition (Malipiero)",
+      "anno": 1942,
+      "url": "https://imslp.org/ (PMLASIA00226, Monteverdi_Cantate_Domino_6voci_SV293.pdf)"
+    }
+  ],
+  "testo": {
+    "lingua": "la",
+    "testo": "Cantate Domino canticum novum, cantate Domino omnis terra.\nCantate Domino, et benedicite nomini ejus; annuntiate de die in diem salutare ejus.\nAnnuntiate inter gentes gloriam ejus, in omnibus populis mirabilia ejus.\nCantate Domino canticum novum, quia mirabilia fecit.\nSalvavit sibi dextera ejus, et brachium sanctum ejus.\nJubilate Deo, omnis terra; cantate et exsultate, et psallite.\nPsallite Domino in cithara; in cithara et voce psalmi;\nin tubis ductilibus, et voce tubae corneae.",
+    "fonte": {
+      "sito": "drbo.org",
+      "url": "https://www.drbo.org/lvb/chapter/21095.htm (Sal 95) e /21097.htm (Sal 97)"
+    }
+  },
+  "voci": [
+    {
+      "voce": "S1",
+      "video_id": "UXAPzFi8pMs",
+      "pubblica_dal": "2027-01-28T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 137,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 260,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 437,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 563,
+          "titolo": "IN PAIRS — your part and Alto I"
+        },
+        {
+          "sec": 688,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 811,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 936,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 956
+    },
+    {
+      "voce": "S2",
+      "video_id": "koMvIndh2EY",
+      "pubblica_dal": "2027-01-28T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 137,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 260,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 437,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 563,
+          "titolo": "IN PAIRS — your part and Alto II"
+        },
+        {
+          "sec": 688,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 811,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 936,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 956
+    },
+    {
+      "voce": "A1",
+      "video_id": "okab588FvxU",
+      "pubblica_dal": "2027-01-28T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 137,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 260,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 437,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 563,
+          "titolo": "IN PAIRS — your part and Soprano I"
+        },
+        {
+          "sec": 688,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 811,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 936,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 956
+    },
+    {
+      "voce": "A2",
+      "video_id": "iAhZ-RV4iaM",
+      "pubblica_dal": "2027-01-28T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 135,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 258,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 435,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 561,
+          "titolo": "IN PAIRS — your part and Soprano II"
+        },
+        {
+          "sec": 684,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 807,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 930,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 950
+    },
+    {
+      "voce": "T",
+      "video_id": "ARAiuY6kyHE",
+      "pubblica_dal": "2027-01-28T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 137,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 260,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 437,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 563,
+          "titolo": "IN PAIRS — your part and Basso"
+        },
+        {
+          "sec": 688,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 811,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 936,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 956
+    },
+    {
+      "voce": "B",
+      "video_id": "fD11VQJZCGc",
+      "pubblica_dal": "2027-01-28T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 135,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 258,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 435,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 561,
+          "titolo": "IN PAIRS — your part and Tenore"
+        },
+        {
+          "sec": 684,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 807,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 930,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 950
+    }
+  ],
+  "prima_uscita": "2027-01-28T15:30:00Z"
+}

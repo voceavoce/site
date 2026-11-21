@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE score-partwise  PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
-  <movement-title>Cantate Domino (SV 293)</movement-title>
+  <movement-title>Music21 Fragment</movement-title>
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-10-21</encoding-date>
+      <encoding-date>2026-11-21</encoding-date>
       <software>music21 v.10.5.0</software>
-      <software>MuseScore 3.6.2</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
       <supports element="accidental" type="yes" />
@@ -25,7 +24,7 @@
     <score-part id="P1">
       <part-name>S1</part-name>
       <part-abbreviation>S1</part-abbreviation>
-      <score-instrument id="I5926e8b3c2320d11b88bdffaa963730e">
+      <score-instrument id="Icdf6b3acb1d2db03aaa33b7b307bd915">
         <instrument-name>S1</instrument-name>
         <instrument-abbreviation>S1</instrument-abbreviation>
       </score-instrument>
@@ -33,7 +32,7 @@
     <score-part id="P2">
       <part-name>S2</part-name>
       <part-abbreviation>S2</part-abbreviation>
-      <score-instrument id="Iff0ea1b4b8a474b94aae0efe774dcfd1">
+      <score-instrument id="I033e03d21a74ded7be3abb8263b0eb8c">
         <instrument-name>S2</instrument-name>
         <instrument-abbreviation>S2</instrument-abbreviation>
       </score-instrument>
@@ -41,7 +40,7 @@
     <score-part id="P3">
       <part-name>A1</part-name>
       <part-abbreviation>A1</part-abbreviation>
-      <score-instrument id="I445827d157d92be09f4f20f23489c7cf">
+      <score-instrument id="Ifd465a1c62677b23befee64bfd6b21c5">
         <instrument-name>A1</instrument-name>
         <instrument-abbreviation>A1</instrument-abbreviation>
       </score-instrument>
@@ -49,7 +48,7 @@
     <score-part id="P4">
       <part-name>A2</part-name>
       <part-abbreviation>A2</part-abbreviation>
-      <score-instrument id="Ic5211c1426676c20b184dbbd46bc1abc">
+      <score-instrument id="If24e43e74f3d64a8cfa2c930d9584b7e">
         <instrument-name>A2</instrument-name>
         <instrument-abbreviation>A2</instrument-abbreviation>
       </score-instrument>
@@ -57,7 +56,7 @@
     <score-part id="P5">
       <part-name>T</part-name>
       <part-abbreviation>T</part-abbreviation>
-      <score-instrument id="Iffa84bd105bbd9bf35f2ed0a19075f68">
+      <score-instrument id="Idbc5176b66b77591b930e8772c76ce16">
         <instrument-name>T</instrument-name>
         <instrument-abbreviation>T</instrument-abbreviation>
       </score-instrument>
@@ -65,7 +64,7 @@
     <score-part id="P6">
       <part-name>B</part-name>
       <part-abbreviation>B</part-abbreviation>
-      <score-instrument id="I7de9b767d22f1d35febc3c520dcd014e">
+      <score-instrument id="Ib77e03e1d33f93cfd0d4b056b1481f2d">
         <instrument-name>B</instrument-name>
         <instrument-abbreviation>B</instrument-abbreviation>
       </score-instrument>
@@ -98,16 +97,6 @@
           <line>2</line>
         </clef>
       </attributes>
-      <direction placement="above">
-        <direction-type>
-          <words font-size="17" relative-y="20">Cantate Domino</words>
-        </direction-type>
-      </direction>
-      <direction placement="above">
-        <direction-type>
-          <words default-y="31.39" font-size="9" relative-y="20">Claudio Monteverdi (1567-1643)</words>
-        </direction-type>
-      </direction>
       <direction placement="above">
         <direction-type>
           <metronome parentheses="no">
@@ -1051,14 +1040,18 @@
           <text>jus.</text>
         </lyric>
       </note>
-      <note default-x="184.32" default-y="-10" print-object="no" print-spacing="yes">
+      <note default-x="184.32" default-y="-10">
         <pitch>
           <step>D</step>
           <octave>5</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="start" />
         <type>half</type>
         <stem>down</stem>
+        <notations>
+          <tied type="start" />
+        </notations>
         <lyric default-y="-42.09" name="1" number="1" relative-y="-30">
           <syllabic>begin</syllabic>
           <text>Qui</text>
@@ -1067,14 +1060,18 @@
     </measure>
     <!--========================= Measure 27 =========================-->
     <measure implicit="no" number="27" width="190.08">
-      <note default-x="12.96" default-y="-10" print-object="no" print-spacing="yes">
+      <note default-x="12.96" default-y="-10">
         <pitch>
           <step>D</step>
           <octave>5</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="stop" />
         <type>half</type>
         <stem>down</stem>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note default-x="56.75" default-y="-20">
         <pitch>
@@ -2330,7 +2327,7 @@
     </measure>
     <!--========================= Measure 47 =========================-->
     <measure implicit="no" number="47" width="280.94">
-      <note default-x="19.39" default-y="-5" print-object="no" print-spacing="yes">
+      <note default-x="19.39" default-y="-5">
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -2454,14 +2451,18 @@
           <text>a</text>
         </lyric>
       </note>
-      <note default-x="181.44" default-y="-15" print-object="no" print-spacing="yes">
+      <note default-x="181.44" default-y="-15">
         <pitch>
           <step>C</step>
           <octave>5</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="start" />
         <type>half</type>
         <stem>down</stem>
+        <notations>
+          <tied type="start" />
+        </notations>
         <lyric default-y="-42.09" name="1" number="1" relative-y="-30">
           <syllabic>begin</syllabic>
           <text>mi</text>
@@ -2470,14 +2471,18 @@
     </measure>
     <!--========================= Measure 50 =========================-->
     <measure implicit="no" number="50" width="275.9">
-      <note default-x="16.56" default-y="-15" print-object="no" print-spacing="yes">
+      <note default-x="16.56" default-y="-15">
         <pitch>
           <step>C</step>
           <octave>5</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="stop" />
         <type>half</type>
         <stem>down</stem>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note default-x="73.76" default-y="-20">
         <pitch>
@@ -3554,14 +3559,18 @@
           <text>mi</text>
         </lyric>
       </note>
-      <note default-x="162.19" default-y="-150" print-object="no" print-spacing="yes">
+      <note default-x="162.19" default-y="-150">
         <pitch>
           <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="start" />
         <type>half</type>
         <stem>up</stem>
+        <notations>
+          <tied type="start" />
+        </notations>
         <lyric default-y="-43.63" name="1" number="1" relative-y="-30">
           <syllabic>middle</syllabic>
           <text>ra</text>
@@ -3570,14 +3579,18 @@
     </measure>
     <!--========================= Measure 29 =========================-->
     <measure implicit="no" number="29" width="305.47">
-      <note default-x="13.8" default-y="-150" print-object="no" print-spacing="yes">
+      <note default-x="13.8" default-y="-150">
         <pitch>
           <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="stop" />
         <type>half</type>
         <stem>up</stem>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note default-x="86.23" default-y="-155">
         <pitch>
@@ -4928,14 +4941,18 @@
           <text>a</text>
         </lyric>
       </note>
-      <note default-x="181.44" default-y="-145" print-object="no" print-spacing="yes">
+      <note default-x="181.44" default-y="-145">
         <pitch>
           <step>A</step>
           <octave>4</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="start" />
         <type>half</type>
         <stem>up</stem>
+        <notations>
+          <tied type="start" />
+        </notations>
         <lyric default-y="-40.64" name="1" number="1" relative-y="-30">
           <syllabic>begin</syllabic>
           <text>mi</text>
@@ -4944,14 +4961,18 @@
     </measure>
     <!--========================= Measure 50 =========================-->
     <measure implicit="no" number="50" width="275.9">
-      <note default-x="16.56" default-y="-145" print-object="no" print-spacing="yes">
+      <note default-x="16.56" default-y="-145">
         <pitch>
           <step>A</step>
           <octave>4</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="stop" />
         <type>half</type>
         <stem>up</stem>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note default-x="70.8" default-y="-150">
         <pitch>
@@ -4981,7 +5002,7 @@
     </measure>
     <!--========================= Measure 51 =========================-->
     <measure implicit="no" number="51" width="264.92">
-      <note default-x="17.53" default-y="-155" print-object="no" print-spacing="yes">
+      <note default-x="17.53" default-y="-155">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -8508,13 +8529,17 @@
           <text>ta</text>
         </lyric>
       </note>
-      <note default-x="185.88" default-y="-385" print-object="no" print-spacing="yes">
+      <note default-x="185.88" default-y="-385">
         <pitch>
           <step>A</step>
           <octave>3</octave>
         </pitch>
         <duration>40320</duration>
+        <tie type="start" />
         <type>whole</type>
+        <notations>
+          <tied type="start" />
+        </notations>
         <lyric default-x="3.26" default-y="-43.88" name="1" number="1" relative-y="-30">
           <syllabic>end</syllabic>
           <text>te</text>
@@ -8523,13 +8548,17 @@
     </measure>
     <!--========================= Measure 33 =========================-->
     <measure implicit="no" number="33" width="328.59">
-      <note default-x="13.32" default-y="-385" print-object="no" print-spacing="yes">
+      <note default-x="13.32" default-y="-385">
         <pitch>
           <step>A</step>
           <octave>3</octave>
         </pitch>
         <duration>40320</duration>
+        <tie type="stop" />
         <type>whole</type>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <rest />
@@ -10753,14 +10782,18 @@
           <text>Qui</text>
         </lyric>
       </note>
-      <note default-x="184.32" default-y="-525" print-object="no" print-spacing="yes">
+      <note default-x="184.32" default-y="-525">
         <pitch>
           <step>D</step>
           <octave>3</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="start" />
         <type>half</type>
         <stem>up</stem>
+        <notations>
+          <tied type="start" />
+        </notations>
         <lyric default-x="8.84" default-y="-48.88" name="1" number="1" relative-y="-30">
           <syllabic>end</syllabic>
           <text>a,</text>
@@ -10769,14 +10802,18 @@
     </measure>
     <!--========================= Measure 27 =========================-->
     <measure implicit="no" number="27" width="190.08">
-      <note default-x="12.96" default-y="-525" print-object="no" print-spacing="yes">
+      <note default-x="12.96" default-y="-525">
         <pitch>
           <step>D</step>
           <octave>3</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="stop" />
         <type>half</type>
         <stem>up</stem>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note default-x="53.79" default-y="-510">
         <pitch>
@@ -12147,14 +12184,18 @@
           <text>a</text>
         </lyric>
       </note>
-      <note default-x="233" default-y="-510" print-object="no" print-spacing="yes">
+      <note default-x="233" default-y="-510">
         <pitch>
           <step>G</step>
           <octave>3</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="start" />
         <type>half</type>
         <stem>up</stem>
+        <notations>
+          <tied type="start" />
+        </notations>
         <lyric default-y="-48.88" name="1" number="1" relative-y="-30">
           <syllabic>begin</syllabic>
           <text>qui</text>
@@ -12163,14 +12204,18 @@
     </measure>
     <!--========================= Measure 49 =========================-->
     <measure implicit="no" number="49" width="238.46">
-      <note default-x="16.28" default-y="-510" print-object="no" print-spacing="yes">
+      <note default-x="16.28" default-y="-510">
         <pitch>
           <step>G</step>
           <octave>3</octave>
         </pitch>
         <duration>20160</duration>
+        <tie type="stop" />
         <type>half</type>
         <stem>up</stem>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note default-x="71.33" default-y="-530">
         <pitch>

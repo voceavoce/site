@@ -132,6 +132,14 @@
       "beati-quorum-via-stanford"
     ]
   },
+  "charles-wood-arm": {
+    "id": "charles-wood-arm",
+    "nome": "Charles Wood (arm.)",
+    "breve": "(arm.)",
+    "brani": [
+      "ding-dong-merrily-on-high-arm"
+    ]
+  },
   "claudio-casciolini": {
     "id": "claudio-casciolini",
     "nome": "Claudio Casciolini",
@@ -155,7 +163,8 @@
     ],
     "brani": [
       "adoramus-te-christe-monteverdi",
-      "ave-maria-monteverdi"
+      "ave-maria-monteverdi",
+      "cantate-domino-sv-293-monteverdi"
     ]
   },
   "cristobal-de-morales": {

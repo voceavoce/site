@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generato": "2026-11-19T22:12:59Z",
-  "pipeline": "5b62f026",
-  "impronta": "ff22010be9c1877c",
+  "generato": "2026-11-21T23:37:51Z",
+  "pipeline": "598a81a1",
+  "impronta": "2b7f3355accfe143",
   "brani": [
     {
       "slug": "le-violette-scarlatti",
@@ -716,7 +716,7 @@
       "slug": "o-memoriale-palestrina",
       "linea": "coro",
       "titolo": "O memoriale",
-      "prima_uscita": "2026-11-22T15:30:00Z"
+      "prima_uscita": "2027-01-27T15:30:00Z"
     },
     {
       "slug": "ave-maria-monteverdi",
@@ -845,10 +845,22 @@
       "prima_uscita": "2026-12-30T15:30:00Z"
     },
     {
+      "slug": "cantate-domino-sv-293-monteverdi",
+      "linea": "coro",
+      "titolo": "Cantate Domino (SV 293)",
+      "prima_uscita": "2027-01-28T15:30:00Z"
+    },
+    {
       "slug": "the-coventry-carol",
       "linea": "coro",
       "titolo": "The Coventry Carol",
       "prima_uscita": "2026-11-12T15:30:00Z"
+    },
+    {
+      "slug": "ding-dong-merrily-on-high-arm",
+      "linea": "coro",
+      "titolo": "Ding Dong! merrily on high",
+      "prima_uscita": "2026-11-22T15:30:00Z"
     },
     {
       "slug": "o-magnum-mysterium-beata-virgo-byrd",

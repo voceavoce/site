@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "slug": "ding-dong-merrily-on-high-arm",
+  "linea": "coro",
+  "rank": "489",
+  "ranks": [
+    "489"
+  ],
+  "titolo": "Ding Dong! merrily on high",
+  "compositore": {
+    "id": "charles-wood-arm",
+    "nome": "Charles Wood (arm.)",
+    "breve": "(arm.)"
+  },
+  "generi": [],
+  "lingua": "en",
+  "organico": "SATB",
+  "tonalita": {
+    "tonica": "Bb",
+    "modo": "major"
+  },
+  "tempo_bpm": 152,
+  "fonte_spartito": "PDMX / MuseScore",
+  "licenza_spartito": "CC0",
+  "edizioni_verifica": [
+    {
+      "edizione": "Ding Dong! Merrily on High, arm. Charles Wood (C.W.), testo G. R. Woodward - London: SPCK, [1910]",
+      "editore": "SPCK",
+      "anno": 1910,
+      "url": "https://imslp.org/wiki/Ding_Dong_Merrily_on_High_(Wood,_Charles)"
+    }
+  ],
+  "voci": [
+    {
+      "voce": "S",
+      "video_id": "wwA2LTipeew",
+      "pubblica_dal": "2026-11-22T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 97,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 180,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 300,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 385,
+          "titolo": "IN PAIRS — your part and Alto"
+        },
+        {
+          "sec": 469,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 553,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 638,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 658
+    },
+    {
+      "voce": "A",
+      "video_id": "45kdrYzL33E",
+      "pubblica_dal": "2026-11-22T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 97,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 180,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 300,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 385,
+          "titolo": "IN PAIRS — your part and Soprano"
+        },
+        {
+          "sec": 469,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 553,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 638,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 658
+    },
+    {
+      "voce": "T",
+      "video_id": "SF7ZvLzbMQI",
+      "pubblica_dal": "2026-11-22T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 97,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 180,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 300,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 385,
+          "titolo": "IN PAIRS — your part and Basso"
+        },
+        {
+          "sec": 469,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 553,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 638,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 658
+    },
+    {
+      "voce": "B",
+      "video_id": "7xmt8wBnyK8",
+      "pubblica_dal": "2026-11-22T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 97,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 180,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 300,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 385,
+          "titolo": "IN PAIRS — your part and Tenore"
+        },
+        {
+          "sec": 469,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 553,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 638,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 658
+    }
+  ],
+  "prima_uscita": "2026-11-22T15:30:00Z"
+}

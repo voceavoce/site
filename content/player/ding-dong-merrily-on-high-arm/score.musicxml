@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE score-partwise  PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
-  <movement-title>Ding Dong! merrily on high</movement-title>
+  <movement-title>Music21 Fragment</movement-title>
   <identification>
     <creator type="composer">Music21</creator>
     <encoding>
-      <encoding-date>2026-10-21</encoding-date>
+      <encoding-date>2026-11-20</encoding-date>
       <software>music21 v.10.5.0</software>
-      <software>MuseScore 3.6.2</software>
       <supports element="beam" type="yes" />
       <supports element="stem" type="yes" />
       <supports element="accidental" type="yes" />
@@ -25,11 +24,11 @@
     <score-part id="P1">
       <part-name>S</part-name>
       <part-abbreviation>S</part-abbreviation>
-      <score-instrument id="I83fb154121d45a10c346c4e2de56f430">
+      <score-instrument id="Id1cfbb4e0f78e82ed9d9547bbe3b5241">
         <instrument-name>S</instrument-name>
         <instrument-abbreviation>S</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I83fb154121d45a10c346c4e2de56f430">
+      <midi-instrument id="Id1cfbb4e0f78e82ed9d9547bbe3b5241">
         <midi-channel>1</midi-channel>
         <midi-program>53</midi-program>
       </midi-instrument>
@@ -37,11 +36,11 @@
     <score-part id="P2">
       <part-name>A</part-name>
       <part-abbreviation>A</part-abbreviation>
-      <score-instrument id="Icbab0de77e8b53b63cb4805f633a1417">
+      <score-instrument id="I47077667df83364db33f512f3c22b9b3">
         <instrument-name>A</instrument-name>
         <instrument-abbreviation>A</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Icbab0de77e8b53b63cb4805f633a1417">
+      <midi-instrument id="I47077667df83364db33f512f3c22b9b3">
         <midi-channel>2</midi-channel>
         <midi-program>54</midi-program>
       </midi-instrument>
@@ -49,11 +48,11 @@
     <score-part id="P3">
       <part-name>T</part-name>
       <part-abbreviation>T</part-abbreviation>
-      <score-instrument id="If300f189bb2120c908f93787f2ed987c">
+      <score-instrument id="I03f736f516acb8d5ba17c864bf69f548">
         <instrument-name>T</instrument-name>
         <instrument-abbreviation>T</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="If300f189bb2120c908f93787f2ed987c">
+      <midi-instrument id="I03f736f516acb8d5ba17c864bf69f548">
         <midi-channel>3</midi-channel>
         <midi-program>58</midi-program>
       </midi-instrument>
@@ -61,11 +60,11 @@
     <score-part id="P4">
       <part-name>B</part-name>
       <part-abbreviation>B</part-abbreviation>
-      <score-instrument id="Iecf2f24fbdaffa851064e6ae5daf50b3">
+      <score-instrument id="I75a535c44987464d6e05f77c410596ab">
         <instrument-name>B</instrument-name>
         <instrument-abbreviation>B</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Iecf2f24fbdaffa851064e6ae5daf50b3">
+      <midi-instrument id="I75a535c44987464d6e05f77c410596ab">
         <midi-channel>4</midi-channel>
         <midi-program>59</midi-program>
       </midi-instrument>
@@ -116,7 +115,7 @@
         <stem>up</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>1.Ding</text>
+          <text>Ding</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-20">
@@ -1031,7 +1030,7 @@
         <stem>up</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>2.E'en</text>
+          <text>E'en</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-20">
@@ -1919,7 +1918,7 @@
         <stem>up</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>3.Pray</text>
+          <text>Pray</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-20">
@@ -2839,7 +2838,7 @@
         <stem>up</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>1.Ding</text>
+          <text>Ding</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-297.25">
@@ -3712,7 +3711,7 @@
         <stem>up</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>2.E'en</text>
+          <text>E'en</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-297.25">
@@ -4561,7 +4560,7 @@
         <stem>up</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>3.Pray</text>
+          <text>Pray</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-297.25">
@@ -5444,7 +5443,7 @@
         <stem>down</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>1.Ding</text>
+          <text>Ding</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-551.82">
@@ -6200,7 +6199,7 @@
         <stem>down</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>2.E'en</text>
+          <text>E'en</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-551.82">
@@ -6932,7 +6931,7 @@
         <stem>down</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>3.Pray</text>
+          <text>Pray</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-551.82">
@@ -7698,7 +7697,7 @@
         <stem>down</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>1.Ding</text>
+          <text>Ding</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-838.82">
@@ -8500,7 +8499,7 @@
         <stem>down</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>2.E'en</text>
+          <text>E'en</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-838.82">
@@ -9278,7 +9277,7 @@
         <stem>down</stem>
         <lyric default-y="-40" name="1" number="1" relative-y="-30">
           <syllabic>single</syllabic>
-          <text>3.Pray</text>
+          <text>Pray</text>
         </lyric>
       </note>
       <note default-x="119.15" default-y="-838.82">
