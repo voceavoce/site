@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generato": "2026-11-21T23:37:51Z",
-  "pipeline": "598a81a1",
-  "impronta": "2b7f3355accfe143",
+  "generato": "2026-11-22T16:55:36Z",
+  "pipeline": "82a4226f",
+  "impronta": "52404af15a248ddc",
   "brani": [
     {
       "slug": "le-violette-scarlatti",
@@ -857,7 +857,7 @@
       "prima_uscita": "2026-11-12T15:30:00Z"
     },
     {
-      "slug": "ding-dong-merrily-on-high-arm",
+      "slug": "ding-dong-merrily-on-high-wood",
       "linea": "coro",
       "titolo": "Ding Dong! merrily on high",
       "prima_uscita": "2026-11-22T15:30:00Z"
