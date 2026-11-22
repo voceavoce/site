@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "slug": "come-away-fellow-sailors-dido-and-aeneas-purcell",
+  "linea": "coro",
+  "rank": "479",
+  "ranks": [
+    "479"
+  ],
+  "titolo": "Come away, fellow sailors (Dido and Aeneas)",
+  "compositore": {
+    "id": "henry-purcell",
+    "nome": "Henry Purcell",
+    "breve": "Purcell",
+    "date": "1659–1695",
+    "nascita": "1659",
+    "morte": 1695,
+    "periodo": "barocco"
+  },
+  "generi": [],
+  "lingua": "en",
+  "organico": "SATB",
+  "accompagnamento": "organo",
+  "tonalita": {
+    "tonica": "Bb",
+    "modo": "major"
+  },
+  "tempo_bpm": 152,
+  "fonte_spartito": "PDMX / MuseScore",
+  "licenza_spartito": "CC0",
+  "edizioni_verifica": [
+    {
+      "edizione": "Dido and Aeneas, an opera, riduzione per canto e pianoforte a cura di Edward J. Dent (dal ms. di Tenbury), n. 38-40 «Prelude», «Come away, fellow sailors» (Sailor) e coro",
+      "editore": "Oxford University Press, London",
+      "anno": 1925,
+      "url": "https://archive.org/details/31761058016775"
+    },
+    {
+      "edizione": "The Works of Henry Purcell, vol. III: Dido and Aeneas, partitura a cura di William H. Cummings (Purcell Society), n. 28 Prelude e n. 29 Song and Chorus",
+      "editore": "Novello, Ewer & Co., London (lastra 7590)",
+      "anno": 1889,
+      "url": "https://archive.org/details/imslp-and-aeneas-z626-purcell-henry"
+    }
+  ],
+  "testo": {
+    "lingua": "en",
+    "testo": "Come away, fellow sailors, your anchors be weighing;\nTime and tide will admit no delaying;\nTake a bouzy short leave of your nymphs on the shore,\nAnd silence their mourning with vows of returning,\nBut never intending to visit them more.",
+    "fonte": {
+      "sito": "en.wikisource.org",
+      "url": "https://en.wikisource.org/wiki/Dido_and_Aeneas"
+    }
+  },
+  "voci": [
+    {
+      "voce": "S",
+      "video_id": "QTGBCP3jSE0",
+      "pubblica_dal": "2027-01-29T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 131,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 210,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 379,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 498,
+          "titolo": "IN PAIRS — your part and Alto"
+        },
+        {
+          "sec": 618,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 737,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 856,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 876
+    },
+    {
+      "voce": "A",
+      "video_id": "oDg4HZyTSHY",
+      "pubblica_dal": "2027-01-29T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 131,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 210,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 379,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 498,
+          "titolo": "IN PAIRS — your part and Soprano"
+        },
+        {
+          "sec": 618,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 737,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 856,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 876
+    },
+    {
+      "voce": "T",
+      "video_id": "yVIN8wbX878",
+      "pubblica_dal": "2027-01-29T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 131,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 210,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 379,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 498,
+          "titolo": "IN PAIRS — your part and Basso"
+        },
+        {
+          "sec": 618,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 737,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 856,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 876
+    },
+    {
+      "voce": "B",
+      "video_id": "JEE2fz794QU",
+      "pubblica_dal": "2027-01-29T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 131,
+          "titolo": "RHYTHM READING — the words in rhythm, on one note"
+        },
+        {
+          "sec": 210,
+          "titolo": "SLOW — your part only"
+        },
+        {
+          "sec": 379,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 498,
+          "titolo": "IN PAIRS — your part and Tenore"
+        },
+        {
+          "sec": 618,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 737,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 856,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 876
+    }
+  ],
+  "prima_uscita": "2027-01-29T15:30:00Z"
+}

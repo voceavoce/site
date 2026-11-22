@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generato": "2026-11-22T16:55:36Z",
-  "pipeline": "82a4226f",
-  "impronta": "52404af15a248ddc",
+  "generato": "2026-11-22T20:10:36Z",
+  "pipeline": "2d283653",
+  "impronta": "805b49d38329b003",
   "brani": [
     {
       "slug": "le-violette-scarlatti",
@@ -825,6 +825,12 @@
       "linea": "coro",
       "titolo": "Summer is gone",
       "prima_uscita": "2027-01-21T15:30:00Z"
+    },
+    {
+      "slug": "come-away-fellow-sailors-dido-and-aeneas-purcell",
+      "linea": "coro",
+      "titolo": "Come away, fellow sailors (Dido and Aeneas)",
+      "prima_uscita": "2027-01-29T15:30:00Z"
     },
     {
       "slug": "the-long-day-closes-sullivan",
