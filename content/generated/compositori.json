@@ -94,6 +94,22 @@
       "the-long-day-closes-sullivan"
     ]
   },
+  "camille-saint-saens": {
+    "id": "camille-saint-saens",
+    "nome": "Camille Saint-Saëns",
+    "breve": "Saint-Saëns",
+    "date": "1835–1921",
+    "nascita": "1835",
+    "morte": 1921,
+    "periodo": "romantico",
+    "alias": [
+      "Camille Saint-Saens",
+      "Saint-Saëns"
+    ],
+    "brani": [
+      "ave-verum-corpus-in-e-flat-major-saint-saens"
+    ]
+  },
   "carlo-gesualdo": {
     "id": "carlo-gesualdo",
     "nome": "Carlo Gesualdo",

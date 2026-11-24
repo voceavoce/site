@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "slug": "ave-verum-corpus-in-e-flat-major-saint-saens",
+  "linea": "coro",
+  "rank": "328",
+  "ranks": [
+    "328"
+  ],
+  "titolo": "Ave verum corpus in E-flat major",
+  "compositore": {
+    "id": "camille-saint-saens",
+    "nome": "Camille Saint-Saëns",
+    "breve": "Saint-Saëns",
+    "date": "1835–1921",
+    "nascita": "1835",
+    "morte": 1921,
+    "periodo": "romantico",
+    "alias": [
+      "Camille Saint-Saens",
+      "Saint-Saëns"
+    ]
+  },
+  "generi": [
+    "sacro"
+  ],
+  "lingua": "la",
+  "organico": "SATB",
+  "accompagnamento": "organo",
+  "tonalita": {
+    "tonica": "Eb",
+    "modo": "major"
+  },
+  "tempo_bpm": 100,
+  "fonte_spartito": "PDMX / MuseScore",
+  "licenza_spartito": "PD",
+  "edizioni_verifica": [
+    {
+      "edizione": "Ave verum, pour choeur a quatre voix mixtes (Choral Score, Durand D. & F. 2662bis, Paris ca.1878; scansione IMSLP PMLP85752)",
+      "editore": "Durand, Paris",
+      "anno": 1878,
+      "url": "https://archive.org/details/imslp-verum-in-e-flat-major-saint-sans-camille"
+    }
+  ],
+  "testo": {
+    "lingua": "la",
+    "testo": "Ave verum corpus, natum\nde Maria Virgine,\nvere passum, immolatum\nin cruce pro homine\ncuius latus perforatum\nfluxit aqua et sanguine:\nesto nobis praegustatum\nin mortis examine.\nO Iesu dulcis, O Iesu pie,\nO Iesu, fili Mariae.\nMiserere mei. Amen.\nunda fluxit et sanguine",
+    "fonte": {
+      "sito": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Ave_verum_corpus"
+    }
+  },
+  "voci": [
+    {
+      "voce": "S",
+      "video_id": "i_Qjfo_fbC4",
+      "pubblica_dal": "2027-01-30T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 206,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 400,
+          "titolo": "IN PAIRS — your part and Alto"
+        },
+        {
+          "sec": 594,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 786,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 980,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 1000
+    },
+    {
+      "voce": "A",
+      "video_id": "M-wqGixAlZU",
+      "pubblica_dal": "2027-01-30T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 206,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 400,
+          "titolo": "IN PAIRS — your part and Soprano"
+        },
+        {
+          "sec": 594,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 786,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 980,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 1000
+    },
+    {
+      "voce": "T",
+      "video_id": "TlamtuXcl98",
+      "pubblica_dal": "2027-01-30T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 206,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 400,
+          "titolo": "IN PAIRS — your part and Basso"
+        },
+        {
+          "sec": 594,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 786,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 980,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 1000
+    },
+    {
+      "voce": "B",
+      "video_id": "HFZvimxih1U",
+      "pubblica_dal": "2027-01-30T15:30:00Z",
+      "capitoli": [
+        {
+          "sec": 0,
+          "titolo": "Intro"
+        },
+        {
+          "sec": 12,
+          "titolo": "YOUR PART HIGHLIGHTED — all voices, yours the loudest"
+        },
+        {
+          "sec": 206,
+          "titolo": "FULL TEMPO — your part only"
+        },
+        {
+          "sec": 400,
+          "titolo": "IN PAIRS — your part and Tenore"
+        },
+        {
+          "sec": 594,
+          "titolo": "ALL TOGETHER — the whole piece, all voices"
+        },
+        {
+          "sec": 786,
+          "titolo": "YOUR TURN — the choir with your part barely audible — sing it yourself"
+        },
+        {
+          "sec": 980,
+          "titolo": "End screen"
+        }
+      ],
+      "durata_sec": 1000
+    }
+  ],
+  "prima_uscita": "2027-01-30T15:30:00Z"
+}

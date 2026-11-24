@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generato": "2026-11-22T20:10:36Z",
-  "pipeline": "2d283653",
-  "impronta": "805b49d38329b003",
+  "generato": "2026-11-24T22:48:54Z",
+  "pipeline": "f81d2bdc",
+  "impronta": "4c0bc4f6150736e3",
   "brani": [
     {
       "slug": "le-violette-scarlatti",
@@ -627,6 +627,12 @@
       "linea": "coro",
       "titolo": "Moro lasso al mio duolo",
       "prima_uscita": "2026-11-10T15:30:00Z"
+    },
+    {
+      "slug": "ave-verum-corpus-in-e-flat-major-saint-saens",
+      "linea": "coro",
+      "titolo": "Ave verum corpus in E-flat major",
+      "prima_uscita": "2027-01-30T15:30:00Z"
     },
     {
       "slug": "now-o-now-i-needs-must-part-dowland",
