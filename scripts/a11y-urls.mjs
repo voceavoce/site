@@ -23,6 +23,13 @@ export function sampleUrls(base = "http://localhost:8080", site = "_site") {
   return paths.map((p) => base.replace(/\/$/, "") + p);
 }
 
+// Nel player il pannello di caricamento si chiude in dissolvenza: se axe fotografa in quei 300 ms, il testo semitrasparente
+// risulta a basso contrasto (rosso intermittente, deploy del 28/11). Si analizza la pagina solo a pannello chiuso.
+export function pa11yEntry(url) {
+  if (!new URL(url).pathname.includes("/player/")) return url;
+  return { url, actions: ["wait for element [data-loader].is-done[hidden] to be added"] };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const urls = sampleUrls(process.argv[2], process.argv[3]);
   const config = {
@@ -41,7 +48,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         args: ["--no-sandbox", "--disable-setuid-sandbox"],
       },
     },
-    urls,
+    urls: urls.map(pa11yEntry),
   };
   mkdirSync("node_modules/.cache", { recursive: true });
   writeFileSync("node_modules/.cache/pa11yci.json", JSON.stringify(config, null, 2) + "\n");

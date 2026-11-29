@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { validate } from "../scripts/validate-content.mjs";
-import { sampleUrls } from "../scripts/a11y-urls.mjs";
+import { pa11yEntry, sampleUrls } from "../scripts/a11y-urls.mjs";
 
 const brano = (slug, extra = {}) => ({
   schema: 1, slug, linea: "coro", rank: "1", ranks: ["1"], titolo: "T", generi: [],
@@ -98,4 +98,10 @@ test("curated/_comuni: lingue mancanti, credit e nome file", () => {
   has(run({ "curated/_comuni/amen.yaml": ok.replace("credit: C\n", "") }), /credit\/license/);
   has(run({ "curated/_comuni/altro.yaml": ok }), /diverso dal nome file/);
   has(run({ "curated/_comuni/amen.yaml": "comune: amen\ncredit: C\nlicense: L\nrighe: []\n" }), /nessuna riga/);
+});
+
+
+test("a11y-urls: il player si analizza solo a pannello di caricamento chiuso", () => {
+  assert.equal(pa11yEntry("http://x:1/autori/"), "http://x:1/autori/");
+  for (const u of ["http://x:1/player/brano/", "http://x:1/en/player/brano/"]) assert.match(pa11yEntry(u).actions[0], /data-loader.*hidden/);
 });
