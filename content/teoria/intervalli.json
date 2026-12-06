@@ -1,0 +1,249 @@
+{
+  "id": "intervalli",
+  "ordine": 8,
+  "lingua": "it",
+  "titolo": "Gli intervalli",
+  "sintesi": "Dare un nome alla distanza tra due note, contarla e riconoscerla a orecchio: la base per leggere la propria parte.",
+  "descrizione": "Che cos'è un intervallo, come si conta e come si riconosce: capitolo di teoria musicale per coristi, con ascolti al pianoforte e un quiz.",
+  "durata_lettura_min": 8,
+  "stato_revisione": "bozza",
+  "obiettivi": [
+    "contare e nominare un intervallo, da seconda a ottava;",
+    "distinguere una terza maggiore da una minore;",
+    "capire a orecchio se due note salgono o scendono, e di quanto;",
+    "sapere perché il tritono è un intervallo difficile e come studiarlo."
+  ],
+  "sezioni": [
+    {
+      "id": "cose",
+      "titolo": "Che cos'è un intervallo",
+      "paragrafi": [
+        "Un intervallo è la distanza tra due note. Per sentirlo non serve saper leggere la musica: basta cantare una nota e poi un'altra.",
+        "Quando le due note suonano una dopo l'altra si parla di intervallo melodico; quando suonano insieme, di intervallo armonico. In un coro li usi tutti e due: la tua parte è fatta di intervalli melodici, e insieme alle altre voci formi intervalli armonici."
+      ],
+      "clip": [
+        { "id": "rif-do4", "didascalia": "Una nota sola: il do." },
+        { "id": "mel-su-seconda", "didascalia": "Do e re, una dopo l'altra: due note vicine." }
+      ]
+    },
+    {
+      "id": "contare",
+      "titolo": "Come si contano",
+      "paragrafi": [
+        "Per dare un nome a un intervallo si contano le note, compresa quella di partenza e quella di arrivo. Da do a sol: do, re, mi, fa, sol. Sono cinque note, quindi è una quinta.",
+        "Da do a re le note sono due: una seconda. Da do a mi sono tre: una terza. Si va avanti così fino all'ottava, otto note, dove l'ultima è di nuovo un do, più acuto."
+      ],
+      "clip": [
+        { "id": "mel-su-terza", "didascalia": "Do–mi: una terza." },
+        { "id": "mel-su-quarta", "didascalia": "Do–fa: una quarta." },
+        { "id": "mel-su-quinta", "didascalia": "Do–sol: una quinta." },
+        { "id": "mel-su-ottava", "didascalia": "Do–do: un'ottava. Sembra la stessa nota, ma più acuta." }
+      ],
+      "riquadro": {
+        "titolo": "Per chi vuole di più",
+        "testo": "Il nome conta le note, non i suoni. Per sapere se un intervallo è «maggiore» o «minore» bisogna contare anche i semitoni, cioè i passi più piccoli: da un tasto del pianoforte al tasto vicino, bianco o nero che sia. Quarta, quinta e ottava hanno una sola forma e si dicono «giuste»."
+      }
+    },
+    {
+      "id": "maggiore-minore",
+      "titolo": "Maggiore e minore",
+      "paragrafi": [
+        "Due intervalli con lo stesso nome possono essere diversi. Do–mi e do–mi bemolle sono entrambi terze, ma la prima ha quattro semitoni (terza maggiore) e la seconda ne ha tre (terza minore).",
+        "All'orecchio la terza maggiore suona più luminosa e la minore più scura. Lo stesso vale per la seconda: do–re è una seconda maggiore (un tono, cioè due semitoni), do–re bemolle è una seconda minore (un solo semitono)."
+      ],
+      "clip": [
+        { "id": "mel-su-terza-minore", "didascalia": "Terza minore: più scura." },
+        { "id": "mel-su-terza", "didascalia": "Terza maggiore: più luminosa." },
+        { "id": "mel-su-seconda-minore", "didascalia": "Seconda minore: un semitono, la distanza più piccola." }
+      ],
+      "tabella": {
+        "titolo": "Tutti gli intervalli a partire dal do",
+        "righe": [
+          { "nome": "seconda minore", "semitoni": 1, "esempio": "do–re bemolle" },
+          { "nome": "seconda maggiore", "semitoni": 2, "esempio": "do–re" },
+          { "nome": "terza minore", "semitoni": 3, "esempio": "do–mi bemolle" },
+          { "nome": "terza maggiore", "semitoni": 4, "esempio": "do–mi" },
+          { "nome": "quarta giusta", "semitoni": 5, "esempio": "do–fa" },
+          { "nome": "tritono", "semitoni": 6, "esempio": "do–fa diesis" },
+          { "nome": "quinta giusta", "semitoni": 7, "esempio": "do–sol" },
+          { "nome": "sesta minore", "semitoni": 8, "esempio": "do–la bemolle" },
+          { "nome": "sesta maggiore", "semitoni": 9, "esempio": "do–la" },
+          { "nome": "settima minore", "semitoni": 10, "esempio": "do–si bemolle" },
+          { "nome": "settima maggiore", "semitoni": 11, "esempio": "do–si" },
+          { "nome": "ottava giusta", "semitoni": 12, "esempio": "do–do" }
+        ]
+      }
+    },
+    {
+      "id": "su-giu",
+      "titolo": "Su o giù",
+      "paragrafi": [
+        "L'intervallo ha anche una direzione. Do–sol sale, sol–do scende: la distanza è la stessa, una quinta, ma il verso no.",
+        "Quando leggi la tua parte, la prima cosa da guardare è proprio il verso: la nota che viene dopo sta più in alto o più in basso? Poi quanto: vicina, a un passo, o lontana, con un salto."
+      ],
+      "clip": [
+        { "id": "mel-su-quinta", "didascalia": "Quinta che sale." },
+        { "id": "mel-giu-quinta", "didascalia": "Quinta che scende." }
+      ]
+    },
+    {
+      "id": "insieme",
+      "titolo": "Insieme: l'intervallo armonico",
+      "paragrafi": [
+        "Due note insieme possono suonare ferme, riposate, oppure tese. Ottava e quinta suonano stabili; la terza è dolce, maggiore o minore. Seconde e settime sono più tese, e il tritono è una delle distanze più instabili: chiede di andare a finire da qualche altra parte.",
+        "Non esiste un intervallo bello e uno brutto: la musica vive proprio del passaggio dalla tensione al riposo, e il coro lo fa con le voci una accanto all'altra."
+      ],
+      "clip": [
+        { "id": "arm-ottava", "didascalia": "Ottava insieme: stabile." },
+        { "id": "arm-quinta", "didascalia": "Quinta insieme: stabile, aperta." },
+        { "id": "arm-terza", "didascalia": "Terza maggiore insieme: dolce." },
+        { "id": "arm-tritono", "didascalia": "Tritono insieme: teso." }
+      ]
+    },
+    {
+      "id": "difficili",
+      "titolo": "Gli intervalli difficili in coro",
+      "paragrafi": [
+        "Un salto grande, un tritono o una settima sono più difficili da intonare di una seconda, perché non puoi «camminare» da una nota all'altra: devi saltare. Tre trucchi: canta dentro di te la nota d'arrivo prima di partire; studia il salto piano, con la nota di partenza ben ferma; cerca una nota «ponte», per esempio quella che un'altra voce canta nello stesso momento, per ritrovare l'altezza.",
+        "Il tritono si chiama così perché contiene tre toni interi, sei semitoni. Da fa a si, per esempio: fa-sol, sol-la, la-si."
+      ],
+      "clip": [
+        { "id": "mel-su-tritono", "didascalia": "Tritono che sale: sei semitoni." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nell'Ave verum corpus di Mozart (K. 618) la parte del tenore, alla battuta 32, sale da sol a do diesis. Contando le note è una quarta (sol, la, si, do), ma il do è alterato con un diesis: l'intervallo diventa una quarta eccedente, sei semitoni, un tritono. Un passo breve, ma da cantare con attenzione."
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Prendi una nota di riferimento, con il pianoforte o con la prima clip di questa pagina, e prova a cantare sopra di essa i vari intervalli: prima la terza, poi la quinta, poi l'ottava.",
+        "Quando studi la tua parte dai un nome agli intervalli che incontri: «qui salgo di terza», «qui scendo di quarta». Dopo poco li riconoscerai senza contare.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: tornano da sole dopo uno, tre e sette giorni, finché non le sai."
+      ]
+    }
+  ],
+  "domande": [
+    {
+      "id": "def", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è un intervallo?",
+      "opzioni": ["La distanza tra due note", "La durata di una nota", "La pausa tra due frasi", "Il volume con cui si canta"],
+      "giusta": 0,
+      "spiegazione": "Un intervallo è la distanza tra due note, una dopo l'altra (melodico) o insieme (armonico)."
+    },
+    {
+      "id": "conta-do-sol", "tipo": "scelta", "livello": 1,
+      "testo": "Quante note si contano da do a sol, comprese la prima e l'ultima?",
+      "opzioni": ["3", "4", "5", "6"],
+      "giusta": 2,
+      "spiegazione": "Do, re, mi, fa, sol: cinque note, quindi è una quinta."
+    },
+    {
+      "id": "do-mi", "tipo": "scelta", "livello": 1,
+      "testo": "Do–mi è…",
+      "opzioni": ["una seconda", "una terza", "una quarta", "una quinta"],
+      "giusta": 1,
+      "spiegazione": "Do, re, mi: tre note, quindi una terza."
+    },
+    {
+      "id": "ott-stessa", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: la seconda nota è la stessa nota della prima, ma più acuta. Che intervallo è?",
+      "clip": ["mel-su-ottava"],
+      "opzioni": ["Una seconda", "Una terza", "Una quinta", "Un'ottava"],
+      "giusta": 3,
+      "spiegazione": "È un'ottava: la nota si ripete, otto note dopo. Per questo sembrano «la stessa nota»."
+    },
+    {
+      "id": "verso-giu", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta le due note. La seconda è più acuta o più grave della prima?",
+      "clip": ["mel-giu-quinta"],
+      "opzioni": ["Più acuta: sale", "Più grave: scende"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Scende: è una quinta discendente, da una nota alta a una più bassa."
+    },
+    {
+      "id": "do-fa", "tipo": "scelta", "livello": 2,
+      "testo": "Do–fa è…",
+      "opzioni": ["una terza", "una quarta", "una quinta", "una sesta"],
+      "giusta": 1,
+      "spiegazione": "Do, re, mi, fa: quattro note, quindi una quarta."
+    },
+    {
+      "id": "terza-luminosa", "tipo": "scelta", "livello": 2,
+      "testo": "Quale terza suona più luminosa?",
+      "opzioni": ["La terza maggiore", "La terza minore"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "La maggiore (quattro semitoni) è più luminosa; la minore (tre semitoni) è più scura."
+    },
+    {
+      "id": "semitoni-terza", "tipo": "scelta", "livello": 2,
+      "testo": "Quanti semitoni ha una terza maggiore?",
+      "opzioni": ["2", "3", "4", "5"],
+      "giusta": 2,
+      "spiegazione": "Quattro: do–mi passa per do diesis, re, re diesis, mi. La terza minore ne ha tre."
+    },
+    {
+      "id": "ascolta-quinta", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta: parti da un do e sali. Quale intervallo senti?",
+      "clip": ["mel-su-quinta"],
+      "opzioni": ["Una terza", "Una quarta", "Una quinta", "Una sesta"],
+      "giusta": 2,
+      "spiegazione": "È una quinta: do, re, mi, fa, sol. La quinta suona aperta e stabile."
+    },
+    {
+      "id": "quale-terza-maggiore", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta le due terze, A e poi B. Quale delle due è maggiore?",
+      "clip": ["mel-su-terza-minore", "mel-su-terza"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B: la terza maggiore ha un semitono in più della minore e suona più luminosa."
+    },
+    {
+      "id": "do-si", "tipo": "scelta", "livello": 3,
+      "testo": "Do–si (il si subito sotto il do acuto) è…",
+      "opzioni": ["una sesta", "una settima", "un'ottava", "una quinta"],
+      "giusta": 1,
+      "spiegazione": "Do, re, mi, fa, sol, la, si: sette note, una settima."
+    },
+    {
+      "id": "toni-tritono", "tipo": "scelta", "livello": 3,
+      "testo": "Il tritono è fatto di quanti toni interi?",
+      "opzioni": ["Due", "Tre", "Quattro", "Cinque"],
+      "giusta": 1,
+      "spiegazione": "Tre toni interi, cioè sei semitoni: per questo si chiama «tri-tono»."
+    },
+    {
+      "id": "ave-verum-tritono", "tipo": "scelta", "livello": 3,
+      "testo": "Nell'Ave verum corpus di Mozart il tenore sale da sol a do diesis (battuta 32). Che intervallo è?",
+      "opzioni": ["Una quarta giusta", "Un tritono (quarta eccedente)", "Una quinta giusta", "Una terza maggiore"],
+      "giusta": 1,
+      "spiegazione": "Sol, la, si, do: quattro note, quindi una quarta; con il do diesis diventa eccedente e misura sei semitoni, cioè un tritono."
+    },
+    {
+      "id": "ascolta-tritono", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta: la prima nota è un do, la seconda sale. Che intervallo è?",
+      "clip": ["mel-su-tritono"],
+      "opzioni": ["Una quarta giusta", "Un tritono", "Una quinta giusta", "Una sesta minore"],
+      "giusta": 1,
+      "spiegazione": "È un tritono: sei semitoni, a metà esatta dell'ottava. Suona incerto, né quarta né quinta."
+    },
+    {
+      "id": "piu-teso", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta i due intervalli insieme, A e poi B. Quale suona più teso, più instabile?",
+      "clip": ["arm-tritono", "arm-quinta"],
+      "opzioni": ["A", "B"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "L'A è un tritono, teso. La B è una quinta, stabile e aperta."
+    },
+    {
+      "id": "giu-terza", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta le due note. Salgono o scendono, e di quanto?",
+      "clip": ["mel-giu-terza"],
+      "opzioni": ["Scendono di terza", "Salgono di terza", "Scendono di quinta", "Salgono di quinta"],
+      "giusta": 0,
+      "spiegazione": "Scendono di terza maggiore: da una nota più alta a una più bassa, tre note di distanza."
+    }
+  ]
+}

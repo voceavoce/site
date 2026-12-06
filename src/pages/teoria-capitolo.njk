@@ -1,0 +1,73 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: teoria.capitoli
+  size: 1
+  alias: cap
+---
+<div class="wrap teoria teoria--colonne">
+<article>
+<p class="eyebrow">Teoria · Capitolo {{ cap.ordine }}</p>
+<h1>{{ cap.titolo }}</h1>
+<p class="lead">{{ cap.sintesi }}</p>
+<p class="meta">{{ cap.durata_lettura_min }} minuti di lettura · ascolti al pianoforte · quiz di {{ cap.domande.length }} domande</p>
+{%- if cap.stato_revisione != "pubblicato" %}
+<p class="teoria__bozza" role="note"><strong>Bozza.</strong> Questo capitolo è in prova e non è ancora stato rivisto: la pagina non viene indicizzata.</p>
+{%- endif %}
+
+<nav class="teoria__indice" aria-label="In questa pagina">
+  <ul>
+    {%- for s in cap.sezioni %}<li><a href="#{{ s.id }}">{{ s.titolo }}</a></li>{% endfor %}
+    <li><a href="#quiz">Mettiti alla prova</a></li>
+  </ul>
+</nav>
+
+<section aria-labelledby="obiettivi">
+  <h2 id="obiettivi">Alla fine sai</h2>
+  <ul>{% for o in cap.obiettivi %}<li>{{ o }}</li>{% endfor %}</ul>
+</section>
+
+{%- for s in cap.sezioni %}
+<section id="{{ s.id }}" aria-labelledby="{{ s.id }}-t">
+  <h2 id="{{ s.id }}-t">{{ s.titolo }}</h2>
+  {%- for p in s.paragrafi %}<p>{{ p }}</p>{% endfor %}
+  {%- if s.clip %}
+  <ul class="clip">
+    {%- for c in s.clip %}
+    <li><span>{{ c.didascalia }}</span><audio controls preload="none" src="/teoria/audio/intervalli/{{ c.id }}.mp3" aria-label="{{ c.didascalia }}"></audio></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- if s.riquadro %}<div class="riquadro"><h3>{{ s.riquadro.titolo }}</h3><p>{{ s.riquadro.testo }}</p></div>{% endif %}
+  {%- if s.repertorio %}<div class="riquadro"><h3>{{ s.repertorio.titolo }}</h3><p>{{ s.repertorio.testo }}</p></div>{% endif %}
+  {%- if s.tabella %}
+  <table class="tabella-intervalli">
+    <caption>{{ s.tabella.titolo }}</caption>
+    <thead><tr><th scope="col">Intervallo</th><th scope="col">Semitoni</th><th scope="col">Esempio</th></tr></thead>
+    <tbody>{% for r in s.tabella.righe %}<tr><th scope="row">{{ r.nome }}</th><td>{{ r.semitoni }}</td><td>{{ r.esempio }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {%- endif %}
+</section>
+{%- endfor %}
+
+<section id="quiz" aria-labelledby="quiz-titolo-statico">
+  <div class="gioco" data-gioco-app hidden></div>
+  <div data-gioco-statico>
+    <h2 id="quiz-titolo-statico">Mettiti alla prova</h2>
+    <p>Senza JavaScript il quiz non è interattivo: ecco le domande con le soluzioni.</p>
+    <ol>
+    {%- for d in cap.domande %}
+      <li>{{ d.testo }}
+        {%- if d.clip %}{% for c in d.clip %}<br><audio controls preload="none" src="/teoria/audio/intervalli/{{ c }}.mp3" aria-label="Ascolto {{ loop.index }}"></audio>{% endfor %}{% endif %}
+        <ul>{% for o in d.opzioni %}<li>{{ o }}</li>{% endfor %}</ul>
+        <details><summary>Soluzione</summary><p>{{ d.opzioni[d.giusta] }}. {{ d.spiegazione }}</p></details>
+      </li>
+    {%- endfor %}
+    </ol>
+  </div>
+</section>
+</article>
+<aside class="pannello" data-gioco-pannello aria-labelledby="pannello-titolo"></aside>
+</div>
+<script type="application/json" id="gioco-registro">{{ teoria.registro | jsonSafe | safe }}</script>
+<script type="application/json" id="gioco-dati">{{ { capitolo: cap.id, domande: cap.domande } | jsonSafe | safe }}</script>

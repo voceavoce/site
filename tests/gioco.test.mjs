@@ -1,0 +1,263 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { giornoDa, registraGiorno, descriviScadenza, dataDaGiorno } from "../src/assets/js/gioco/giorni.js";
+import { sbagliata, risolta, dovute, prossima, PASSI } from "../src/assets/js/gioco/ripasso.js";
+import { MEDAGLIE, assegna } from "../src/assets/js/gioco/medaglie.js";
+import { statoVuoto, sanifica, creaArchivio, capitoloVuoto, CHIAVE } from "../src/assets/js/gioco/archivio.js";
+import { Sessione, mulberry32, stelleDa } from "../src/assets/js/gioco/sessione.js";
+import { applicaEsito } from "../src/assets/js/gioco/esito.js";
+import { codiceDa, statoDaCodice, crc16, inBase32, daBase32, ErroreCodice } from "../src/assets/js/gioco/codice.js";
+
+// --- giorni ----------------------------------------------------------------------------------------------
+test("giorni: giorno intero dal calendario locale, stabile attraverso la mezzanotte", () => {
+  assert.equal(giornoDa(new Date(2026, 0, 1, 0, 5)), 0);
+  assert.equal(giornoDa(new Date(2026, 0, 1, 23, 59)), 0);
+  assert.equal(giornoDa(new Date(2026, 0, 2, 0, 0)), 1);
+  assert.equal(giornoDa(new Date(2026, 11, 6)), 339);
+  assert.equal(dataDaGiorno(339).toISOString().slice(0, 10), "2026-12-06");
+});
+test("giorni: la serie e' gentile (un giorno di riposo e' ammesso) e riparte senza perdite drammatiche", () => {
+  let g = registraGiorno(undefined, 10);
+  assert.deepEqual(g, { ultimo: 10, totali: 1, serie: 1 });
+  assert.deepEqual(registraGiorno(g, 10), g); // stesso giorno: niente
+  g = registraGiorno(g, 11); assert.equal(g.serie, 2);
+  g = registraGiorno(g, 13); assert.equal(g.serie, 3, "un giorno di riposo non interrompe");
+  g = registraGiorno(g, 17); assert.deepEqual(g, { ultimo: 17, totali: 4, serie: 1 }, "dopo una pausa lunga riparte, i giorni totali restano");
+  assert.deepEqual(registraGiorno(g, 5), g, "orologio indietro: nessun cambiamento");
+});
+test("giorni: descrizione delle scadenze", () => {
+  assert.deepEqual([0, 1, 5, -1, -3].map((d) => descriviScadenza(10 + d, 10)), ["oggi", "domani", "tra 5 giorni", "ieri", "3 giorni fa"]);
+});
+
+// --- ripasso ---------------------------------------------------------------------------------------------
+test("ripasso: sbagliata -> domani; giusta al ripasso -> 3 giorni, poi 7, poi esce", () => {
+  let c = capitoloVuoto();
+  c = sbagliata(c, "q1", 10);
+  assert.deepEqual(c.ripasso, [{ q: "q1", passo: 0, scade: 11 }]);
+  assert.deepEqual(dovute(c, 10), []);
+  assert.deepEqual(dovute(c, 11), ["q1"]);
+  c = risolta(c, "q1", 11); assert.deepEqual(c.ripasso[0], { q: "q1", passo: 1, scade: 11 + PASSI[1] });
+  c = risolta(c, "q1", 14); assert.deepEqual(c.ripasso[0], { q: "q1", passo: 2, scade: 14 + PASSI[2] });
+  c = risolta(c, "q1", 21); assert.deepEqual(c.ripasso, []);
+  assert.equal(risolta(c, "ignota", 1), c, "domanda non in elenco: nulla");
+});
+test("ripasso: un nuovo errore riparte dal primo passo e non duplica; ordine per scadenza; prossima scadenza", () => {
+  let c = sbagliata(sbagliata(capitoloVuoto(), "b", 5), "a", 5);
+  c = risolta(c, "a", 6);
+  c = sbagliata(c, "a", 7);
+  assert.equal(c.ripasso.filter((r) => r.q === "a").length, 1);
+  assert.deepEqual(c.ripasso.find((r) => r.q === "a"), { q: "a", passo: 0, scade: 8 });
+  assert.deepEqual(dovute(c, 8), ["b", "a"]);
+  assert.equal(prossima(c, 6), 8);
+  assert.equal(prossima(capitoloVuoto(), 6), null);
+});
+
+// --- sessione --------------------------------------------------------------------------------------------
+const domande = (n = 12) => Array.from({ length: n }, (_, i) => ({
+  id: `q${i}`, tipo: i % 2 ? "ascolto" : "scelta", livello: (i % 3) + 1, testo: `d${i}`,
+  opzioni: ["a", "b", "c", "d"], giusta: i % 4, spiegazione: `s${i}`,
+}));
+const giocaTutto = (s, giusta) => {
+  for (let c; (c = s.prossima()); ) {
+    const pos = giusta ? c.ordine.indexOf(c.domanda.giusta) : (c.ordine.indexOf(c.domanda.giusta) + 1) % c.ordine.length;
+    s.rispondi(pos);
+  }
+  return s.risultato;
+};
+test("sessione: 8 domande, nessuna ripetuta, riproducibile col seme", () => {
+  const a = new Sessione(domande(), { rng: mulberry32(7) }), b = new Sessione(domande(), { rng: mulberry32(7) });
+  const ra = giocaTutto(a, true), rb = giocaTutto(b, true);
+  assert.equal(ra.totale, 8);
+  assert.equal(new Set(ra.risposte.map((r) => r.q)).size, 8);
+  assert.deepEqual(ra.risposte.map((r) => r.q), rb.risposte.map((r) => r.q));
+  assert.equal(a.finita, true);
+});
+test("sessione: tutte giuste = 100% e 3 stelle; tutte sbagliate = 0 e nessuna stella; errate elencate", () => {
+  const ok = giocaTutto(new Sessione(domande(), { rng: mulberry32(1) }), true);
+  assert.deepEqual([ok.percento, ok.stelle, ok.errate.length], [100, 3, 0]);
+  const ko = giocaTutto(new Sessione(domande(), { rng: mulberry32(1) }), false);
+  assert.deepEqual([ko.percento, ko.stelle, ko.errate.length], [0, 0, 8]);
+});
+test("sessione: stelle dalle soglie", () => {
+  assert.deepEqual([100, 99, 80, 79, 60, 59, 0].map(stelleDa), [3, 2, 2, 1, 1, 0, 0]);
+});
+test("sessione: adattiva, tre giuste di fila alzano il livello, due errori lo abbassano", () => {
+  const s = new Sessione(domande(18), { n: 9, rng: mulberry32(3) });
+  const livelli = [];
+  for (let i = 0; i < 3; i++) { const c = s.prossima(); livelli.push(c.domanda.livello); s.rispondi(c.ordine.indexOf(c.domanda.giusta)); }
+  assert.deepEqual(livelli, [1, 1, 1]);
+  assert.equal(s.prossima().domanda.livello, 2, "dopo 3 giuste di fila il livello sale");
+  let c = s.corrente;
+  s.rispondi((c.ordine.indexOf(c.domanda.giusta) + 1) % 4);
+  c = s.prossima(); s.rispondi((c.ordine.indexOf(c.domanda.giusta) + 1) % 4);
+  assert.equal(s.prossima().domanda.livello, 1, "dopo 2 errori di fila il livello scende");
+});
+test("sessione: il livello di destinazione manca -> si usa il piu' vicino (piu' facile a parita')", () => {
+  const solo13 = domande(12).filter((d) => d.livello !== 2);
+  const s = new Sessione(solo13, { n: 8, rng: mulberry32(2) });
+  for (let i = 0; i < 3; i++) { const c = s.prossima(); s.rispondi(c.ordine.indexOf(c.domanda.giusta)); }
+  assert.ok([1, 3].includes(s.prossima().domanda.livello));
+});
+test("sessione: le opzioni si rimescolano ma la risposta giusta segue; 'fisse' le lascia come sono", () => {
+  const s = new Sessione(domande(1), { rng: mulberry32(5) });
+  const c = s.prossima();
+  assert.deepEqual([...c.ordine].sort(), [0, 1, 2, 3]);
+  const r = s.rispondi(c.ordine.indexOf(c.domanda.giusta));
+  assert.equal(r.giusta, true); assert.equal(c.ordine[r.posizioneGiusta], c.domanda.giusta);
+  const f = new Sessione([{ ...domande(1)[0], fisse: true }], { rng: mulberry32(5) }).prossima();
+  assert.deepEqual(f.ordine, [0, 1, 2, 3]);
+});
+test("sessione: ripasso = solo gli id dati, nell'ordine dato, senza adattamento", () => {
+  const s = new Sessione(domande(), { ids: ["q5", "q2", "inesistente"] });
+  assert.equal(s.totale, 2);
+  assert.deepEqual([s.prossima().domanda.id], ["q5"]); s.rispondi(0);
+  assert.equal(s.prossima().domanda.id, "q2");
+});
+test("sessione: risposte fuori dalle opzioni o senza domanda sono errori, non risposte", () => {
+  const s = new Sessione(domande());
+  assert.throws(() => s.rispondi(0));
+  s.prossima();
+  assert.throws(() => s.rispondi(9));
+});
+
+// --- esito, medaglie ---------------------------------------------------------------------------------------
+test("esito: quiz perfetto -> stelle, tentativi, medaglie 'primo-passo' e 'tre-stelle'", () => {
+  const r = giocaTutto(new Sessione(domande(), { rng: mulberry32(1) }), true);
+  const { stato, nuove } = applicaEsito(statoVuoto(), "intervalli", r, "quiz", 10);
+  assert.equal(stato.capitoli.intervalli.stelle, 3);
+  assert.equal(stato.capitoli.intervalli.tentativi, 1);
+  assert.deepEqual(stato.giorni, { ultimo: 10, totali: 1, serie: 1 });
+  assert.ok(nuove.includes("primo-passo") && nuove.includes("tre-stelle"));
+  assert.deepEqual(assegna(stato).nuove, [], "idempotente");
+});
+test("esito: gli errori finiscono nel ripasso, il ripasso fatto da' la medaglia e fa avanzare", () => {
+  const r = giocaTutto(new Sessione(domande(), { rng: mulberry32(1) }), false);
+  let { stato } = applicaEsito(statoVuoto(), "intervalli", r, "quiz", 10);
+  assert.equal(stato.capitoli.intervalli.ripasso.length, 8);
+  assert.equal(stato.capitoli.intervalli.stelle, 0);
+  assert.equal(stato.contatori.ascoltoMigliore, 0);
+  const ids = dovute(stato.capitoli.intervalli, 11);
+  assert.equal(ids.length, 8);
+  const rip = giocaTutto(new Sessione(domande(), { ids }), true);
+  const out = applicaEsito(stato, "intervalli", rip, "ripasso", 11);
+  assert.ok(out.nuove.includes("ripasso-fatto"));
+  assert.ok(out.stato.capitoli.intervalli.ripasso.every((x) => x.passo === 1 && x.scade === 14));
+  assert.equal(out.stato.capitoli.intervalli.tentativi, 1, "il ripasso non conta come tentativo");
+});
+test("esito: 'orecchio fino' = 3 domande d'ascolto giuste nello STESSO quiz; il record non scende", () => {
+  const ascolto = Array.from({ length: 6 }, (_, i) => ({ id: `a${i}`, tipo: "ascolto", livello: 1, testo: "", opzioni: ["x", "y"], giusta: 0, spiegazione: "" }));
+  const gioca = (stato, quante, esatte) => {
+    const s = new Sessione(ascolto, { n: quante, rng: mulberry32(9) });
+    for (let c, k = 0; (c = s.prossima()); k++) s.rispondi(k < esatte ? c.ordine.indexOf(0) : c.ordine.indexOf(1));
+    return applicaEsito(stato, "intervalli", s.risultato, "quiz", 1).stato;
+  };
+  let s = gioca(statoVuoto(), 4, 2);
+  assert.equal(s.contatori.ascoltoMigliore, 2); assert.ok(!s.medaglie.includes("orecchio-fino"));
+  s = gioca(s, 4, 3);
+  assert.equal(s.contatori.ascoltoMigliore, 3); assert.ok(s.medaglie.includes("orecchio-fino"));
+  s = gioca(s, 4, 0);
+  assert.equal(s.contatori.ascoltoMigliore, 3, "un quiz peggiore non abbassa il record");
+});
+test("medaglie: ordine = contratto del codice (non si riordina) e costanza a 3 giorni", () => {
+  assert.deepEqual(MEDAGLIE.map((m) => m.id), ["primo-passo", "orecchio-fino", "tre-stelle", "costanza", "ripasso-fatto"]);
+  const s = { ...statoVuoto(), giorni: { ultimo: 5, totali: 3, serie: 1 } };
+  assert.deepEqual(assegna(s).nuove, ["costanza"]);
+});
+
+// --- archivio --------------------------------------------------------------------------------------------
+const memoria = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), m }; };
+test("archivio: salva e rilegge; senza storage lavora in memoria e lo dichiara", () => {
+  const st = memoria();
+  const a = creaArchivio(st);
+  const s = a.carica(); s.medaglie.push("costanza"); a.salva(s);
+  assert.ok(st.m.get(CHIAVE).includes("costanza"));
+  assert.deepEqual(creaArchivio(st).carica().medaglie, ["costanza"]);
+  const senza = creaArchivio(null);
+  assert.equal(senza.persistente, false);
+  senza.salva({ ...statoVuoto(), medaglie: ["costanza"] });
+  assert.deepEqual(senza.carica().medaglie, ["costanza"]);
+});
+test("archivio: dati corrotti o ostili diventano uno stato valido, mai un'eccezione", () => {
+  const st = memoria(); st.setItem(CHIAVE, "{non json");
+  assert.deepEqual(creaArchivio(st).carica(), statoVuoto());
+  const s = sanifica({ medaglie: ["costanza", "<img>", "costanza"], giorni: { ultimo: -5, totali: 9999, serie: "x" }, capitoli: { "Maiusc": {}, ok: { stelle: 99, ripasso: [{ q: "a b", passo: 1, scade: 1 }, { q: "bene", passo: 7, scade: 3 }] }, __proto__: { x: 1 } } });
+  assert.deepEqual(s.medaglie, ["costanza"]);
+  assert.deepEqual(s.giorni, { ultimo: 0, totali: 255, serie: 0 });
+  assert.deepEqual(Object.keys(s.capitoli), ["ok"]);
+  assert.equal(s.capitoli.ok.stelle, 3);
+  assert.deepEqual(s.capitoli.ok.ripasso, [{ q: "bene", passo: 2, scade: 3 }]);
+  assert.deepEqual(sanifica(null), statoVuoto());
+  const piena = { setItem() { throw new Error("quota"); }, getItem() { return null; } };
+  const a = creaArchivio(piena); a.salva(statoVuoto());
+  assert.equal(a.persistente, false);
+});
+
+// --- codice di recupero ----------------------------------------------------------------------------------
+const REG = [{ id: "intervalli", domande: ["q0", "q1", "q2", "q3", "q4", "q5"] }, { id: "ritmo", domande: ["r0", "r1"] }];
+const statoPieno = () => ({
+  ...statoVuoto(), medaglie: ["primo-passo", "tre-stelle", "ripasso-fatto"],
+  giorni: { ultimo: 339, totali: 4, serie: 2 }, contatori: { ascoltoMigliore: 6, ripassiFatti: 2 },
+  capitoli: { intervalli: { stelle: 2, tentativi: 3, migliore: 88, ripasso: [{ q: "q1", passo: 0, scade: 340 }, { q: "q4", passo: 2, scade: 350 }] }, ritmo: { stelle: 1, tentativi: 1, migliore: 60, ripasso: [] } },
+});
+test("codice: base32 e CRC16 (valore noto: '123456789' = 0x29B1)", () => {
+  assert.equal(crc16(new TextEncoder().encode("123456789")), 0x29b1);
+  for (const n of [1, 2, 3, 5, 11, 40]) {
+    const b = Uint8Array.from({ length: n }, (_, i) => (i * 37 + 11) & 255);
+    assert.deepEqual([...daBase32(inBase32(b))], [...b]);
+  }
+});
+test("codice: andata e ritorno identici, anche vuoto e con registro piu' grande", () => {
+  const s = statoPieno();
+  assert.deepEqual(statoDaCodice(codiceDa(s, REG), REG), s);
+  assert.deepEqual(statoDaCodice(codiceDa(statoVuoto(), REG), REG), statoVuoto());
+  const piuGrande = [...REG, { id: "nuovo", domande: ["n0"] }];
+  assert.deepEqual(statoDaCodice(codiceDa(s, REG), piuGrande), s, "capitoli aggiunti in fondo non rompono i codici vecchi");
+});
+test("codice: lunghezza e formato (misura per il piano dell'app)", () => {
+  const c = codiceDa(statoPieno(), REG);
+  assert.match(c, /^([0-9A-Z]{4}-)*[0-9A-Z]{1,4}$/);
+  assert.ok(!/[ILOU]/.test(c));
+  assert.ok(c.replace(/-/g, "").length <= 64, `codice troppo lungo: ${c.length}`);
+  assert.ok(codiceDa(statoVuoto(), REG).replace(/-/g, "").length <= 24);
+});
+test("codice: tollera minuscole, spazi, O/0 e I/L/1; rifiuta un errore di battitura", () => {
+  const s = statoPieno(), c = codiceDa(s, REG);
+  assert.deepEqual(statoDaCodice(c.toLowerCase().replace(/-/g, "  "), REG), s);
+  const rotto = c.replace(/^(.)/, (m) => (m === "7" ? "8" : "7"));
+  assert.throws(() => statoDaCodice(rotto, REG), (e) => e instanceof ErroreCodice && ["controllo", "versione"].includes(e.motivo));
+  assert.throws(() => statoDaCodice("ABC", REG), ErroreCodice);
+  assert.throws(() => statoDaCodice("????-????-????-????", REG), (e) => e.motivo === "carattere");
+  assert.throws(() => statoDaCodice("", REG), ErroreCodice);
+});
+test("codice: un codice con id di domande sconosciuti non genera ripassi fantasma", () => {
+  const c = codiceDa(statoPieno(), REG);
+  const ridotto = [{ id: "intervalli", domande: ["q0"] }, REG[1]];
+  const s = statoDaCodice(c, ridotto);
+  assert.deepEqual(s.capitoli.intervalli.ripasso, []);
+});
+
+// --- contenuto: il capitolo vero e la validazione -----------------------------------------------------------
+import { caricaTeoria, problemiCapitolo } from "../src/_lib/teoria.js";
+import { readFileSync } from "node:fs";
+const radice = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+test("teoria: il capitolo spedito e' valido (clip esistenti, risposte dentro le opzioni, tutti e tre i livelli)", () => {
+  const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
+  assert.ok(t.capitoli.length >= 1);
+  const c = t.capitoli.find((x) => x.id === "intervalli");
+  assert.equal(c.stato_revisione, "bozza", "finche' non lo rivede l'utente resta bozza (e noindex)");
+  assert.deepEqual(t.registro[0].domande, c.domande.map((d) => d.id));
+  assert.ok(c.domande.filter((d) => d.tipo === "ascolto").length >= 5);
+});
+test("teoria: la validazione scova i difetti", () => {
+  const base = JSON.parse(readFileSync(new URL("../content/teoria/intervalli.json", import.meta.url), "utf8"));
+  assert.deepEqual(problemiCapitolo(base), []);
+  const rotto = structuredClone(base);
+  rotto.domande[0].giusta = 9;
+  rotto.domande[1].id = rotto.domande[2].id;
+  rotto.domande[3].clip = ["non-esiste"];
+  rotto.stato_revisione = "boh";
+  const p = problemiCapitolo(rotto, (id) => id !== "non-esiste");
+  assert.ok(p.some((x) => x.includes("fuori dalle opzioni")) && p.some((x) => x.includes("doppio")) && p.some((x) => x.includes("inesistente")) && p.some((x) => x.includes("stato_revisione")));
+  const corto = { ...base, domande: base.domande.slice(0, 3) };
+  assert.ok(problemiCapitolo(corto).some((x) => x.includes("almeno 8")));
+});

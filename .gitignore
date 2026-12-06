@@ -6,6 +6,9 @@ _site/
 *.mp3
 # eccezione dichiarata: i campioni degli strumenti del player (GeneralUser GS, docs/midi-player.md), non sono stem
 !src/assets/strumenti/*.mp3
+# eccezione dichiarata (T-1182, da confermare): le clip al pianoforte della TEORIA (src/static/teoria/audio, ~470 KB in tutto), generate
+# da AIVideoCreator con `job_teoria_audio` e servite da qui; non sono stem dei brani
+!src/static/teoria/audio/**/*.mp3
 *.wav
 *.flac
 *.ogg

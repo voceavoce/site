@@ -15,10 +15,12 @@
 <meta name="robots" content="noindex, follow">
 {%- endif %}
 <link rel="canonical" href="{{ canonical }}">
+{%- if not soloLingua %}
 {%- for alt in routeSection | altUrls(routeSlug) %}
 <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url | absUrl }}">
 {%- endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ (site.defaultLang | routeUrl(routeSection, routeSlug)) | absUrl }}">
+{%- endif %}
 <meta name="theme-color" content="#fbf9f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121a2c" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -48,6 +50,9 @@
 {%- if routeSection == "study" %}
 <link rel="stylesheet" href="/assets/css/study.css">
 {%- endif %}
+{%- if routeSection == "theory" %}
+<link rel="stylesheet" href="/assets/css/gioco.css">
+{%- endif %}
 <script>try{var t=localStorage.getItem("vav_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/sw-register.js" defer></script>
@@ -57,6 +62,9 @@
 {%- if routeSection == "study" %}
 <script src="/assets/js/player.js" defer></script>
 <script type="module" src="/assets/js/study/app.js"></script>
+{%- endif %}
+{%- if routeSection == "theory" %}
+<script type="module" src="/assets/js/gioco/gioco.js"></script>
 {%- endif %}
 {%- if routeSection == "search" %}
 <script src="/assets/js/search.js" defer></script>
@@ -90,7 +98,7 @@
       </ul>
     </nav>
     <div class="header-tools">
-      {% include "components/lang-switch.njk" %}
+      {%- if not soloLingua %}{% include "components/lang-switch.njk" %}{% endif %}
       <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" hidden>
         <span class="ico" aria-hidden="true"></span><span class="lbl">{{ 'theme.toggle' | t(lang) }}</span>
       </button>

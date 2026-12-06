@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Teoria musicale
+description: "Capitoli brevi di teoria musicale per coristi, con ascolti al pianoforte, un quiz e il ripasso dei punti più difficili."
+lang: it
+routeSection: theory
+soloLingua: true
+noindex: true
+permalink: /teoria/index.html
+---
+<div class="wrap teoria teoria--colonne">
+<div>
+<p class="eyebrow">Voce a Voce · Teoria</p>
+<h1>Teoria musicale per cantare meglio</h1>
+<p class="lead">Capitoli brevi, con ascolti al pianoforte e un quiz alla fine. Ogni argomento serve a leggere meglio la propria parte.</p>
+<p class="teoria__bozza" role="note">Sezione in prova: i contenuti sono bozze e la pagina non è ancora indicizzata.</p>
+
+<div class="gioco__ripasso" data-gioco-ripasso hidden></div>
+
+<h2>I capitoli</h2>
+<ul class="teoria-schede">
+{%- for cap in teoria.capitoli %}
+  <li class="scheda-capitolo" data-gioco-scheda="{{ cap.id }}">
+    <p class="eyebrow">Capitolo {{ cap.ordine }}</p>
+    <h3><a href="{{ ('/teoria/' ~ cap.id ~ '/') }}">{{ cap.titolo }}</a></h3>
+    <p>{{ cap.sintesi }}</p>
+    <p class="meta">{{ cap.durata_lettura_min }} minuti · {{ cap.domande.length }} domande</p>
+    <p data-gioco-stato class="meta"></p>
+  </li>
+{%- endfor %}
+</ul>
+<noscript><p>Per salvare le stelle e i ripassi serve JavaScript. I capitoli si leggono lo stesso.</p></noscript>
+</div>
+<aside class="pannello" data-gioco-pannello aria-labelledby="pannello-titolo"></aside>
+</div>
+<script type="application/json" id="gioco-registro">{{ teoria.registro | jsonSafe | safe }}</script>

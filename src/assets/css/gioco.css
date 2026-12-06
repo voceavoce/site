@@ -1,0 +1,88 @@
+/* Teoria e quiz (/teoria/): si appoggia ai token di main.css (stessi colori, tema chiaro/scuro, focus). */
+@layer components {
+  .teoria { padding-block: var(--space-6) var(--space-7); display: grid; gap: var(--space-6); }
+  @media (min-width: 62rem) { .teoria--colonne { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; } }
+  .teoria article { max-width: var(--measure); }
+  .teoria h1 { font-size: var(--step-3); margin-bottom: var(--space-3); }
+  .teoria h2 { font-size: var(--step-2); margin: var(--space-6) 0 var(--space-3); }
+  .teoria h3 { font-size: var(--step-1); margin: var(--space-4) 0 var(--space-2); }
+  .teoria p, .teoria ul, .teoria ol { margin-top: var(--space-3); }
+  .teoria .eyebrow { color: var(--muted); font-size: var(--step--1); text-transform: uppercase; letter-spacing: .06em; }
+  .teoria .lead { font-size: var(--step-1); }
+  .teoria .meta { color: var(--muted); font-size: var(--step--1); }
+  .teoria__bozza { border: 2px dashed var(--accent); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); background: var(--surface-2); }
+  .teoria__indice ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding: 0; list-style: none; }
+  .teoria__indice a { display: inline-block; min-height: var(--tap); line-height: var(--tap); }
+
+  .riquadro { border-left: 4px solid var(--accent-fill); background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin-top: var(--space-4); }
+  .riquadro h3 { margin-top: 0; }
+
+  .clip { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+  .clip li { display: grid; gap: var(--space-1); }
+  .clip audio, .gioco__ascolto audio { width: 100%; max-width: 28rem; }
+
+  .tabella-intervalli { width: 100%; border-collapse: collapse; margin-top: var(--space-3); font-size: var(--step--1); }
+  .tabella-intervalli caption { text-align: left; font-weight: 700; padding-bottom: var(--space-2); }
+  .tabella-intervalli th, .tabella-intervalli td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+  .tabella-intervalli td:nth-child(2) { font-variant-numeric: tabular-nums; }
+
+  /* il quiz */
+  .gioco { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-5); margin-top: var(--space-4); }
+  .gioco[hidden] { display: none; }
+  .gioco h2 { margin-top: 0; }
+  .gioco__domanda { font-size: var(--step-2); }
+  .gioco__prog { color: var(--muted); font-size: var(--step--1); }
+  .gioco progress { width: 100%; height: .6rem; accent-color: var(--accent); margin: var(--space-2) 0 var(--space-4); }
+  .gioco__riga { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-4); }
+  .gioco__nota { color: var(--muted); font-size: var(--step--1); }
+  .gioco__ascolti { display: grid; gap: var(--space-3); margin-block: var(--space-4); }
+  .gioco__ascolto { margin: 0; }
+  .gioco__ascolto figcaption { font-weight: 700; margin-bottom: var(--space-1); }
+  .gioco__opzioni { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+  .opzione {
+    display: flex; gap: var(--space-3); align-items: center; text-align: left; width: 100%;
+    min-height: var(--tap); padding: var(--space-3) var(--space-4);
+    background: var(--bg); color: var(--text); border: 2px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
+  }
+  .opzione:hover:not([aria-disabled="true"]) { border-color: var(--accent); }
+  .opzione__segno { display: inline-block; min-width: 1.25rem; font-weight: 700; }
+  .opzione[aria-disabled="true"] { cursor: default; }
+  .opzione--giusta { border-color: #1b6b3a; background: color-mix(in srgb, #1b6b3a 14%, var(--bg)); font-weight: 700; }
+  .opzione--errata { border-color: #a12626; background: color-mix(in srgb, #a12626 12%, var(--bg)); }
+  .gioco__feedback { margin-top: var(--space-4); min-height: 1.5em; }
+  .gioco__feedback--ok, .gioco__feedback--no { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); border-left: 4px solid; background: var(--surface-2); }
+  .gioco__feedback--ok { border-color: #1b6b3a; }
+  .gioco__feedback--no { border-color: #a12626; }
+  .gioco #quiz-avanti { margin-top: var(--space-4); }
+
+  .stelle { color: var(--accent); letter-spacing: .15em; font-size: 1.25em; }
+  .stelle--grandi { font-size: var(--step-4); }
+  .gioco__stelle { margin-block: var(--space-3); }
+  .gioco__nuove { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--surface-2); border: 2px solid var(--accent-fill); }
+  .gioco__nuove ul { padding-left: var(--space-4); list-style: none; }
+  .gioco__avviso { border: 2px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-3); }
+  .gioco__badge { color: var(--accent); }
+
+  /* pannello progressi */
+  .pannello { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-5); }
+  .pannello h2 { margin-top: 0; font-size: var(--step-1); }
+  .pannello h3 { font-size: var(--step-0); font-family: var(--font-sans); }
+  .medagliere { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
+  .medaglia { display: flex; gap: var(--space-3); align-items: baseline; color: var(--muted); }
+  .medaglia--presa { color: var(--text); }
+  .medaglia--presa .medaglia__segno { color: var(--accent); }
+  .gioco__codice { flex: 1 1 12rem; min-height: var(--tap); padding: var(--space-2) var(--space-3); border: 2px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); font-family: ui-monospace, Consolas, monospace; letter-spacing: .06em; }
+
+  /* indice */
+  .teoria-schede { list-style: none; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+  .scheda-capitolo { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4) var(--space-5); box-shadow: var(--shadow); }
+  .scheda-capitolo h3 { margin-top: 0; }
+  .gioco__ripasso { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius); background: var(--surface-2); }
+  .gioco__ripasso h2 { margin-top: 0; font-size: var(--step-1); }
+
+  /* una sola animazione, solo se l'utente non l'ha disattivata */
+  @media (prefers-reduced-motion: no-preference) {
+    .gioco__feedback--ok, .gioco__feedback--no, .gioco__nuove { animation: gioco-entra .25s ease-out; }
+    @keyframes gioco-entra { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  }
+}

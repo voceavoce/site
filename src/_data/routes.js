@@ -12,6 +12,7 @@ export const sections = {
   choir: { it: "coro", en: "choir", es: "coro", de: "chor", fr: "choeur" },
   arias: { it: "arie", en: "arias", es: "arias", de: "arien", fr: "airs" },
   methods: { it: "metodi", en: "methods", es: "metodos", de: "methoden", fr: "methodes" },
+  theory: { it: "teoria", en: "theory", es: "teoria", de: "theorie", fr: "theorie" }, // /teoria/ (prototipo: solo italiano)
   study: { it: "player", en: "player", es: "player", de: "player", fr: "player" }, // /player/<slug>/ (player di studio)
   // Pagine istituzionali (src/pages/info/): permalink esatti, senza slug.
   howItWorks: { it: "come-funziona", en: "how-it-works", es: "como-funciona", de: "so-funktioniert-es", fr: "comment-ca-marche" },

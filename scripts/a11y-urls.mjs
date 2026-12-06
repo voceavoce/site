@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export function sampleUrls(base = "http://localhost:8080", site = "_site") {
-  const paths = ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/"];
+  const paths = ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", "/teoria/intervalli/"];
   const dir = path.join(site, "brani");
   if (existsSync(dir)) {
     const schede = readdirSync(dir, { withFileTypes: true })
@@ -40,7 +40,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       ignore: ["frame-tested"],
       // La partitura di Verovio e' una figura (SVG con role="img"): il suo testo (nomi delle voci, sillabe) non ha uno
       // sfondo calcolabile e axe lo segnala come "da rivedere". Il colore e' var(--text) su var(--surface).
-      hideElements: ".score-scroll svg",
+      // I simboli ★ ☆ ○ delle stelle e delle medaglie (/teoria/) sono glifi: axe non sa calcolarne il contrasto («nonBmp», da
+      // rivedere). Colore: var(--accent) o var(--muted) su var(--surface), >= 7:1 (verificato a mano); l'informazione e' sempre
+      // anche a parole (aria-label «2 stelle su 3», «ottenuta/da ottenere»).
+      hideElements: ".score-scroll svg, .stelle, .medaglia__segno",
       standard: "WCAG2AA",
       timeout: 60000,
       chromeLaunchConfig: {
