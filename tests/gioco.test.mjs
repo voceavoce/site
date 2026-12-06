@@ -262,26 +262,14 @@ test("teoria: la validazione scova i difetti", () => {
   assert.ok(problemiCapitolo(corto).some((x) => x.includes("almeno 8")));
 });
 
-// --- ascolto: due sorgenti (MP3 / strumenti del sito) -------------------------------------------------------
-import { leggiModo, salvaModo, partiDaClip, fineAttesaMs, normalizzaModo, MODO_PREDEFINITO } from "../src/assets/js/gioco/audio.js";
-const storageProva = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), m }; };
-test("audio: il modo predefinito e' MP3, si ricorda, e ?suono= vince e si ricorda", () => {
-  const st = storageProva();
-  assert.equal(MODO_PREDEFINITO, "mp3");
-  assert.equal(leggiModo(st, ""), "mp3");
-  salvaModo(st, "strumenti");
-  assert.equal(leggiModo(st, ""), "strumenti");
-  assert.equal(leggiModo(st, "?suono=mp3"), "mp3");
-  assert.equal(leggiModo(st, ""), "mp3", "il parametro dell'indirizzo viene ricordato");
-  assert.equal(leggiModo(st, "?suono=boh"), "mp3", "valore sconosciuto: si ignora");
-  assert.equal(normalizzaModo("xyz"), "mp3");
-});
-test("audio: senza storage o con storage che lancia non si rompe niente", () => {
-  assert.equal(leggiModo(null, ""), "mp3");
-  const rotto = { getItem() { throw new Error("no"); }, setItem() { throw new Error("no"); } };
-  assert.equal(leggiModo(rotto, ""), "mp3");
-  assert.doesNotThrow(() => salvaModo(rotto, "strumenti"));
-  assert.equal(leggiModo(rotto, "?suono=strumenti"), "strumenti");
+// --- ascolto: strumenti del sito, MP3 solo ripiego ------------------------------------------------------------
+import { leggiModo, partiDaClip, fineAttesaMs, eventiTastiera, MODO_PREDEFINITO } from "../src/assets/js/gioco/audio.js";
+test("audio: si suona con gli strumenti; solo ?suono=mp3 forza l'MP3 (prova del ripiego)", () => {
+  assert.equal(MODO_PREDEFINITO, "strumenti");
+  assert.equal(leggiModo(""), "strumenti");
+  assert.equal(leggiModo("?suono=mp3"), "mp3");
+  assert.equal(leggiModo("?suono=strumenti"), "strumenti");
+  assert.equal(leggiModo("?suono=boh&x=1"), "strumenti", "valore sconosciuto: si ignora");
 });
 test("audio: una clip diventa la parte per il Synth del player (note in ms, durata in secondi)", () => {
   const clip = { note: [[0, 1000, 60], [1000, 1600, 67]], durata_ms: 2950 };
@@ -289,6 +277,73 @@ test("audio: una clip diventa la parte per il Synth del player (note in ms, dura
   assert.deepEqual(parti, [{ chiave: "clip", notes: clip.note }]);
   assert.equal(durata, 2.95);
   assert.equal(fineAttesaMs(clip), 3300);
+});
+test("audio: i tasti si accendono e spengono con le note", () => {
+  assert.deepEqual(eventiTastiera([[0, 1000, 60], [1000, 1600, 67]]), [{ midi: 60, onMs: 0, offMs: 1000 }, { midi: 67, onMs: 1000, offMs: 2600 }]);
+  assert.deepEqual(eventiTastiera([[0, 2200, 60], [0, 2200, 66]]).map((e) => [e.onMs, e.offMs]), [[0, 2200], [0, 2200]], "insieme: stesso istante");
+});
+
+// --- tastiera di pianoforte (SVG generato al build) -------------------------------------------------------------
+import { nomeNota, eNero, estensione, disposizione, descriviClip, didascalia, tastieraHtml } from "../src/_lib/tastiera.js";
+test("tastiera: nomi italiani delle note, ottava scientifica (do centrale = Do4)", () => {
+  assert.equal(nomeNota(60), "Do4");
+  assert.equal(nomeNota(61), "Do♯4");
+  assert.equal(nomeNota(69), "La4");
+  assert.equal(nomeNota(72), "Do5");
+  assert.equal(nomeNota(59), "Si3");
+  assert.deepEqual([60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71].filter(eNero), [61, 63, 66, 68, 70]);
+});
+test("tastiera: l'estensione va da Do a Do e contiene sempre tutte le note", () => {
+  assert.deepEqual(estensione([60, 67]), { lo: 60, hi: 72 });
+  assert.deepEqual(estensione([72, 65]), { lo: 60, hi: 72 }, "do5 e fa4: il Do5 e' il tasto piu' alto");
+  assert.deepEqual(estensione([60, 73]), { lo: 60, hi: 84 }, "oltre il Do5: servono due ottave");
+  assert.deepEqual(estensione([60]), { lo: 60, hi: 72 });
+  assert.deepEqual(estensione([60, 72]), { lo: 60, hi: 72 });
+  assert.deepEqual(estensione([48, 84]), { lo: 48, hi: 84 });
+});
+test("tastiera: 8 tasti bianchi e 5 neri in un'ottava, i neri a cavallo dei bianchi", () => {
+  const { tasti, larghezza } = disposizione(60, 72);
+  assert.equal(tasti.filter((t) => !t.nero).length, 8);
+  assert.equal(tasti.filter((t) => t.nero).length, 5);
+  assert.equal(larghezza, 8 * 28);
+  const doDiesis = tasti.find((t) => t.midi === 61);
+  assert.equal(doDiesis.x + doDiesis.w / 2, 28, "il nero sta sul confine tra Do e Re");
+  assert.ok(tasti.findIndex((t) => t.nero) > tasti.findIndex((t) => t.midi === 72), "i neri si disegnano sopra i bianchi");
+});
+test("tastiera: didascalia a parole per salita, discesa, insieme e nota sola", () => {
+  assert.equal(didascalia([[0, 1000, 60], [1000, 1600, 67]]), "Do4 → Sol4 · sale di 7 semitoni");
+  assert.equal(didascalia([[0, 1000, 72], [1000, 1600, 65]]), "Do5 → Fa4 · scende di 7 semitoni");
+  assert.equal(didascalia([[0, 2200, 60], [0, 2200, 66]]), "Do4 + Fa♯4 suonate insieme · 6 semitoni");
+  assert.equal(didascalia([[0, 1000, 60], [1000, 1600, 61]]), "Do4 → Do♯4 · sale di 1 semitono");
+  assert.equal(didascalia([[0, 1600, 60]]), "Do4: la nota di riferimento");
+});
+test("tastiera: numeri per le note una dopo l'altra, niente numeri per quelle insieme", () => {
+  const mel = descriviClip([[0, 1000, 60], [1000, 1600, 67]]);
+  assert.equal(mel.insieme, false);
+  assert.deepEqual([...mel.numeri], [[60, 1], [67, 2]]);
+  const arm = descriviClip([[0, 2200, 60], [0, 2200, 66]]);
+  assert.equal(arm.insieme, true);
+  assert.equal(arm.numeri.size, 0);
+  assert.equal(arm.semitoni, 6);
+});
+test("tastiera: l'HTML evidenzia le note giuste, si presenta con didascalia e non si fida dell'id", () => {
+  const h = tastieraHtml([[0, 1000, 60], [1000, 1600, 67]], "mel-su-quinta");
+  assert.ok(h.startsWith('<figure class="tastiera" data-clip="mel-su-quinta">'));
+  assert.equal((h.match(/class="tasto tasto--(bianco|nero) tasto--nota"/g) || []).length, 2);
+  assert.ok(h.includes('data-midi="60"') && h.includes('data-midi="67"'));
+  assert.ok(h.includes("aria-hidden") && h.includes("<figcaption"));
+  assert.ok(h.includes(">1</text>") && h.includes(">2</text>"));
+  assert.equal(tastieraHtml([], "x"), "");
+  const strano = tastieraHtml([[0, 1000, 60]], '"><script>x</script>');
+  assert.ok(!strano.includes("<script>"));
+});
+test("tastiera: tutte le clip del capitolo si disegnano, con le note dentro l'estensione", () => {
+  const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
+  for (const [id, c] of Object.entries(t.clip.clip)) {
+    const h = tastieraHtml(c.note, id);
+    const distinte = new Set(c.note.map((n) => n[2])).size;
+    assert.equal((h.match(/ tasto--nota"/g) || []).length, distinte, `${id}: tasti evidenziati`);
+  }
 });
 test("clip: ogni clip citata dal capitolo ha le note, e sono valide", () => {
   const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);

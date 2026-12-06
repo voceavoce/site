@@ -15,8 +15,6 @@ pagination:
 <p class="teoria__bozza" role="note"><strong>Bozza.</strong> Questo capitolo è in prova e non è ancora stato rivisto: la pagina non viene indicizzata.</p>
 {%- endif %}
 
-<div data-gioco-suono></div>
-
 <nav class="teoria__indice" aria-label="In questa pagina">
   <ul>
     {%- for s in cap.sezioni %}<li><a href="#{{ s.id }}">{{ s.titolo }}</a></li>{% endfor %}
@@ -36,7 +34,7 @@ pagination:
   {%- if s.clip %}
   <ul class="clip">
     {%- for c in s.clip %}
-    <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="/teoria/audio/intervalli/{{ c.id }}.mp3" aria-label="{{ c.didascalia }}"></audio></li>
+    <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="/teoria/audio/intervalli/{{ c.id }}.mp3" aria-label="{{ c.didascalia }}"></audio>{% if teoria.clip.clip[c.id] %}{{ teoria.clip.clip[c.id].note | tastiera(c.id) | safe }}{% endif %}</li>
     {%- endfor %}
   </ul>
   {%- endif %}
@@ -53,7 +51,6 @@ pagination:
 {%- endfor %}
 
 <section id="quiz" aria-labelledby="quiz-titolo-statico">
-  <div data-gioco-suono></div>
   <div class="gioco" data-gioco-app hidden></div>
   <div data-gioco-statico>
     <h2 id="quiz-titolo-statico">Mettiti alla prova</h2>

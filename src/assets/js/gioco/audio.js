@@ -1,27 +1,19 @@
-// Ascolto delle clip di teoria (T-1184): DUE sorgenti, scelte dall'utente e ricordate in localStorage.
-//  - "mp3": file registrati (/teoria/audio/intervalli/<id>.mp3), controlli nativi <audio>;
-//  - "strumenti": le stesse note (content/teoria/clip/*.json: [inizio_ms, durata_ms, midi]) suonate dal sintetizzatore
-//    del player di studio (study/synth.js + campioni del pianoforte), un pulsante «Ascolta» al posto del <audio>.
-// Nessun audio parte da solo: si suona solo al clic. Le parti pure (modo, parti da suonare) sono testate con node:test;
-// il resto usa il DOM e Web Audio e si carica solo nel browser (le dipendenze di study/ sono import dinamici).
+// Ascolto delle clip di teoria. Sorgente normale: le note (content/teoria/clip/*.json: [inizio_ms, durata_ms, midi]) suonate dal
+// sintetizzatore del player di studio con i campioni del pianoforte (decisione dell'utente, T-1184: MIDI e MP3 suonano uguale).
+// L'MP3 (/teoria/audio/intervalli/<id>.mp3, controlli nativi <audio>) resta SOLO come ripiego: se i campioni non si caricano o per
+// quella clip mancano le note; `?suono=mp3` nell'indirizzo lo forza (per provarlo). Nessun audio parte da solo: solo al clic.
+// Mentre una clip suona accende i tasti della tastiera della lezione (figure.tastiera[data-clip]).
+// Le parti pure sono testate con node:test; il resto usa DOM e Web Audio (le dipendenze di study/ sono import dinamici).
 
-export const MODI = ["mp3", "strumenti"];
-export const MODO_PREDEFINITO = "mp3"; // finche' l'ascolto delle due versioni non e' stato giudicato
-const CHIAVE = "vav_gioco_audio_v1";
+export const MODI = ["strumenti", "mp3"];
+export const MODO_PREDEFINITO = "strumenti";
 const BASE_AUDIO = "/teoria/audio/intervalli/";
-const LIVELLO = 0.6; // il sintetizzatore del player e' tarato per il mix di un brano: qui da solo copre l'MP3 di ~4 dB e sfiora il fondo scala
+const LIVELLO = 0.6; // il sintetizzatore del player e' tarato per il mix di un brano: da solo coprirebbe l'MP3 di ~4 dB
 const CODA_MS = 350; // dopo l'ultima nota: il tempo del rilascio prima di fermare il sintetizzatore
 
-export const normalizzaModo = (v) => (MODI.includes(v) ? v : MODO_PREDEFINITO);
-
-/** Modo da usare: `?suono=mp3|strumenti` nell'indirizzo (e si ricorda), altrimenti l'ultimo scelto, altrimenti il predefinito. */
-export function leggiModo(storage, ricerca = "") {
-  const q = new URLSearchParams(ricerca).get("suono");
-  if (MODI.includes(q)) { salvaModo(storage, q); return q; }
-  try { return normalizzaModo(storage?.getItem(CHIAVE)); } catch { return MODO_PREDEFINITO; }
-}
-export function salvaModo(storage, modo) {
-  try { storage?.setItem(CHIAVE, normalizzaModo(modo)); } catch { /* storage non disponibile: vale per questa visita */ }
+/** Sorgente da usare: strumenti, salvo `?suono=mp3` (prova del ripiego). Pura. */
+export function leggiModo(ricerca = "") {
+  return new URLSearchParams(ricerca).get("suono") === "mp3" ? "mp3" : MODO_PREDEFINITO;
 }
 
 /** Una clip {note, durata_ms} nella forma che il Synth del player vuole: parti [{chiave, notes}] e durata in secondi. */
@@ -30,10 +22,14 @@ export function partiDaClip(clip, chiave = "clip") {
 }
 export const fineAttesaMs = (clip) => clip.durata_ms + CODA_MS;
 
+/** Quando accendere e spegnere ogni tasto: [{midi, onMs, offMs}] dall'inizio della clip. Pura. */
+export function eventiTastiera(note) {
+  return note.map(([inizio, durata, midi]) => ({ midi, onMs: inizio, offMs: inizio + durata }));
+}
+
 // ---- da qui in poi serve il browser ---------------------------------------------------------------------------------
 
-const stato = { clip: {}, modo: MODO_PREDEFINITO, storage: null };
-let contatoreScelte = 0;
+const stato = { clip: {}, modo: MODO_PREDEFINITO };
 
 function nodo(tag, attr = {}, ...figli) {
   const n = document.createElement(tag);
@@ -44,13 +40,34 @@ function nodo(tag, attr = {}, ...figli) {
 const svuota = (n) => { while (n.firstChild) n.removeChild(n.firstChild); return n; };
 
 /** Da chiamare una volta all'avvio: `clip` = {id: {note, durata_ms}} dal JSON della pagina. */
-export function inizializzaAudio({ clip = {}, storage = null, ricerca = "" } = {}) {
+export function inizializzaAudio({ clip = {}, ricerca = "" } = {}) {
   stato.clip = clip;
-  stato.storage = storage;
-  stato.modo = leggiModo(storage, ricerca);
+  stato.modo = leggiModo(ricerca);
 }
-export const modoCorrente = () => stato.modo;
 export const hoLeNote = (id) => !!stato.clip[id];
+
+// --- i tasti della tastiera si accendono con le note ------------------------------------------------------------
+let timerTasti = [];
+function spegniTasti() {
+  for (const t of timerTasti) clearTimeout(t);
+  timerTasti = [];
+  if (typeof document !== "undefined") document.querySelectorAll(".tasto--suona").forEach((n) => n.classList.remove("tasto--suona"));
+}
+function accendiTasti(id) {
+  spegniTasti();
+  const clip = stato.clip[id];
+  const fig = document.querySelector(`figure.tastiera[data-clip="${CSS.escape(id)}"]`);
+  if (!clip || !fig) return;
+  const cambia = (midi, su) => fig.querySelectorAll(`[data-midi="${midi}"]`).forEach((n) => n.classList.toggle("tasto--suona", su));
+  for (const e of eventiTastiera(clip.note)) {
+    timerTasti.push(setTimeout(() => cambia(e.midi, true), e.onMs));
+    timerTasti.push(setTimeout(() => cambia(e.midi, false), e.offMs));
+  }
+}
+if (typeof document !== "undefined") {
+  document.addEventListener("voceavoce:ascolto", (e) => accendiTasti(e.detail?.clip));
+  document.addEventListener("voceavoce:ascolto-fine", spegniTasti);
+}
 
 class Motore {
   constructor() { this.ctx = null; this.pronto = null; this.synth = null; this.timer = 0; this.alFine = null; }
@@ -99,6 +116,7 @@ class Motore {
     const f = this.alFine;
     this.alFine = null;
     if (f) f();
+    document.dispatchEvent(new CustomEvent("voceavoce:ascolto-fine"));
   }
 }
 const motore = new Motore();
@@ -120,8 +138,7 @@ function pulsanteStrumenti(id, etichetta, descrizione, ripiego) {
     motore.sblocca();
     msg.textContent = "";
     try {
-      const caricato = !!motore.campioni;
-      if (!caricato) msg.textContent = "Carico gli strumenti…";
+      if (!motore.campioni) msg.textContent = "Carico gli strumenti…";
       await motore.suona(id, riposo);
       msg.textContent = "";
       b.setAttribute("aria-pressed", "true");
@@ -138,8 +155,8 @@ function pulsanteStrumenti(id, etichetta, descrizione, ripiego) {
 }
 
 /**
- * Un ascolto «vivo»: si ridisegna da solo quando l'utente cambia sorgente. `forzaMp3` = ripiego se gli strumenti non vanno
- * (o se per quella clip mancano le note).
+ * Un ascolto: pulsante «Ascolta» con gli strumenti oppure, di ripiego, il lettore dell'MP3. Se gli strumenti non si caricano
+ * il pulsante si trasforma da solo nel lettore MP3, con un avviso.
  */
 export function ascoltoVivo({ id, etichetta, descrizione = "", preload = "none" }) {
   const wrap = nodo("span", { class: "ascolto-wrap", "data-clip": id });
@@ -152,11 +169,6 @@ export function ascoltoVivo({ id, etichetta, descrizione = "", preload = "none" 
       if (avviso) wrap.append(nodo("span", { class: "ascolto__stato", role: "status" }, avviso));
     }
   };
-  const alCambio = () => {
-    if (!wrap.isConnected) { document.removeEventListener("vav:suono-cambiato", alCambio); return; }
-    disegna();
-  };
-  document.addEventListener("vav:suono-cambiato", alCambio);
   disegna();
   return wrap;
 }
@@ -166,31 +178,4 @@ export function potenziaClipStatiche(radice = document) {
   radice.querySelectorAll("audio[data-clip]").forEach((a) => {
     a.replaceWith(ascoltoVivo({ id: a.dataset.clip, etichetta: "Ascolta", descrizione: a.getAttribute("aria-label") || "" }));
   });
-}
-
-/** Il selettore «Suono degli ascolti» (due scelte): tutte le copie nella pagina restano allineate. */
-export function montaSceltaSuono(contenitore) {
-  const nome = `suono-${++contatoreScelte}`;
-  const radio = (valore, titolo, nota) => {
-    const input = nodo("input", { type: "radio", name: nome, value: valore });
-    input.checked = stato.modo === valore;
-    input.addEventListener("change", () => {
-      if (!input.checked) return;
-      stato.modo = valore;
-      salvaModo(stato.storage, valore);
-      motore.ferma();
-      document.dispatchEvent(new CustomEvent("vav:suono-cambiato", { detail: { modo: valore } }));
-    });
-    return nodo("label", { class: "suono__voce" }, input, " ", nodo("strong", {}, titolo), " ", nodo("span", { class: "gioco__nota" }, nota));
-  };
-  const f = nodo("fieldset", { class: "suono" },
-    nodo("legend", {}, "Suono degli ascolti"),
-    radio("mp3", "File MP3", "registrazioni pronte, un file per ogni clip"),
-    radio("strumenti", "Strumenti del sito", "pianoforte suonato dal browser, come nel player di studio"));
-  const sincronizza = () => {
-    if (!f.isConnected) { document.removeEventListener("vav:suono-cambiato", sincronizza); return; }
-    f.querySelectorAll("input").forEach((i) => { i.checked = i.value === stato.modo; });
-  };
-  document.addEventListener("vav:suono-cambiato", sincronizza);
-  svuota(contenitore).append(f);
 }

@@ -43,7 +43,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       // I simboli ★ ☆ ○ delle stelle e delle medaglie (/teoria/) sono glifi: axe non sa calcolarne il contrasto («nonBmp», da
       // rivedere). Colore: var(--accent) o var(--muted) su var(--surface), >= 7:1 (verificato a mano); l'informazione e' sempre
       // anche a parole (aria-label «2 stelle su 3», «ottenuta/da ottenere»).
-      hideElements: ".score-scroll svg, .stelle, .medaglia__segno",
+      // Anche la tastiera della teoria (.tastiera__svg): axe non sa leggere lo sfondo dei cerchi/tasti SVG. Misurato a mano:
+      // numero bianco su #121a2c 17,4:1; nome del tasto #3a4256 su #fdfcf8 9,8:1 (la didascalia e' testo HTML ed e' controllata).
+      hideElements: ".score-scroll svg, .stelle, .medaglia__segno, .tastiera__svg",
       standard: "WCAG2AA",
       timeout: 60000,
       chromeLaunchConfig: {

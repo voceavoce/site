@@ -10,6 +10,7 @@ import { versionaAsset } from "./src/_lib/asset-version.js";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { PLAYER_DIR } from "./src/_lib/studio.js";
 import { mailSegnalazione } from "./src/assets/js/study/segnalazione.js";
+import { tastieraHtml } from "./src/_lib/tastiera.js";
 import studio from "./src/_data/studio.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -49,6 +50,7 @@ export default function (eleventyConfig) {
 
   // t: chiave con punti ("nav.coro"), lingua; ripiega sulla lingua predefinita, poi sulla chiave.
   // JSON sicuro dentro un <script type="application/json">: niente "</script>" ne' "<!--"
+  eleventyConfig.addFilter("tastiera", (note, id) => tastieraHtml(note, id)); // tastiera SVG degli intervalli (/teoria/)
   eleventyConfig.addFilter("jsonSafe", (v) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"));
   eleventyConfig.addFilter("t", (key, lang) => fmt.t(String(key), lang));
   eleventyConfig.addFilter("routeUrl", routeUrl);

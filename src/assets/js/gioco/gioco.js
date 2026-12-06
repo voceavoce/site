@@ -8,10 +8,16 @@ import { Sessione } from "./sessione.js";
 import { applicaEsito } from "./esito.js";
 import { dovute, prossima } from "./ripasso.js";
 import { MEDAGLIE } from "./medaglie.js";
-import { codiceDa, statoDaCodice, ErroreCodice } from "./codice.js";
-import { inizializzaAudio, ascoltoVivo, potenziaClipStatiche, montaSceltaSuono } from "./audio.js";
+import { inizializzaAudio, ascoltoVivo, potenziaClipStatiche } from "./audio.js";
 
 const NUMERO_DOMANDE = 8;
+// Decisione dell'utente (2026-12-06): per ora i progressi NON si salvano (niente localStorage, niente codice di recupero): stelle e
+// medaglie vivono solo finche' la pagina e' aperta. Il salvataggio vero sara' sul server, con un codice di accesso rilasciato dal
+// sistema (non un codice che «contiene» i progressi). Con `false` il ripasso a giorni e la serie non hanno senso e non si mostrano;
+// il motore (archivio, ripasso, giorni, codice.js) resta com'e', provato dai test unit, per quando ci sara' il server.
+const SALVA_PROGRESSI = false;
+const MSG_NON_SALVA = "I progressi non vengono salvati: restano finché tieni aperta questa pagina.";
+const SOLO_CON_SALVATAGGIO = new Set(["costanza", "ripasso-fatto"]); // medaglie che richiedono piu' giorni
 
 /** Crea un elemento: el("button", {type:"button", class:"btn"}, "testo", altroNodo). */
 export function el(tag, attr = {}, ...figli) {
@@ -33,74 +39,32 @@ const annuncia = (regione, testo) => { regione.textContent = ""; setTimeout(() =
 
 /** Contesto condiviso dalla pagina: archivio, registro, oggi. */
 function contesto() {
-  const archivio = creaArchivio(storageDelBrowser());
-  return { archivio, registro: leggiJson("gioco-registro") || [], oggi: () => giornoDa(new Date()) };
+  const archivio = creaArchivio(SALVA_PROGRESSI ? storageDelBrowser() : null);
+  return { archivio, salva: SALVA_PROGRESSI, registro: leggiJson("gioco-registro") || [], oggi: () => giornoDa(new Date()) };
 }
 const notifica = () => document.dispatchEvent(new CustomEvent("vav:stato-cambiato"));
 
-// --- pannello: serie, medagliere, codice di recupero --------------------------------------------------------
+// --- pannello: medagliere (e serie, solo se i progressi si salvano) --------------------------------------------------------
 function montaPannello(radice, ctx) {
   const disegna = () => {
     const stato = ctx.archivio.carica();
     svuota(radice);
-    radice.append(el("h2", { id: "pannello-titolo" }, "I tuoi progressi"));
+    radice.append(el("h2", { id: "pannello-titolo" }, ctx.salva ? "I tuoi progressi" : "I tuoi progressi in questa visita"));
     if (!ctx.archivio.persistente) {
-      radice.append(el("p", { class: "gioco__avviso", role: "note" }, "Questo browser non permette di salvare i progressi: restano solo finché tieni aperta la pagina. Copia il codice qui sotto per non perderli."));
+      radice.append(el("p", { class: "gioco__avviso", role: "note" }, MSG_NON_SALVA));
     }
     const g = stato.giorni;
-    radice.append(el("p", { class: "gioco__serie" }, g.totali
+    if (ctx.salva) radice.append(el("p", { class: "gioco__serie" }, g.totali
       ? `Ti sei esercitato in ${plurale(g.totali, "giorno", "giorni")}. Serie attuale: ${g.serie}. I giorni di riposo non fanno male: la serie riparte quando vuoi.`
       : "Nessun esercizio ancora: il primo quiz ti dà la prima medaglia."));
+    else if (!stato.medaglie.length) radice.append(el("p", { class: "gioco__serie" }, "Nessun esercizio ancora: il primo quiz ti dà la prima medaglia."));
     radice.append(el("h3", {}, "Medaglie"));
-    radice.append(el("ul", { class: "medagliere" }, MEDAGLIE.map((m) => {
+    radice.append(el("ul", { class: "medagliere" }, MEDAGLIE.filter((m) => ctx.salva || !SOLO_CON_SALVATAGGIO.has(m.id)).map((m) => {
       const presa = stato.medaglie.includes(m.id);
       return el("li", { class: presa ? "medaglia medaglia--presa" : "medaglia" },
         el("span", { class: "medaglia__segno", "aria-hidden": "true" }, presa ? "★" : "○"),
         el("span", {}, el("strong", {}, m.nome), " ", presa ? el("span", { class: "sr-only" }, "(ottenuta) ") : el("span", { class: "sr-only" }, "(da ottenere) "), m.come));
     })));
-
-    // codice di recupero
-    radice.append(el("h3", {}, "Codice di recupero"));
-    radice.append(el("p", {}, "Copialo sul diario o in un messaggio per riprendere da un altro dispositivo. Non contiene dati personali: solo stelle e medaglie."));
-    const codice = codiceDa(stato, ctx.registro);
-    const campo = el("input", { type: "text", readonly: true, value: codice, id: "codice-mio", class: "gioco__codice", "aria-label": "Il tuo codice di recupero", spellcheck: "false" });
-    const esito = el("p", { class: "gioco__nota", role: "status", "aria-live": "polite" });
-    const copia = el("button", { type: "button", class: "btn btn--ghost" }, "Copia il codice");
-    copia.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(codice); esito.textContent = "Codice copiato."; }
-      catch { campo.focus(); campo.select(); esito.textContent = "Selezionato: copialo con Ctrl+C (o tieni premuto su un telefono)."; }
-    });
-    radice.append(el("div", { class: "gioco__riga" }, campo, copia), esito);
-
-    const incolla = el("input", { type: "text", id: "codice-altro", class: "gioco__codice", placeholder: "XXXX-XXXX-XXXX-XXXX", autocomplete: "off", spellcheck: "false", "aria-label": "Incolla un codice di recupero" });
-    const usa = el("button", { type: "button", class: "btn btn--ghost" }, "Riprendi da un codice");
-    const risposta = el("p", { class: "gioco__nota", role: "status", "aria-live": "polite" });
-    const conferma = el("div", { class: "gioco__riga" });
-    usa.addEventListener("click", () => {
-      svuota(conferma);
-      try {
-        const nuovo = statoDaCodice(incolla.value, ctx.registro);
-        const stelle = Object.values(nuovo.capitoli).reduce((a, c) => a + c.stelle, 0);
-        risposta.textContent = `Codice valido: ${plurale(stelle, "stella", "stelle")} e ${plurale(nuovo.medaglie.length, "medaglia", "medaglie")}. Sostituisco i progressi di questo dispositivo?`;
-        const si = el("button", { type: "button", class: "btn" }, "Sì, sostituisci");
-        si.addEventListener("click", () => { ctx.archivio.salva(nuovo); notifica(); });
-        conferma.append(si);
-      } catch (e) {
-        risposta.textContent = e instanceof ErroreCodice && e.motivo === "controllo"
-          ? "Il codice non torna: controlla di averlo copiato per intero e senza errori."
-          : "Non riconosco questo codice. Deve essere fatto di lettere e cifre, come quello che vedi sopra.";
-      }
-    });
-    radice.append(el("div", { class: "gioco__riga" }, incolla, usa), risposta, conferma);
-
-    // azzera, in due passi
-    const azz = el("button", { type: "button", class: "btn btn--ghost" }, "Azzera i progressi");
-    azz.addEventListener("click", () => {
-      const ok = el("button", { type: "button", class: "btn" }, "Sì, cancella tutto");
-      ok.addEventListener("click", () => { ctx.archivio.azzera(); notifica(); });
-      azz.replaceWith(el("span", { class: "gioco__riga" }, "Vuoi cancellare stelle, medaglie e ripassi da questo dispositivo? ", ok));
-    });
-    radice.append(el("p", { class: "gioco__azzera" }, azz));
   };
   disegna();
   document.addEventListener("vav:stato-cambiato", disegna);
@@ -124,7 +88,7 @@ function montaIndice(ctx) {
         da ? el("strong", { class: "gioco__badge" }, ` · ${plurale(da, "domanda da ripassare", "domande da ripassare")}`) : null);
     }
     const box = document.querySelector("[data-gioco-ripasso]");
-    if (box) {
+    if (box && ctx.salva) {
       svuota(box);
       box.hidden = false;
       const prossimi = Object.values(stato.capitoli).map((c) => prossima(c, oggi)).filter((x) => x !== null);
@@ -157,16 +121,16 @@ function montaQuiz(radice, ctx, dati) {
     const inizia = el("button", { type: "button", class: "btn", id: "quiz-inizia" }, cap.tentativi ? "Rifai il quiz" : "Inizia il quiz");
     inizia.addEventListener("click", () => gioca(new Sessione(dati.domande, { n: NUMERO_DOMANDE }), "quiz"));
     azioni.append(inizia);
-    if (da.length) {
+    if (da.length && ctx.salva) {
       const r = el("button", { type: "button", class: "btn btn--ghost", id: "quiz-ripasso" }, `Ripasso del giorno (${da.length})`);
       r.addEventListener("click", () => gioca(new Sessione(dati.domande, { ids: da }), "ripasso"));
       azioni.append(r);
-    } else {
+    } else if (ctx.salva) {
       const p = prossima(cap, oggi);
       if (p !== null) azioni.append(el("span", { class: "gioco__nota" }, `Prossimo ripasso: ${descriviScadenza(p, oggi)}.`));
     }
     radice.append(azioni);
-    radice.append(el("p", { class: "gioco__nota" }, ctx.archivio.persistente ? "I tuoi progressi restano su questo dispositivo, nel browser: nessun account." : "Questo browser non salva i progressi: usa il codice di recupero qui sotto."));
+    radice.append(el("p", { class: "gioco__nota" }, ctx.archivio.persistente ? "I tuoi progressi restano su questo dispositivo, nel browser: nessun account." : MSG_NON_SALVA));
   };
 
   const gioca = (sess, modo) => {
@@ -232,8 +196,8 @@ function montaQuiz(radice, ctx, dati) {
         el("ul", {}, nuove.map((id) => { const m = MEDAGLIE.find((x) => x.id === id); return el("li", {}, `★ ${m.nome}: ${m.come}`); }))));
     }
     const cap = stato.capitoli[idCap];
-    if (ris.errate.length) radice.append(el("p", {}, `${plurale(ris.errate.length, "domanda tornerà", "domande torneranno")} nel ripasso di domani, poi dopo 3 e 7 giorni: così restano in testa. Non è una penalità.`));
-    else if (cap.ripasso.length === 0 && modo === "ripasso") radice.append(el("p", {}, "Niente più da ripassare per ora."));
+    if (ctx.salva && ris.errate.length) radice.append(el("p", {}, `${plurale(ris.errate.length, "domanda tornerà", "domande torneranno")} nel ripasso di domani, poi dopo 3 e 7 giorni: così restano in testa. Non è una penalità.`));
+    else if (ctx.salva && cap.ripasso.length === 0 && modo === "ripasso") radice.append(el("p", {}, "Niente più da ripassare per ora."));
     const azioni = el("div", { class: "gioco__riga" });
     const ancora = el("button", { type: "button", class: "btn" }, "Rifai il quiz");
     ancora.addEventListener("click", () => gioca(new Sessione(dati.domande, { n: NUMERO_DOMANDE }), "quiz"));
@@ -256,9 +220,8 @@ function avvia() {
   const quiz = document.querySelector("[data-gioco-app]");
   const dati = leggiJson("gioco-dati");
   document.querySelectorAll("[data-gioco-statico]").forEach((n) => { n.hidden = true; });
-  inizializzaAudio({ clip: leggiJson("gioco-clip")?.clip || {}, storage: storageDelBrowser(), ricerca: location.search });
+  inizializzaAudio({ clip: leggiJson("gioco-clip")?.clip || {}, ricerca: location.search });
   potenziaClipStatiche();
-  document.querySelectorAll("[data-gioco-suono]").forEach(montaSceltaSuono);
   if (quiz && dati) { quiz.hidden = false; montaQuiz(quiz, ctx, dati); }
   const pannello = document.querySelector("[data-gioco-pannello]");
   if (pannello) montaPannello(pannello, ctx);

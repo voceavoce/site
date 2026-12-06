@@ -21,14 +21,24 @@
   .clip li { display: grid; gap: var(--space-1); }
   .clip audio, .gioco__ascolto audio { width: 100%; max-width: 28rem; }
 
-  /* scelta e pulsante degli ascolti (T-1184: MP3 o strumenti del sito) */
-  .suono { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; display: grid; gap: var(--space-2); }
-  .suono legend { font-weight: 700; padding-inline: var(--space-2); }
-  .suono__voce { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; min-height: var(--tap); cursor: pointer; }
-  .suono__voce input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); align-self: center; }
+  /* pulsante degli ascolti (strumenti del sito; l'MP3 e' solo il ripiego) */
   .ascolto { display: inline-flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
   .ascolto__btn { min-width: 11rem; }
   .ascolto__stato { color: var(--muted); font-size: var(--step--1); }
+
+  /* tastiera degli intervalli: i tasti restano chiari/scuri in ogni tema (e' uno strumento), le note sono ambra con bordo spesso */
+  .tastiera { margin: 0; }
+  .tastiera__svg { display: block; width: 100%; max-width: 22rem; height: auto; }
+  .tastiera__nota { margin-top: var(--space-1); color: var(--muted); font-size: var(--step--1); }
+  .tasto { stroke: #121a2c; stroke-width: 1; transition: fill .08s; }
+  .tasto--bianco { fill: #fdfcf8; }
+  .tasto--nero { fill: #1c2233; }
+  .tasto--nota { fill: #ffc24d; stroke-width: 2.5; }
+  .tasto--suona { fill: #ff8a1f; stroke-width: 3.5; }
+  .tasto__nome { fill: #3a4256; font-size: 8px; }
+  .tasto__segno circle { fill: #121a2c; }
+  .tasto__segno text { fill: #fff; font-size: 11px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .tasto { transition: none; } }
 
   .tabella-intervalli { width: 100%; border-collapse: collapse; margin-top: var(--space-3); font-size: var(--step--1); }
   .tabella-intervalli caption { text-align: left; font-weight: 700; padding-bottom: var(--space-2); }
