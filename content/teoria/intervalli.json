@@ -112,7 +112,7 @@
       ],
       "repertorio": {
         "titolo": "Nel repertorio",
-        "testo": "Nell'Ave verum corpus di Mozart (K. 618) la parte del tenore, alla battuta 32, sale da sol a do diesis. Contando le note è una quarta (sol, la, si, do), ma il do è alterato con un diesis: l'intervallo diventa una quarta eccedente, sei semitoni, un tritono. Un passo breve, ma da cantare con attenzione."
+        "testo": "Nell'Ave verum corpus di Mozart (K. 618), alla battuta 32 della nostra edizione di studio, il tenore canta si, la, sol e poi salta a do diesis. Da sol a do diesis, contando le note (sol, la, si, do), è una quarta; ma il do è alterato con un diesis: l'intervallo diventa una quarta eccedente, sei semitoni, un tritono. È un salto, non un passo: da preparare con attenzione."
       }
     },
     {
@@ -216,7 +216,7 @@
     },
     {
       "id": "ave-verum-tritono", "tipo": "scelta", "livello": 3,
-      "testo": "Nell'Ave verum corpus di Mozart il tenore sale da sol a do diesis (battuta 32). Che intervallo è?",
+      "testo": "Nell'Ave verum corpus di Mozart il tenore, alla battuta 32, scende per gradi (si, la, sol) e poi salta a do diesis. Che intervallo c'è tra il sol e il do diesis?",
       "opzioni": ["Una quarta giusta", "Un tritono (quarta eccedente)", "Una quinta giusta", "Una terza maggiore"],
       "giusta": 1,
       "spiegazione": "Sol, la, si, do: quattro note, quindi una quarta; con il do diesis diventa eccedente e misura sei semitoni, cioè un tritono."
