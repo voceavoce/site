@@ -86,7 +86,7 @@ test("contenuto reale del repo", () => {
 
 test("a11y-urls: home, ricerca nelle 5 lingue, un indice e le pagine di teoria", () => {
   const urls = sampleUrls("http://x:1", "/inesistente");
-  assert.deepEqual(urls, ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", "/teoria/intervalli/"].map((p) => "http://x:1" + p));
+  assert.deepEqual(urls, ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", "/teoria/intervalli/", "/teoria/strumento/"].map((p) => "http://x:1" + p));
 });
 
 test("curated/_comuni: lingue mancanti, credit e nome file", () => {

@@ -1,4 +1,5 @@
-// Tastiera di pianoforte in SVG per mostrare gli intervalli (pagine /teoria/). Funzioni PURE: producono una stringa, la usa il
+// Tastiera di pianoforte in SVG per mostrare gli intervalli (pagine /teoria/). Funzioni PURE (nessun DOM) usate sia dal build sia dal
+// browser (strumento di allenamento, strumento.js): producono una stringa, la usa il
 // filtro `tastiera` di Eleventy al build, quindi la tastiera c'e' anche senza JavaScript; il JS della pagina si limita ad
 // accendere i tasti mentre la clip suona (audio.js). Solo numeri e nomi nostri nell'SVG: niente testo dell'utente.
 // Accessibilita': l'SVG e' decorativo (aria-hidden); a parole dice tutto la didascalia. Le note si distinguono anche senza
@@ -56,6 +57,14 @@ export function didascalia(note) {
   if (d.insieme) return `${d.midi.map(nome).join(" + ")} suonate insieme · ${plurale(d.semitoni)}`;
   const verso = d.semitoni === 0 ? "stessa nota" : `${d.sale ? "sale" : "scende"} di ${plurale(d.semitoni)}`;
   return `${d.midi.map(nome).join(" → ")} · ${verso}`;
+}
+
+/** Le altezze distinte di una clip, nell'ordine in cui suonano, per l'indirizzo dello strumento: «60,67». Pura. */
+export function parametroNote(note) {
+  if (!Array.isArray(note)) return "";
+  const viste = [];
+  for (const n of [...note].sort((a, b) => a[0] - b[0] || a[2] - b[2])) if (!viste.includes(n[2])) viste.push(n[2]);
+  return viste.join(",");
 }
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");

@@ -284,7 +284,7 @@ test("audio: i tasti si accendono e spengono con le note", () => {
 });
 
 // --- tastiera di pianoforte (SVG generato al build) -------------------------------------------------------------
-import { nomeNota, eNero, estensione, disposizione, descriviClip, didascalia, tastieraHtml } from "../src/_lib/tastiera.js";
+import { nomeNota, eNero, estensione, disposizione, descriviClip, didascalia, tastieraHtml } from "../src/assets/js/gioco/tastiera.js";
 test("tastiera: nomi italiani delle note, ottava scientifica (do centrale = Do4)", () => {
   assert.equal(nomeNota(60), "Do4");
   assert.equal(nomeNota(61), "Do♯4");

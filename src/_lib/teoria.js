@@ -39,6 +39,7 @@ export function problemiCapitolo(c, clipEsiste = () => true, noteEsistono = () =
     if (!ID.test(s.id || "") || sez.has(s.id)) err(`sezione ${s.id}: id non valido o doppio`);
     sez.add(s.id);
     if (!s.titolo || !(s.paragrafi || []).length) err(`sezione ${s.id}: senza titolo o testo`);
+    if (s.link && (!s.link.testo || !/^\/teoria\/[a-z0-9-]*\/?$/.test(s.link.href || ""))) err(`sezione ${s.id}: link non valido (testo e href interno a /teoria/)`);
     for (const cl of s.clip || []) {
       if (!clipEsiste(cl.id)) err(`sezione ${s.id}: clip ${cl.id} inesistente`);
       if (!noteEsistono(cl.id)) err(`sezione ${s.id}: clip ${cl.id} senza note (content/teoria/clip)`);

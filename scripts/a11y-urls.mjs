@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export function sampleUrls(base = "http://localhost:8080", site = "_site") {
-  const paths = ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", "/teoria/intervalli/"];
+  const paths = ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", "/teoria/intervalli/", "/teoria/strumento/"];
   const dir = path.join(site, "brani");
   if (existsSync(dir)) {
     const schede = readdirSync(dir, { withFileTypes: true })

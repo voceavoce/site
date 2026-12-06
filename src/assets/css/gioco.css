@@ -40,6 +40,63 @@
   .tasto__segno text { fill: #fff; font-size: 11px; font-weight: 700; }
   @media (prefers-reduced-motion: reduce) { .tasto { transition: none; } }
 
+  .clip__prova { font-size: var(--step--1); display: inline-block; min-height: var(--tap); line-height: var(--tap); }
+
+  /* strumento di allenamento (/teoria/strumento/) */
+  /* pagina compatta: la tastiera deve stare a vista senza scorrere, anche su un portatile */
+  .strumento-pagina { padding-top: var(--space-3); padding-bottom: var(--space-4); }
+  .strumento-pagina .eyebrow { margin: 0; }
+  .strumento-pagina h1 { margin: var(--space-1) 0 var(--space-2); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; }
+  .strumento-pagina .lead { margin: 0 0 var(--space-3); font-size: var(--step-0); }
+  .strumento-pagina .teoria__bozza { margin-top: var(--space-4); }
+  .strumento { margin-top: var(--space-2); }
+  .strumento[hidden] { display: none; }
+  .strumento__barra { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; margin-bottom: var(--space-3); }
+  .strumento .gruppo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .strumento .gruppo__titolo { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+  .strumento .btn { min-height: var(--tap); min-width: var(--tap); }
+  .strumento .btn[aria-pressed=true], .strumento .seg button[aria-pressed=true] { background: var(--accent-fill); color: var(--on-accent); border-color: var(--on-accent); font-weight: 700; }
+  .strumento .seg { display: inline-flex; }
+  .strumento .seg button { min-height: var(--tap); min-width: var(--tap); padding: 0 var(--space-3); border: 2px solid var(--border); background: var(--bg); color: var(--text); font: inherit; cursor: pointer; margin-left: -2px; border-radius: 0; }
+  .strumento .seg button:first-child { margin-left: 0; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+  .strumento .seg button:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .strumento .seg button:disabled { opacity: .45; cursor: not-allowed; }
+  .strumento__metro { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center; background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-3); margin-bottom: var(--space-2); }
+  .strumento__metro[hidden] { display: none; }
+  .strumento .bpm { font-size: var(--step-2); font-weight: 700; min-width: 3.2ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .strumento input[type=range] { width: min(11rem, 100%); accent-color: var(--accent); min-height: var(--tap); }
+  .battiti { display: inline-flex; gap: var(--space-2); }
+  .battiti span { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--text); display: grid; place-items: center; font-size: var(--step--1); font-weight: 700; background: var(--surface); color: var(--text); }
+  .battiti span.si { background: var(--accent-fill); color: var(--on-accent); outline: 3px solid var(--text); }
+  .strumento__tasti { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  /* a vista senza scorrere: non piu' larga di 52rem (1-2 ottave non diventano giganti) e non piu' alta del 55% dello schermo */
+  .strumento__svg { display: block; width: 100%; max-width: 52rem; max-height: 55vh; height: auto; margin-inline: auto; touch-action: none; }
+  .strumento .tasto { cursor: pointer; touch-action: none; }
+  /* nomi e numeri stanno SOPRA i tasti: non devono rubare il tocco (altrimenti premendo sul nome non suona niente) */
+  .strumento .tasto__nome, .strumento .tasto__segno, .strumento .segni { pointer-events: none; }
+  .strumento .tasto:focus { outline: none; }
+  .strumento .tasto:focus-visible { stroke: #0b57d0; stroke-width: 3.5; }
+  .strumento__lettura { margin: var(--space-3) 0 0; min-height: 3rem; background: var(--surface-2); border-left: 4px solid var(--accent-fill); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-weight: 600; }
+  .strumento__aiuto { margin-top: var(--space-4); }
+  .strumento__aiuto kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 .3em; background: var(--surface); }
+  .strumento__ruota { display: none; background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); margin: 0 0 var(--space-3); }
+  @media (orientation: portrait) and (max-width: 560px) { .strumento__ruota { display: block; } }
+
+  /* schermo intero (reale o simulato su iPhone): la tastiera prende tutto lo spazio, i comandi stanno in una barra sottile */
+  html.strumento-pieno { overflow: hidden; }
+  .strumento[data-pieno] { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: var(--space-2) var(--space-3); background: var(--bg); display: flex; flex-direction: column; height: 100dvh; overflow: auto; }
+  .strumento[data-pieno] .strumento__barra { margin-bottom: var(--space-2); gap: var(--space-2) var(--space-4); }
+  .strumento[data-pieno] .strumento__tasti { flex: 1 1 auto; display: flex; align-items: center; min-height: 0; }
+  .strumento[data-pieno] .strumento__svg { height: 100%; max-height: 100%; max-width: none; }
+  .strumento[data-pieno] .strumento__aiuto, .strumento[data-pieno] .gioco__nota[data-stato]:empty { display: none; }
+  .strumento[data-pieno] .strumento__lettura { min-height: 0; margin-top: var(--space-2); }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .strumento[data-pieno] .strumento__ruota { display: none; }
+    .strumento[data-pieno] .gruppo__titolo { display: none; }
+    .strumento[data-pieno] .btn, .strumento[data-pieno] .seg button { min-height: 2.5rem; min-width: 2.5rem; }
+  }
+  @media (orientation: portrait) and (max-width: 560px) { .strumento[data-pieno] .strumento__ruota { display: block; } }
+
   .tabella-intervalli { width: 100%; border-collapse: collapse; margin-top: var(--space-3); font-size: var(--step--1); }
   .tabella-intervalli caption { text-align: left; font-weight: 700; padding-bottom: var(--space-2); }
   .tabella-intervalli th, .tabella-intervalli td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }

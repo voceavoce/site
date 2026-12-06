@@ -1,0 +1,68 @@
+---
+layout: layouts/base.njk
+title: Tastiera di allenamento · Teoria
+description: "Una tastiera di pianoforte nel browser per provare le note, leggere gli intervalli e tenere il tempo con il metronomo."
+lang: it
+routeSection: theory
+soloLingua: true
+noindex: true
+strumento: true
+permalink: /teoria/strumento/index.html
+---
+<div class="wrap teoria strumento-pagina">
+<p class="eyebrow">Voce a Voce · Teoria</p>
+<h1>Tastiera di allenamento</h1>
+<p class="lead">Trova la tua nota di partenza, prova un intervallo, studia un passaggio col metronomo. Tocca i tasti, oppure usa la tastiera del computer.</p>
+<noscript><p>Per la tastiera serve JavaScript. I capitoli di teoria si leggono lo stesso.</p></noscript>
+
+<section class="strumento" data-strumento hidden aria-label="Tastiera di allenamento">
+  <p class="strumento__ruota" role="note">Ruota il telefono in orizzontale: la tastiera ha più spazio.</p>
+  <div class="strumento__barra">
+    <button type="button" class="btn btn--ghost" data-esci hidden>✕ Esci</button>
+    <div class="gruppo" role="group" aria-labelledby="g-ottave"><span class="gruppo__titolo" id="g-ottave">Ottave</span>
+      <span class="seg"><button type="button" data-ottave="1" aria-pressed="false">1</button><button type="button" data-ottave="2" aria-pressed="false">2</button><button type="button" data-ottave="3" aria-pressed="false">3</button><button type="button" data-ottave="4" aria-pressed="false">4</button></span></div>
+    <div class="gruppo" role="group" aria-labelledby="g-da"><span class="gruppo__titolo" id="g-da">Parti da</span>
+      <span class="seg"><button type="button" data-da="36" aria-pressed="false">Do2</button><button type="button" data-da="48" aria-pressed="false">Do3</button><button type="button" data-da="60" aria-pressed="false">Do4</button></span></div>
+    <div class="gruppo" role="group" aria-labelledby="g-nomi"><span class="gruppo__titolo" id="g-nomi">Nomi</span>
+      <span class="seg"><button type="button" data-nomi="no" aria-pressed="false">Niente</button><button type="button" data-nomi="it" aria-pressed="false">Do Re Mi</button><button type="button" data-nomi="en" aria-pressed="false">C D E</button></span></div>
+    <button type="button" class="btn btn--ghost" data-bordone aria-pressed="false">Nota lunga</button>
+    <button type="button" class="btn btn--ghost" data-metro aria-pressed="false">♩ Metronomo</button>
+    <button type="button" class="btn btn--ghost" data-pieno>⛶ Schermo intero</button>
+  </div>
+
+  <div class="strumento__metro" data-metro-pannello hidden>
+    <div class="gruppo" role="group" aria-label="Battiti al minuto">
+      <button type="button" class="btn btn--ghost" data-bpm="-5" aria-label="5 in meno">−5</button>
+      <button type="button" class="btn btn--ghost" data-bpm="-1" aria-label="1 in meno">−1</button>
+      <output class="bpm" data-bpm-val>80</output>
+      <button type="button" class="btn btn--ghost" data-bpm="1" aria-label="1 in più">+1</button>
+      <button type="button" class="btn btn--ghost" data-bpm="5" aria-label="5 in più">+5</button>
+      <span>al minuto</span>
+    </div>
+    <input type="range" min="30" max="200" step="1" value="80" data-bpm-range aria-label="Battiti al minuto">
+    <button type="button" class="btn btn--ghost" data-tap>Batti il tempo</button>
+    <div class="gruppo" role="group" aria-labelledby="g-metro"><span class="gruppo__titolo" id="g-metro">Metro</span>
+      <span class="seg"><button type="button" data-batt="2" aria-pressed="false">2/4</button><button type="button" data-batt="3" aria-pressed="false">3/4</button><button type="button" data-batt="4" aria-pressed="false">4/4</button></span></div>
+    <span class="battiti" data-battiti aria-hidden="true"></span>
+    <span class="gioco__nota">Andamento: <strong data-andamento></strong></span>
+  </div>
+
+  <div class="strumento__tasti" data-tasti></div>
+  <p class="strumento__lettura" role="status" aria-live="polite" data-lettura></p>
+  <p class="gioco__nota" role="status" aria-live="polite" data-stato></p>
+
+  <details class="strumento__aiuto">
+    <summary>Come si suona</summary>
+    <ul>
+      <li><strong>Con il tocco o il mouse:</strong> premi un tasto per suonarlo; più dita insieme fanno un accordo.</li>
+      <li><strong>Con la tastiera del computer:</strong> le lettere <kbd>A W S E D F T G Y H U J K O L P ;</kbd> suonano i tasti, dal primo tasto bianco in poi.</li>
+      <li><strong>Con le frecce:</strong> vai su un tasto con Tab, spostati con le frecce, suona con Invio o Spazio.</li>
+      <li><strong>Intervallo:</strong> tocca due tasti: sotto leggi la distanza in semitoni e il suo nome. Il terzo tocco ricomincia.</li>
+      <li><strong>Nota lunga:</strong> la nota resta accesa, con il suono dell'organo, finché non la tocchi di nuovo: utile per cantarci sopra.</li>
+      <li><strong>Metronomo:</strong> primo battito accentato; «Batti il tempo» prende il ritmo dai tuoi tocchi.</li>
+    </ul>
+  </details>
+</section>
+<p class="teoria__bozza" role="note">Strumento in prova: la pagina non è ancora indicizzata. Non salva niente e non invia niente.</p>
+<p><a href="/teoria/">← Tutti i capitoli di teoria</a></p>
+</div>

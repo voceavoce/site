@@ -31,10 +31,11 @@ pagination:
 <section id="{{ s.id }}" aria-labelledby="{{ s.id }}-t">
   <h2 id="{{ s.id }}-t">{{ s.titolo }}</h2>
   {%- for p in s.paragrafi %}<p>{{ p }}</p>{% endfor %}
+  {%- if s.link %}<p><a class="btn" href="{{ s.link.href }}">{{ s.link.testo }}</a></p>{% endif %}
   {%- if s.clip %}
   <ul class="clip">
     {%- for c in s.clip %}
-    <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="/teoria/audio/intervalli/{{ c.id }}.mp3" aria-label="{{ c.didascalia }}"></audio>{% if teoria.clip.clip[c.id] %}{{ teoria.clip.clip[c.id].note | tastiera(c.id) | safe }}{% endif %}</li>
+    <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="/teoria/audio/intervalli/{{ c.id }}.mp3" aria-label="{{ c.didascalia }}"></audio>{% if teoria.clip.clip[c.id] %}{{ teoria.clip.clip[c.id].note | tastiera(c.id) | safe }}<a class="clip__prova" href="/teoria/strumento/?note={{ teoria.clip.clip[c.id].note | paramNote }}">Provala sulla tastiera<span class="sr-only">: {{ c.didascalia }}</span></a>{% endif %}</li>
     {%- endfor %}
   </ul>
   {%- endif %}

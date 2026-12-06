@@ -119,10 +119,11 @@
       "id": "allenarsi",
       "titolo": "Come ti alleni",
       "paragrafi": [
-        "Prendi una nota di riferimento, con il pianoforte o con la prima clip di questa pagina, e prova a cantare sopra di essa i vari intervalli: prima la terza, poi la quinta, poi l'ottava.",
+        "Prendi una nota di riferimento, con la tastiera di allenamento o con la prima clip di questa pagina, e prova a cantare sopra di essa i vari intervalli: prima la terza, poi la quinta, poi l'ottava.",
         "Quando studi la tua parte dai un nome agli intervalli che incontri: «qui salgo di terza», «qui scendo di quarta». Dopo poco li riconoscerai senza contare.",
         "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
-      ]
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
     }
   ],
   "domande": [
