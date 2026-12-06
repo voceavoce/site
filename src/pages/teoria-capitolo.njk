@@ -40,7 +40,21 @@ pagination:
   </ul>
   {%- endif %}
   {%- if s.riquadro %}<div class="riquadro"><h3>{{ s.riquadro.titolo }}</h3><p>{{ s.riquadro.testo }}</p></div>{% endif %}
-  {%- if s.repertorio %}<div class="riquadro"><h3>{{ s.repertorio.titolo }}</h3><p>{{ s.repertorio.testo }}</p></div>{% endif %}
+  {%- if s.repertorio %}
+  {%- set rl = repertori[s.id] %}
+  <div class="riquadro repertorio" id="{{ s.id }}-repertorio"><h3>{{ s.repertorio.titolo }}</h3><p>{{ s.repertorio.testo }}</p>
+    {%- if rl and (rl.video or rl.player or rl.brano) %}
+    {%- set nomeVoce = rl.voce | voiceName(lang) | lower %}
+    <ul class="repertorio__azioni" aria-label="Ascolta il passaggio: {{ rl.titolo }}, battuta {{ rl.battuta }}">
+      {%- if rl.video %}<li><a class="btn repertorio__video" href="{{ rl.video.url }}" target="_blank" rel="noopener" data-repertorio="video">Guarda nel video <span class="repertorio__dove">({{ nomeVoce }}, {% if not rl.video.esatto %}circa {% endif %}{{ rl.video.orologio }})</span><span class="sr-only">: su YouTube, si apre in una nuova scheda</span></a></li>{% endif %}
+      {%- if rl.player %}<li><a class="btn" href="{{ rl.player }}" data-repertorio="player">Ascolta e studia nel player da battuta {{ rl.battuta }}<span class="sr-only">, parte in evidenza: {{ nomeVoce }}</span></a></li>{% endif %}
+      {%- if rl.brano %}<li><a class="btn btn--ghost" href="{{ rl.brano }}" data-repertorio="brano">Tutto il brano<span class="sr-only">: {{ rl.titolo }}</span></a></li>{% endif %}
+    </ul>
+    {%- endif %}
+    {%- if rl and rl.inArrivo %}<p class="repertorio__nota">{{ rl.voce | voiceName(lang) }}: il video esce il <time datetime="{{ rl.inArrivo | isoDay }}">{{ rl.inArrivo | dateLong(lang) }}</time>{% if rl.player %}; intanto il passaggio si ascolta nel player{% endif %}.</p>{% endif %}
+    {%- if rl and rl.altri %}<p class="repertorio__nota"><a href="{{ rl.altri.url }}" data-repertorio="altri">{% if rl.altri.n == 1 %}Un altro brano di {{ rl.altri.nome }}{% else %}Altri {{ rl.altri.n }} brani di {{ rl.altri.nome }}{% endif %} sul sito, con i video voce per voce</a></p>{% endif %}
+  </div>
+  {%- endif %}
   {%- if s.tabella %}
   <table class="tabella-intervalli">
     <caption>{{ s.tabella.titolo }}</caption>
@@ -67,6 +81,14 @@ pagination:
     </ol>
   </div>
 </section>
+
+<nav class="scopri" aria-labelledby="scopri-h">
+  <h2 id="scopri-h">Continua a scoprire</h2>
+  <ul>
+    <li><a href="{{ 'it' | routeUrl('choir') }}">I brani del coro</a><span>: per ogni brano un video per voce e il player di studio, con la partitura che scorre mentre ascolti.</span></li>
+    <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener">Il canale YouTube di Voce a Voce<span class="sr-only"> (si apre in una nuova scheda)</span></a><span>: tutte le lezioni-video, voce per voce.</span></li>
+  </ul>
+</nav>
 </article>
 <aside class="pannello" data-gioco-pannello aria-labelledby="pannello-titolo"></aside>
 </div>

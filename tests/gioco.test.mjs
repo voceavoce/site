@@ -368,3 +368,66 @@ test("clip: la validazione delle note scova i difetti", () => {
   const base = JSON.parse(readFileSync(new URL("../content/teoria/intervalli.json", import.meta.url), "utf8"));
   assert.ok(problemiCapitolo(base, () => true, (id) => id !== "mel-su-quinta").some((x) => x.includes("senza note")));
 });
+
+// --- «Nel repertorio»: brano, voce, battuta e collegamenti calcolati a build --------------------------------------------
+import { problemiRepertorio, momentoVideo, orologio, collegamentiRepertorio, cercaBranoSuDisco } from "../src/_lib/teoria.js";
+const SYNC_AVE = JSON.parse(readFileSync(new URL("../content/player/ave-verum-corpus-mozart/sync.json", import.meta.url), "utf8"));
+const BRANO_AVE = JSON.parse(readFileSync(new URL("../content/generated/brani/ave-verum-corpus-mozart.json", import.meta.url), "utf8"));
+test("repertorio: il capitolo spedito punta all'Ave verum, tenore, battuta 32 (e il testo non cambia)", () => {
+  const base = JSON.parse(readFileSync(new URL("../content/teoria/intervalli.json", import.meta.url), "utf8"));
+  const r = base.sezioni.find((s) => s.id === "difficili").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: "ave-verum-corpus-mozart", voce: "T", battuta: 32 });
+  assert.match(r.testo, /^Nell'Ave verum corpus di Mozart \(K\. 618\), alla battuta 32/);
+  assert.deepEqual(problemiCapitolo(base, () => true, () => true, cercaBranoSuDisco(`${radice}content`)), []);
+});
+test("repertorio: la validazione scova slug, voce e battuta sbagliati con messaggi chiari", () => {
+  const cerca = cercaBranoSuDisco(`${radice}content`);
+  const p = (r) => { const out = []; problemiRepertorio({ titolo: "x", testo: "y", ...r }, (m) => out.push(m), cerca); return out; };
+  assert.deepEqual(p({}), [], "senza brano e' solo testo");
+  assert.deepEqual(p({ brano: "ave-verum-corpus-mozart", voce: "T", battuta: 32 }), []);
+  assert.match(p({ brano: "non-esiste-davvero", voce: "T", battuta: 1 })[0], /non e' nel catalogo/);
+  assert.match(p({ brano: "ave-verum-corpus-mozart", voce: "Q", battuta: 32 })[0], /voce Q inesistente \(voci: S, A, T, B\)/);
+  assert.match(p({ brano: "ave-verum-corpus-mozart", voce: "T", battuta: 999 })[0], /battuta 999 assente nel sync\.json/);
+  assert.match(p({ brano: "ave-verum-corpus-mozart", voce: "T", battuta: "32" })[0], /numero intero/);
+  assert.match(p({ brano: "Ave Verum!", voce: "T", battuta: 3 })[0], /slug non valido/);
+  assert.match(p({ voce: "T" })[0], /solo con «brano»/);
+  // e dentro il capitolo l'errore dice la sezione
+  const base = JSON.parse(readFileSync(new URL("../content/teoria/intervalli.json", import.meta.url), "utf8"));
+  base.sezioni.find((s) => s.id === "difficili").repertorio.battuta = 0;
+  assert.ok(problemiCapitolo(base, () => true, () => true, cerca).some((x) => x.startsWith("intervalli: sezione difficili, repertorio: brano ave-verum-corpus-mozart:")));
+});
+test("repertorio: il secondo del video nel capitolo FULL TEMPO (verificato sul video vero dell'Ave verum, tenore)", () => {
+  const tenore = BRANO_AVE.voci.find((v) => v.voce === "T");
+  const m = momentoVideo(tenore.capitoli, SYNC_AVE, 32);
+  // 565 (inizio FULL TEMPO) + 4 (card) - 0,5 (lead-in tolto nel montaggio) + 103,833 (battuta 32 nel sync) = 672,33 s
+  assert.ok(Math.abs(m.battutaSec - 672.333) < 0.01, String(m.battutaSec));
+  assert.equal(m.esatto, true, "il capitolo dura card + brano: nessun count-in");
+  assert.equal(m.sec, 669, "si apre 3 s prima, per sentire arrivare il passaggio");
+  assert.equal(orologio(m.sec), "11:09");
+  assert.equal(orologio(3723), "1:02:03");
+  // capitolo che non torna (count-in o montaggio diverso): «circa», con piu' anticipo
+  const strano = tenore.capitoli.map((c) => (c.titolo.startsWith("IN PAIRS") ? { ...c, sec: c.sec + 6 } : c));
+  const c = momentoVideo(strano, SYNC_AVE, 32);
+  assert.equal(c.esatto, false);
+  assert.equal(c.sec, 667);
+  assert.equal(momentoVideo(tenore.capitoli, SYNC_AVE, 999), null);
+  assert.equal(momentoVideo(tenore.capitoli.filter((x) => !x.titolo.startsWith("FULL TEMPO")), SYNC_AVE, 32), null);
+});
+test("repertorio: i collegamenti compaiono solo per cio' che e' pubblico", () => {
+  const url = (sez, slug) => `/${sez}/${slug}/`;
+  const r = { brano: "ave-verum-corpus-mozart", voce: "T", battuta: 32 };
+  const capitoli = BRANO_AVE.voci.find((v) => v.voce === "T").capitoli.map((c) => ({ sec: c.sec, label: c.titolo }));
+  const uscito = { ...BRANO_AVE, noindex: false, voci: [{ voce: "T", video_id: "9g4Q_z70w0c", capitoli }], vociInArrivo: [] };
+  const mozart = { "wolfgang-amadeus-mozart": [uscito, { slug: "jubilate-deo-mozart", noindex: false }, { slug: "x-mozart", noindex: true }] };
+  const l = collegamentiRepertorio(r, { piece: uscito, sync: SYNC_AVE, playerLinked: true, perCompositore: mozart, url });
+  assert.equal(l.video.url, "https://www.youtube.com/watch?v=9g4Q_z70w0c&t=669s");
+  assert.equal(l.player, "/study/ave-verum-corpus-mozart/?battuta=32&voce=T");
+  assert.equal(l.brano, "/pieces/ave-verum-corpus-mozart/");
+  assert.equal(l.inArrivo, null);
+  assert.deepEqual(l.altri, { url: "/composers/wolfgang-amadeus-mozart/", nome: "Mozart", n: 1 });
+  // video ancora programmato: niente link a YouTube ne' alla scheda, solo la data; player solo se collegabile
+  const programmato = { ...BRANO_AVE, noindex: true, voci: [], vociInArrivo: [{ voce: "T", pubblica_dal: "2026-12-29T15:30:00Z" }] };
+  const p = collegamentiRepertorio(r, { piece: programmato, sync: SYNC_AVE, playerLinked: false, url });
+  assert.deepEqual([p.video, p.player, p.brano, p.altri, p.inArrivo], [null, null, null, null, "2026-12-29T15:30:00Z"]);
+  assert.equal(collegamentiRepertorio(r, { piece: undefined, url }), null);
+});

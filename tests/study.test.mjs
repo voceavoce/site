@@ -268,3 +268,21 @@ test("allVoicesState: tutte le voci a pieno volume e non mute, da qualunque stat
   assert.deepEqual(allVoicesState(soloState(base, "t")), base);
   assert.deepEqual(effectiveGains(allVoicesState(soloState(myVoiceState(base, "s"), "t"))), { s: 1, a: 1, t: 1 });
 });
+
+// --- partenza dall'indirizzo (?battuta=N&voce=T): link dalle pagine di teoria ---------------------------------------
+test("partenzaDaIndirizzo: battuta stampata e voce; valori non validi ignorati", async () => {
+  const { partenzaDaIndirizzo, indexOfMeasureNumber } = await import("../src/assets/js/study/timeline.js");
+  // con un ritornello: la battuta 2 compare due volte, vale il primo passaggio
+  const sync = { battute: [{ m: 0, numero: "1", t: 0.5 }, { m: 1, numero: "2", t: 2 }, { m: 0, numero: "1", t: 3.5 }, { m: 1, numero: "2", t: 5 }, { m: 2, numero: "3", t: 6.5 }], fine: 8 };
+  const tracce = [{ voce: "S", chiave: "soprano", tipo: "voce" }, { voce: "T", chiave: "tenore", tipo: "voce" }, { voce: "ACC", chiave: "accompagnamento", tipo: "accompagnamento" }];
+  assert.equal(indexOfMeasureNumber(sync, 2), 1);
+  assert.equal(indexOfMeasureNumber(sync, "3"), 4);
+  assert.equal(indexOfMeasureNumber(sync, 9), -1);
+  assert.deepEqual(partenzaDaIndirizzo("?battuta=3&voce=T", sync, tracce), { indice: 4, numero: "3", chiave: "tenore" });
+  assert.deepEqual(partenzaDaIndirizzo("?voce=soprano", sync, tracce), { indice: -1, numero: null, chiave: "soprano" });
+  for (const q of ["", "?battuta=", "?battuta=0", "?battuta=-2", "?battuta=2.5", "?battuta=abc", "?battuta=99", "?battuta=1e2", "?battuta=%3Cb%3E"]) {
+    assert.equal(partenzaDaIndirizzo(q, sync, tracce).indice, -1, q);
+  }
+  assert.equal(partenzaDaIndirizzo("?voce=ACC", sync, tracce).chiave, null, "l'accompagnamento non e' una voce da evidenziare");
+  assert.equal(partenzaDaIndirizzo("?voce=X", sync, tracce).chiave, null);
+});

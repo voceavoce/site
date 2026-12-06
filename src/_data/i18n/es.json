@@ -355,6 +355,7 @@
       "loading": "Cargando el audio: {n} de {total} pistas…",
       "ready": "Audio listo. Pulsa Reproducir.",
       "ended": "Fin de la obra.",
+      "fromMeasure": "Listo desde el compás {n}. Pulsa Reproducir.",
       "zoom": "Partitura al {z} %.",
       "play": "Reproducir",
       "pause": "Pausa",

@@ -355,6 +355,7 @@
       "loading": "Chargement de l'audio : {n} pistes sur {total}…",
       "ready": "Audio prêt. Appuie sur Lire.",
       "ended": "Fin de la pièce.",
+      "fromMeasure": "Prêt à partir de la mesure {n}. Appuie sur Lire.",
       "zoom": "Partition à {z} %.",
       "play": "Lire",
       "pause": "Pause",

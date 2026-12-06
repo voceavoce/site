@@ -355,6 +355,7 @@
       "loading": "Loading audio: {n} of {total} tracks…",
       "ready": "Audio ready. Press Play.",
       "ended": "End of the piece.",
+      "fromMeasure": "Ready from bar {n}. Press Play.",
       "zoom": "Score at {z}%.",
       "play": "Play",
       "pause": "Pause",

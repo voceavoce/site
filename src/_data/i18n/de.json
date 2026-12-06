@@ -355,6 +355,7 @@
       "loading": "Audio wird geladen: {n} von {total} Spuren…",
       "ready": "Audio bereit. Drücke Abspielen.",
       "ended": "Ende des Stücks.",
+      "fromMeasure": "Bereit ab Takt {n}. Drücke Abspielen.",
       "zoom": "Partitur bei {z} %.",
       "play": "Abspielen",
       "pause": "Pause",

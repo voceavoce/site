@@ -112,7 +112,10 @@
       ],
       "repertorio": {
         "titolo": "Nel repertorio",
-        "testo": "Nell'Ave verum corpus di Mozart (K. 618), alla battuta 32 della nostra edizione di studio, il tenore canta si, la, sol e poi salta a do diesis. Da sol a do diesis, contando le note (sol, la, si, do), è una quarta; ma il do è alterato con un diesis: l'intervallo diventa una quarta eccedente, sei semitoni, un tritono. È un salto, non un passo: da preparare con attenzione."
+        "testo": "Nell'Ave verum corpus di Mozart (K. 618), alla battuta 32 della nostra edizione di studio, il tenore canta si, la, sol e poi salta a do diesis. Da sol a do diesis, contando le note (sol, la, si, do), è una quarta; ma il do è alterato con un diesis: l'intervallo diventa una quarta eccedente, sei semitoni, un tritono. È un salto, non un passo: da preparare con attenzione.",
+        "brano": "ave-verum-corpus-mozart",
+        "voce": "T",
+        "battuta": 32
       }
     },
     {

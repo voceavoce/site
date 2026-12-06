@@ -355,6 +355,7 @@
       "loading": "Caricamento dell'audio: {n} di {total} tracce…",
       "ready": "Audio pronto. Premi Riproduci.",
       "ended": "Fine del brano.",
+      "fromMeasure": "Pronto dalla battuta {n}. Premi Riproduci.",
       "zoom": "Partitura al {z}%.",
       "play": "Riproduci",
       "pause": "Pausa",

@@ -65,6 +65,29 @@ export function indexOfScoreMeasure(sync, m, near = 0) {
 }
 
 /**
+ * Prima occorrenza (in ordine di esecuzione) della battuta con il numero STAMPATO in partitura `numero` (sync.battute[].numero,
+ * stringa); -1 se non c'e'. Con i ritornelli si prende il primo passaggio.
+ */
+export function indexOfMeasureNumber(sync, numero) {
+  const n = String(numero);
+  return sync.battute.findIndex((x) => String(x.numero) === n);
+}
+
+/**
+ * Punto di partenza chiesto dall'indirizzo del player (link dalle pagine di teoria): `?battuta=32&voce=T`.
+ * Ritorna `{ indice, numero, chiave }`: indice nell'elenco di esecuzione (-1 se la battuta manca o non e' valida) e la
+ * chiave della traccia della voce (codice "T" o chiave "tenore"; null se non c'e' o e' l'accompagnamento). Pura.
+ */
+export function partenzaDaIndirizzo(search, sync, tracce = []) {
+  const q = new URLSearchParams(search);
+  const b = (q.get("battuta") ?? "").trim();
+  const indice = /^[1-9]\d{0,4}$/.test(b) ? indexOfMeasureNumber(sync, b) : -1;
+  const v = (q.get("voce") ?? "").trim();
+  const t = v ? tracce.find((x) => x.tipo !== "accompagnamento" && (x.voce === v || x.chiave === v)) : null;
+  return { indice, numero: indice >= 0 ? String(sync.battute[indice].numero) : null, chiave: t?.chiave ?? null };
+}
+
+/**
  * Orologio unico. Dato l'ancoraggio (posizione `anchorPos` all'istante `anchorTime` dell'AudioContext), la velocita'
  * `rate` e l'eventuale loop {start,end}, ritorna la posizione in secondi al tempo `now`.
  * Con il loop, se all'ancoraggio la posizione era prima di `end`, quando la testina supera `end` rientra da `start`.

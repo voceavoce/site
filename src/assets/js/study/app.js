@@ -5,7 +5,7 @@ import { StudyEngine, StudyError } from "./engine.js";
 import { bindMixer } from "./mixer.js";
 import { bindLoop } from "./loop.js";
 import { createScore } from "./score.js";
-import { measureIndexAt, timeOfMeasure, indexOfScoreMeasure, formatClock, startForPlay } from "./timeline.js";
+import { measureIndexAt, timeOfMeasure, indexOfScoreMeasure, formatClock, startForPlay, partenzaDaIndirizzo } from "./timeline.js";
 import { frazioneInBattuta, opzioniPartitura } from "./cursore.js";
 import { percentuale, pienoAlPlay } from "./schermo.js";
 import { mailSegnalazione } from "./segnalazione.js";
@@ -164,6 +164,10 @@ async function main(data) {
   // La propria voce: fascia gialla sul suo rigo, come nei video. Parte quando si sceglie la voce o si preme il pulsante.
   const voiceKeys = manifest.tracce.filter((t) => t.tipo !== "accompagnamento").map((t) => t.chiave);
   const mySelect = $("[data-myvoice-select]");
+  // Link da fuori (es. le pagine di teoria): ?battuta=32&voce=T. La voce si sceglie subito (fascia gialla), la battuta a
+  // caricamento finito; valori non validi si ignorano. Niente riproduzione automatica: parte solo con Riproduci.
+  const partenza = partenzaDaIndirizzo(location.search, sync, manifest.tracce);
+  if (mySelect && partenza.chiave) mySelect.value = partenza.chiave;
   let mine = mySelect ? voiceKeys.indexOf(mySelect.value) : -1; // la voce gia' scelta nel menu all'apertura
   const showMine = () => { mine = voiceKeys.indexOf(mySelect.value); score?.setMyVoice(mine, voiceKeys.length); };
   if (mySelect) { mySelect.addEventListener("change", showMine); $("[data-myvoice]")?.addEventListener("click", showMine); }
@@ -288,4 +292,9 @@ async function main(data) {
   else if (engine.stretchOk) say(L.ready);
   await scorePromise;
   update();
+  if (partenza.indice >= 0 && engine.tracks.size) {
+    engine.seek(timeOfMeasure(sync, partenza.indice));
+    update();
+    if (!fallbackAttivo) say(L.fromMeasure.replace("{n}", partenza.numero)); // il ripiego sugli strumenti resta annunciato
+  }
 }
