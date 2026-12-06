@@ -53,10 +53,12 @@ function spegniTasti() {
   timerTasti = [];
   if (typeof document !== "undefined") document.querySelectorAll(".tasto--suona").forEach((n) => n.classList.remove("tasto--suona"));
 }
-function accendiTasti(id) {
+// La stessa clip puo' comparire in piu' sezioni (e nel quiz): si accende SOLO la tastiera dello stesso elemento (<li>) del pulsante
+// premuto. Niente ripiego sulla prima tastiera con quell'id: sarebbe quella di un'altra sezione e, nel quiz, svelerebbe la risposta.
+function accendiTasti(id, origine) {
   spegniTasti();
   const clip = stato.clip[id];
-  const fig = document.querySelector(`figure.tastiera[data-clip="${CSS.escape(id)}"]`);
+  const fig = origine?.closest?.("li")?.querySelector(`figure.tastiera[data-clip="${CSS.escape(id)}"]`);
   if (!clip || !fig) return;
   const cambia = (midi, su) => fig.querySelectorAll(`[data-midi="${midi}"]`).forEach((n) => n.classList.toggle("tasto--suona", su));
   for (const e of eventiTastiera(clip.note)) {
@@ -65,7 +67,7 @@ function accendiTasti(id) {
   }
 }
 if (typeof document !== "undefined") {
-  document.addEventListener("voceavoce:ascolto", (e) => accendiTasti(e.detail?.clip));
+  document.addEventListener("voceavoce:ascolto", (e) => accendiTasti(e.detail?.clip, e.target));
   document.addEventListener("voceavoce:ascolto-fine", spegniTasti);
 }
 
@@ -144,7 +146,7 @@ function pulsanteStrumenti(id, etichetta, descrizione, ripiego) {
       b.setAttribute("aria-pressed", "true");
       segno.textContent = "■";
       testo.textContent = "Ferma";
-      document.dispatchEvent(new CustomEvent("voceavoce:ascolto", { detail: { clip: id, sorgente: "strumenti" } }));
+      b.dispatchEvent(new CustomEvent("voceavoce:ascolto", { bubbles: true, detail: { clip: id, sorgente: "strumenti" } })); // risale fino a document
     } catch {
       riposo();
       ripiego("Gli strumenti non si sono caricati: uso il file MP3.");

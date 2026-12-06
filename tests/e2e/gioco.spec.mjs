@@ -161,6 +161,9 @@ test("ascolti: nel quiz la domanda d'ascolto ha il pulsante «Ascolta», non il 
   await expect(page.locator(".gioco__ascolti .ascolto__btn").first()).toBeVisible();
   await expect(page.locator(".gioco__ascolti audio")).toHaveCount(0);
   await expect(page.locator(".gioco figure.tastiera")).toHaveCount(0);
+  await page.locator(".gioco__ascolti .ascolto__btn").first().click();
+  await page.clock.runFor(1500);
+  await expect(page.locator(".tasto--suona")).toHaveCount(0);                          // nemmeno la tastiera della lezione: svelerebbe la risposta
 });
 
 test("tastiera: ogni clip della lezione ha la sua, con le note evidenziate e la didascalia a parole", async ({ page }) => {
@@ -197,6 +200,40 @@ test("tastiera: i tasti si accendono con le note mentre la clip suona e si speng
   await page.clock.runFor(4000);                                                      // fine della clip
   await expect(fig.locator(".tasto--suona")).toHaveCount(0);
   expect(errori).toEqual([]);
+});
+
+test("tastiera: una clip che compare in due sezioni accende la tastiera della sezione dove si preme, non la prima", async ({ page }) => {
+  await page.goto(CAP);
+  const figure = page.locator('figure.tastiera[data-clip="mel-su-terza"]');
+  expect(await figure.count()).toBeGreaterThanOrEqual(2);                              // «Do-mi» e «Terza maggiore: piu' luminosa»
+  const secondo = page.locator('li:has(figure.tastiera[data-clip="mel-su-terza"])').nth(1);
+  await secondo.locator(".ascolto__btn").click();
+  await page.clock.runFor(200);
+  await expect(figure.nth(1).locator('rect[data-midi="60"]')).toHaveClass(/tasto--suona/);
+  await expect(figure.nth(0).locator(".tasto--suona")).toHaveCount(0);                 // la prima non si tocca
+  await page.clock.runFor(1100);
+  await expect(figure.nth(1).locator('rect[data-midi="64"]')).toHaveClass(/tasto--suona/);
+  await page.clock.runFor(4000);
+  await expect(page.locator(".tasto--suona")).toHaveCount(0);
+});
+
+test("tastiera: OGNI tastiera della lezione si accende col proprio pulsante (anche «Quinta che sale») e nessun'altra", async ({ page }) => {
+  await page.goto(CAP);
+  const voci = page.locator("li:has(figure.tastiera)");
+  const n = await voci.count();
+  expect(n).toBeGreaterThanOrEqual(14);
+  for (let i = 0; i < n; i++) {
+    const voce = voci.nth(i);
+    const id = await voce.locator("figure.tastiera").getAttribute("data-clip");
+    const attese = await page.evaluate((id) => JSON.parse(document.getElementById("gioco-clip").textContent).clip[id].note[0][2], id);
+    await voce.locator(".ascolto__btn").click();
+    await page.clock.runFor(200);                                                      // la prima nota e' accesa
+    await expect(voce.locator(`rect[data-midi="${attese}"].tasto--suona`), `${id} (voce ${i})`).toHaveCount(1);
+    await expect(page.locator("figure.tastiera .tasto--suona"), `${id}: solo la propria tastiera`).toHaveCount(await voce.locator("figure.tastiera .tasto--suona").count());
+    await expect(voce.locator("figure.tastiera .tasto--suona").first()).toBeVisible();
+    await voce.locator(".ascolto__btn").click();                                      // ferma
+    await expect(page.locator(".tasto--suona")).toHaveCount(0);
+  }
 });
 
 test("ascolti con gli strumenti: il pulsante suona, annuncia l'evento, si ferma da solo, e uno alla volta", async ({ page }) => {
