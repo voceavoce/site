@@ -237,7 +237,7 @@ test("codice: un codice con id di domande sconosciuti non genera ripassi fantasm
 });
 
 // --- contenuto: il capitolo vero e la validazione -----------------------------------------------------------
-import { caricaTeoria, problemiCapitolo } from "../src/_lib/teoria.js";
+import { caricaTeoria, problemiCapitolo, problemiClip } from "../src/_lib/teoria.js";
 import { readFileSync } from "node:fs";
 const radice = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 test("teoria: il capitolo spedito e' valido (clip esistenti, risposte dentro le opzioni, tutti e tre i livelli)", () => {
@@ -260,4 +260,56 @@ test("teoria: la validazione scova i difetti", () => {
   assert.ok(p.some((x) => x.includes("fuori dalle opzioni")) && p.some((x) => x.includes("doppio")) && p.some((x) => x.includes("inesistente")) && p.some((x) => x.includes("stato_revisione")));
   const corto = { ...base, domande: base.domande.slice(0, 3) };
   assert.ok(problemiCapitolo(corto).some((x) => x.includes("almeno 8")));
+});
+
+// --- ascolto: due sorgenti (MP3 / strumenti del sito) -------------------------------------------------------
+import { leggiModo, salvaModo, partiDaClip, fineAttesaMs, normalizzaModo, MODO_PREDEFINITO } from "../src/assets/js/gioco/audio.js";
+const storageProva = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), m }; };
+test("audio: il modo predefinito e' MP3, si ricorda, e ?suono= vince e si ricorda", () => {
+  const st = storageProva();
+  assert.equal(MODO_PREDEFINITO, "mp3");
+  assert.equal(leggiModo(st, ""), "mp3");
+  salvaModo(st, "strumenti");
+  assert.equal(leggiModo(st, ""), "strumenti");
+  assert.equal(leggiModo(st, "?suono=mp3"), "mp3");
+  assert.equal(leggiModo(st, ""), "mp3", "il parametro dell'indirizzo viene ricordato");
+  assert.equal(leggiModo(st, "?suono=boh"), "mp3", "valore sconosciuto: si ignora");
+  assert.equal(normalizzaModo("xyz"), "mp3");
+});
+test("audio: senza storage o con storage che lancia non si rompe niente", () => {
+  assert.equal(leggiModo(null, ""), "mp3");
+  const rotto = { getItem() { throw new Error("no"); }, setItem() { throw new Error("no"); } };
+  assert.equal(leggiModo(rotto, ""), "mp3");
+  assert.doesNotThrow(() => salvaModo(rotto, "strumenti"));
+  assert.equal(leggiModo(rotto, "?suono=strumenti"), "strumenti");
+});
+test("audio: una clip diventa la parte per il Synth del player (note in ms, durata in secondi)", () => {
+  const clip = { note: [[0, 1000, 60], [1000, 1600, 67]], durata_ms: 2950 };
+  const { parti, durata } = partiDaClip(clip);
+  assert.deepEqual(parti, [{ chiave: "clip", notes: clip.note }]);
+  assert.equal(durata, 2.95);
+  assert.equal(fineAttesaMs(clip), 3300);
+});
+test("clip: ogni clip citata dal capitolo ha le note, e sono valide", () => {
+  const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
+  const c = t.capitoli.find((x) => x.id === "intervalli");
+  const usate = new Set([...c.sezioni.flatMap((x) => (x.clip || []).map((k) => k.id)), ...c.domande.flatMap((d) => d.clip || [])]);
+  assert.ok(usate.size >= 10);
+  for (const id of usate) assert.ok(t.clip.clip[id], `mancano le note di ${id}`);
+  assert.deepEqual(problemiClip(t.clip), []);
+  // la quinta salendo: do4 per 1 s, poi sol4
+  assert.deepEqual(t.clip.clip["mel-su-quinta"].note.map((n) => n[2]), [60, 67]);
+});
+test("clip: la validazione delle note scova i difetti", () => {
+  const ok = { schema: 1, clip: { a: { note: [[0, 1000, 60], [1000, 500, 67]], durata_ms: 1900 } } };
+  assert.deepEqual(problemiClip(ok), []);
+  const male = (clip) => problemiClip({ schema: 1, clip: { a: clip } });
+  assert.ok(male({ note: [], durata_ms: 10 }).some((x) => x.includes("nessuna nota")));
+  assert.ok(male({ note: [[0, 1000, 20]], durata_ms: 2000 }).some((x) => x.includes("nota non valida")));
+  assert.ok(male({ note: [[0, 1000.5, 60]], durata_ms: 2000 }).some((x) => x.includes("nota non valida")));
+  assert.ok(male({ note: [[500, 100, 60], [0, 100, 62]], durata_ms: 2000 }).some((x) => x.includes("in ordine")));
+  assert.ok(male({ note: [[0, 1000, 60]], durata_ms: 900 }).some((x) => x.includes("durata_ms")));
+  assert.ok(problemiClip({ schema: 2, clip: {} }).length === 1);
+  const base = JSON.parse(readFileSync(new URL("../content/teoria/intervalli.json", import.meta.url), "utf8"));
+  assert.ok(problemiCapitolo(base, () => true, (id) => id !== "mel-su-quinta").some((x) => x.includes("senza note")));
 });

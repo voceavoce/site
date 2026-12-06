@@ -171,3 +171,81 @@ test.describe("senza JavaScript", () => {
     await expect(page.getByRole("heading", { name: "Gli intervalli", level: 1 })).toBeVisible();
   });
 });
+
+// --- ascolti: due sorgenti selezionabili (T-1184) ---------------------------------------------------------------
+const PRIMO_PULSANTE = ".clip .ascolto__btn";
+
+test("ascolti: si parte dagli MP3, si passa agli strumenti del sito, la scelta si ricorda e le due scelte restano allineate", async ({ page }) => {
+  await page.goto(CAP);
+  await expect(page.locator(".suono")).toHaveCount(2);                       // una in alto, una sopra il quiz
+  await expect(page.locator(".suono input[value=mp3]").first()).toBeChecked();
+  const nClip = await page.locator(".clip li").count();
+  await expect(page.locator(".clip audio")).toHaveCount(nClip);
+  await expect(page.locator(PRIMO_PULSANTE)).toHaveCount(0);
+  await page.locator(".suono input[value=strumenti]").first().check();
+  await expect(page.locator(".clip audio")).toHaveCount(0);
+  await expect(page.locator(PRIMO_PULSANTE)).toHaveCount(nClip);
+  await expect(page.locator(".suono input[value=strumenti]").nth(1)).toBeChecked();   // l'altra copia del selettore segue
+  await page.reload();
+  await expect(page.locator(PRIMO_PULSANTE)).toHaveCount(nClip);                       // scelta ricordata
+  await page.locator(".suono input[value=mp3]").nth(1).check();
+  await expect(page.locator(".clip audio")).toHaveCount(nClip);
+  await page.goto(`${CAP}?suono=strumenti`);                                           // l'indirizzo vince, per i link di prova
+  await expect(page.locator(PRIMO_PULSANTE)).toHaveCount(nClip);
+});
+
+test("ascolti: nel quiz la domanda d'ascolto cambia sorgente al volo", async ({ page }) => {
+  await page.goto(CAP);
+  const dom = await dati(page);
+  await page.locator("#quiz-inizia").click();
+  for (let i = 0; i < 8 && !(await page.locator(".gioco__ascolti").count()); i++) {
+    const testo = (await page.locator("#domanda-testo").textContent()).trim();
+    const d = dom.find((x) => x.testo === testo);
+    await page.locator(".opzione", { hasText: d.opzioni[d.giusta] }).first().click();
+    await page.locator("#quiz-avanti").click();
+  }
+  await expect(page.locator(".gioco__ascolti audio").first()).toBeVisible();
+  await page.locator(".suono input[value=strumenti]").nth(1).check();
+  await expect(page.locator(".gioco__ascolti audio")).toHaveCount(0);
+  await expect(page.locator(".gioco__ascolti .ascolto__btn").first()).toBeVisible();
+  await expect(page.locator(".gioco__ascolti .ascolto__btn").first()).toHaveAttribute("aria-pressed", "false");
+});
+
+test("ascolti con gli strumenti: il pulsante suona, annuncia l'evento, si ferma da solo, e uno alla volta", async ({ page }) => {
+  const errori = [];
+  page.on("pageerror", (e) => errori.push(String(e)));
+  await page.goto(`${CAP}?suono=strumenti`);
+  await page.evaluate(() => { window.__asc = []; document.addEventListener("voceavoce:ascolto", (e) => window.__asc.push(e.detail)); });
+  const pulsanti = page.locator(PRIMO_PULSANTE);
+  await expect(pulsanti.first()).toHaveAccessibleName(/\S/);
+  await pulsanti.first().click();
+  await expect(pulsanti.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(pulsanti.first()).toContainText("Ferma");
+  expect(await page.evaluate(() => window.__asc.length)).toBe(1);
+  const det = await page.evaluate(() => window.__asc[0]);
+  expect(det.sorgente).toBe("strumenti");
+  expect(Object.keys(det).sort()).toEqual(["clip", "sorgente"]);                      // nessun dato personale
+  await pulsanti.nth(1).click();                                                       // un altro: il primo si ferma
+  await expect(pulsanti.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(pulsanti.first()).toHaveAttribute("aria-pressed", "false");
+  await pulsanti.nth(1).click();                                                       // secondo clic = ferma
+  await expect(pulsanti.nth(1)).toHaveAttribute("aria-pressed", "false");
+  await pulsanti.first().click();
+  await expect(pulsanti.first()).toHaveAttribute("aria-pressed", "true");
+  await page.clock.runFor(6000);                                                       // la clip finisce da sola
+  await expect(pulsanti.first()).toHaveAttribute("aria-pressed", "false");
+  expect(errori).toEqual([]);
+});
+
+test.describe("campioni non raggiungibili", () => {
+  // il service worker del sito serve i campioni dalla sua cache e le sue richieste non passano da page.route: lo si spegne
+  test.use({ serviceWorkers: "block" });
+  test("ascolti con gli strumenti: se i campioni non si caricano si ricade sul file MP3 e lo si dice", async ({ page }) => {
+    await page.route("**/assets/strumenti/**", (r) => r.abort());
+    await page.goto(`${CAP}?suono=strumenti`);
+    const primo = page.locator(".clip .ascolto-wrap").first();
+    await primo.locator("button").click();
+    await expect(primo.locator("audio")).toHaveCount(1);
+    await expect(primo).toContainText("uso il file MP3");
+  });
+});

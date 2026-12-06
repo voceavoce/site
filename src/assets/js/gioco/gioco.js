@@ -9,9 +9,9 @@ import { applicaEsito } from "./esito.js";
 import { dovute, prossima } from "./ripasso.js";
 import { MEDAGLIE } from "./medaglie.js";
 import { codiceDa, statoDaCodice, ErroreCodice } from "./codice.js";
+import { inizializzaAudio, ascoltoVivo, potenziaClipStatiche, montaSceltaSuono } from "./audio.js";
 
 const NUMERO_DOMANDE = 8;
-const BASE_AUDIO = "/teoria/audio/intervalli/";
 
 /** Crea un elemento: el("button", {type:"button", class:"btn"}, "testo", altroNodo). */
 export function el(tag, attr = {}, ...figli) {
@@ -184,7 +184,7 @@ function montaQuiz(radice, ctx, dati) {
       if (d.clip?.length) {
         radice.append(el("div", { class: "gioco__ascolti" }, d.clip.map((id, i) => el("figure", { class: "gioco__ascolto" },
           d.clip.length > 1 ? el("figcaption", {}, `Ascolto ${"AB"[i]}`) : el("figcaption", {}, "Ascolta"),
-          el("audio", { controls: true, preload: "auto", src: `${BASE_AUDIO}${id}.mp3`, "aria-label": d.clip.length > 1 ? `Ascolto ${"AB"[i]}` : "Ascolta le due note" })))));
+          ascoltoVivo({ id, preload: "auto", etichetta: d.clip.length > 1 ? `Ascolto ${"AB"[i]}` : "Ascolta le due note" })))));
       }
       const opzioni = el("div", { class: "gioco__opzioni", role: "group", "aria-labelledby": "domanda-testo" });
       const feed = el("div", { class: "gioco__feedback", role: "status", "aria-live": "polite" });
@@ -256,6 +256,9 @@ function avvia() {
   const quiz = document.querySelector("[data-gioco-app]");
   const dati = leggiJson("gioco-dati");
   document.querySelectorAll("[data-gioco-statico]").forEach((n) => { n.hidden = true; });
+  inizializzaAudio({ clip: leggiJson("gioco-clip")?.clip || {}, storage: storageDelBrowser(), ricerca: location.search });
+  potenziaClipStatiche();
+  document.querySelectorAll("[data-gioco-suono]").forEach(montaSceltaSuono);
   if (quiz && dati) { quiz.hidden = false; montaQuiz(quiz, ctx, dati); }
   const pannello = document.querySelector("[data-gioco-pannello]");
   if (pannello) montaPannello(pannello, ctx);
