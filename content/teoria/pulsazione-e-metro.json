@@ -1,0 +1,209 @@
+{
+  "id": "pulsazione-e-metro",
+  "ordine": 3,
+  "prerequisiti": ["alto-basso-lungo-corto"],
+  "lingua": "it",
+  "titolo": "La pulsazione e il metro",
+  "sintesi": "Il battito regolare che regge la musica, gli accenti forti e deboli, la battuta e le indicazioni 2/4, 3/4 e 4/4.",
+  "descrizione": "Pulsazione, accenti, battuta e stanghetta, i tempi 2/4, 3/4 e 4/4 e come si batte il tempo: capitolo di teoria musicale per coristi, con ascolti al pianoforte, figure sul rigo e un quiz.",
+  "durata_lettura_min": 8,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire la pulsazione di un brano e batterla con la mano o col piede;",
+    "riconoscere a orecchio se un brano va in 2, in 3 o in 4;",
+    "leggere le indicazioni di tempo 2/4, 3/4 e 4/4;",
+    "battere il tempo in 2, in 3 e in 4 come un direttore."
+  ],
+  "sezioni": [
+    {
+      "id": "pulsazione",
+      "titolo": "La pulsazione",
+      "paragrafi": [
+        "Quando ascolti una canzone e batti il piede senza pensarci, segui la sua pulsazione: una serie di battiti regolari, sempre alla stessa distanza, come il ticchettio di un orologio.",
+        "La pulsazione può essere lenta o veloce, e si misura in battiti al minuto: il metronomo serve proprio a suonarla. Le clip di questo capitolo vanno a 100 battiti al minuto.",
+        "Cantare insieme vuol dire prima di tutto stare sulla stessa pulsazione: se ognuno va con il suo passo, il coro si sfilaccia."
+      ],
+      "clip": [
+        { "id": "pulsazione", "didascalia": "Otto battiti regolari, tutti uguali.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "accenti",
+      "titolo": "Forte e debole: il metro",
+      "paragrafi": [
+        "I battiti di un brano non pesano tutti uguale: alcuni sono più marcati. Il battito che pesa di più si chiama battito forte, o accento; gli altri sono deboli. Forte e deboli si ripetono sempre nello stesso giro, e questo giro si chiama metro.",
+        "In 2 il giro è forte, debole: come un passo di marcia. In 3 è forte, debole, debole: come un valzer. In 4 è forte, debole, mezzo forte, debole: il terzo battito pesa un po', meno del primo.",
+        "Nelle clip il battito forte ha anche una nota grave sotto: aiuta a sentire dove il giro ricomincia."
+      ],
+      "clip": [
+        { "id": "metro-2", "didascalia": "In 2: forte, debole.", "tastiera": false },
+        { "id": "metro-3", "didascalia": "In 3: forte, debole, debole.", "tastiera": false },
+        { "id": "metro-4", "didascalia": "In 4: forte, debole, mezzo forte, debole.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "battuta",
+      "titolo": "La battuta e la stanghetta",
+      "paragrafi": [
+        "Sul rigo ogni giro del metro sta dentro una battuta, che si chiama anche misura. Le battute sono separate da linee verticali, le stanghette. Subito dopo una stanghetta c'è il primo battito della battuta, quello forte.",
+        "Nella figura le battute sono in 3: tre note, ognuna lunga un battito. Il segno > sotto la prima nota di ogni battuta è un accento: qui lo abbiamo messo per mostrarti il battito forte. Nelle partiture vere lo trovi solo dove il compositore vuole una nota più marcata del solito."
+      ],
+      "figura": {
+        "id": "battute-in-3",
+        "alt": "Rigo in chiave di violino con l'indicazione 3/4 e tre battute separate da stanghette. In ogni battuta tre note nere uguali; la prima ha sotto un segno di accento a forma di punta di freccia.",
+        "didascalia": "Tre battute in 3: dopo ogni stanghetta il giro ricomincia, forte, debole, debole."
+      }
+    },
+    {
+      "id": "tempi",
+      "titolo": "Il tempo scritto: 2/4, 3/4, 4/4",
+      "paragrafi": [
+        "All'inizio del brano, dopo la chiave, trovi due numeri uno sopra l'altro: l'indicazione di tempo. Il numero di sopra dice quanti battiti ci sono in ogni battuta: 2, 3 o 4. Il numero di sotto dice quale figura vale un battito: il 4 indica la semiminima, la nota nera con il gambo.",
+        "Si legge «due quarti», «tre quarti», «quattro quarti». Le figure e le loro durate saranno l'argomento di un capitolo successivo: per ora basta sapere che in questi tre tempi ogni semiminima dura un battito.",
+        "Al posto di 4/4 a volte trovi una grande C all'inizio del rigo: vuol dire la stessa cosa."
+      ],
+      "figura": {
+        "id": "frazioni-2-3-4",
+        "alt": "Rigo in chiave di violino con sei battute di note nere: le prime due, con l'indicazione 2/4, hanno due note ciascuna; le due seguenti, con 3/4, tre note; le ultime due, con 4/4, quattro note. La prima nota di ogni battuta ha l'accento.",
+        "didascalia": "2/4, 3/4 e 4/4: il numero di sopra è il numero di battiti in ogni battuta."
+      }
+    },
+    {
+      "id": "battere",
+      "titolo": "Battere il tempo",
+      "paragrafi": [
+        "Il direttore di coro mostra la pulsazione con la mano: ogni battito è un movimento, e il primo, quello forte, va sempre verso il basso.",
+        "In 2: giù, su. In 3: giù, verso l'esterno (a destra, se usi la mano destra), su. In 4: giù, verso l'interno (a sinistra), verso l'esterno (a destra), su.",
+        "Prova con le clip del metro qui sopra: ascoltale e batti il tempo con la mano, contando ad alta voce «uno, due», «uno, due, tre», «uno, due, tre, quattro»."
+      ]
+    },
+    {
+      "id": "brano-in-3",
+      "titolo": "Un brano in 3",
+      "paragrafi": [
+        "Ora prova con un brano vero, cantato dal coro. Prima guarda l'inizio del soprano nella figura, poi ascoltalo e batti il tempo in 3: giù, fuori, su.",
+        "In ogni battuta la nota lunga cade sul battito forte: è lì che la mano va giù."
+      ],
+      "figura": {
+        "id": "resonet-soprano",
+        "alt": "Rigo in chiave di violino con un bemolle in chiave e l'indicazione 3/4, quattro battute. Nelle prime tre una nota bianca seguita da una nota nera; nella quarta una sola nota bianca con il punto.",
+        "didascalia": "Resonet in laudibus, soprano, battute 1-4: «Re-so», «net in», «lau-di», «bus»."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Il Resonet in laudibus di Jacobus Gallus, nella nostra edizione di studio, è in 3/4. Nelle battute 1, 2 e 3 il soprano canta una nota lunga, di due battiti, sul battito forte e una nota corta, di un battito, sul terzo: «Re-so», «net in», «lau-di». Alla battuta 4 la sillaba «bus» dura tutti e tre i battiti.",
+        "brano": "resonet-in-laudibus-gallus",
+        "voce": "S",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "La tastiera di allenamento ha un metronomo: scegli il metro, 2, 3 o 4, e una velocità comoda. Il primo battito di ogni battuta è accentato.",
+        "Batti il tempo con la mano insieme al metronomo, poi prova a cantare una nota per battito, più forte sul primo. Quando ti viene naturale, spegni il metronomo e continua da solo.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera con il metronomo", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "cos-e-pulsazione", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è la pulsazione di un brano?",
+      "opzioni": ["Una serie di battiti regolari", "La nota più acuta", "Il volume del brano", "Il numero di voci"],
+      "giusta": 0,
+      "spiegazione": "È la serie di battiti regolari che senti quando batti il piede a tempo."
+    },
+    {
+      "id": "conta-3", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta e conta: ogni quanti battiti torna quello forte?",
+      "clip": ["metro-3"],
+      "opzioni": ["Ogni 2", "Ogni 3", "Ogni 4"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Ogni 3: forte, debole, debole. È un metro in 3."
+    },
+    {
+      "id": "battiti-tre-quarti", "tipo": "scelta", "livello": 1,
+      "testo": "In 3/4, quanti battiti ci sono in ogni battuta?",
+      "opzioni": ["Due", "Tre", "Quattro", "Sei"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Tre: il numero di sopra dice quanti battiti ci sono in ogni battuta."
+    },
+    {
+      "id": "dopo-stanghetta", "tipo": "scelta", "livello": 1,
+      "testo": "Subito dopo una stanghetta, il primo battito della battuta è…",
+      "opzioni": ["forte", "debole", "sempre una pausa", "il più acuto"],
+      "giusta": 0,
+      "spiegazione": "Forte: ogni battuta comincia con il battito forte."
+    },
+    {
+      "id": "metro-2", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta: il metro è in 2, in 3 o in 4?",
+      "clip": ["metro-2"],
+      "opzioni": ["In 2", "In 3", "In 4"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "In 2: forte, debole, forte, debole. La nota grave torna ogni due battiti."
+    },
+    {
+      "id": "numero-sopra", "tipo": "scelta", "livello": 2,
+      "testo": "In un'indicazione di tempo come 2/4, che cosa dice il numero di sopra?",
+      "opzioni": ["Quanti battiti ci sono in ogni battuta", "Quante battute ha il brano", "Quanto è veloce il brano", "Quante voci cantano"],
+      "giusta": 0,
+      "spiegazione": "Quanti battiti ci sono in ogni battuta. Il numero di sotto dice quale figura vale un battito."
+    },
+    {
+      "id": "stanghetta", "tipo": "scelta", "livello": 2,
+      "testo": "Che cos'è la stanghetta?",
+      "opzioni": ["La linea verticale che separa una battuta dall'altra", "Il segno della chiave di violino", "Una nota molto lunga", "Il gambo della nota"],
+      "giusta": 0,
+      "spiegazione": "È la linea verticale che chiude una battuta: subito dopo ricomincia il giro del metro."
+    },
+    {
+      "id": "gesto-3", "tipo": "scelta", "livello": 2,
+      "testo": "Per battere il tempo in 3 con la mano destra, il movimento è…",
+      "opzioni": ["giù, verso destra, su", "giù, su", "giù, verso sinistra, verso destra, su", "su, giù, su"],
+      "giusta": 0,
+      "spiegazione": "Giù, verso l'esterno (a destra), su. Giù, su è il 2; giù, sinistra, destra, su è il 4."
+    },
+    {
+      "id": "piu-veloce", "tipo": "scelta", "livello": 2,
+      "testo": "Una pulsazione a 120 battiti al minuto, rispetto a una a 60, è…",
+      "opzioni": ["più veloce", "più lenta", "più forte", "più acuta"],
+      "giusta": 0,
+      "spiegazione": "Più veloce: il doppio dei battiti nello stesso minuto."
+    },
+    {
+      "id": "metro-4", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta bene anche il terzo battito: in che metro siamo?",
+      "clip": ["metro-4"],
+      "opzioni": ["In 2", "In 3", "In 4"],
+      "giusta": 2, "fisse": true,
+      "spiegazione": "In 4: la nota grave torna ogni quattro battiti, e il terzo è un po' più marcato del secondo e del quarto."
+    },
+    {
+      "id": "melodia-3", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta questa melodia e batti il tempo. Va in 2 o in 3?",
+      "clip": ["melodia-in-3"],
+      "opzioni": ["In 2", "In 3"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "In 3: la nota grave torna ogni tre battiti, e le note lunghe cadono sul battito forte."
+    },
+    {
+      "id": "melodia-2", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta un'altra melodia: va in 2 o in 3?",
+      "clip": ["melodia-in-2"],
+      "opzioni": ["In 2", "In 3"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "In 2: forte, debole, forte, debole. La nota grave suona ogni due battiti."
+    },
+    {
+      "id": "c-grande", "tipo": "scelta", "livello": 3,
+      "testo": "All'inizio del rigo, al posto dei due numeri, trovi una grande C. Che tempo è?",
+      "opzioni": ["2/4", "3/4", "4/4", "6/8"],
+      "giusta": 2,
+      "spiegazione": "4/4: la C è un altro modo di scrivere quattro quarti."
+    }
+  ]
+}
