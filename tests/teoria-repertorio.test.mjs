@@ -42,3 +42,25 @@ test("capitolo 6: Hallelujah di Handel, contralto, battuta 62: il secondo sol♯
   const alto = JSON.parse(leggi("content/player/hallelujah-handel/note.json")).parti.find((p) => p.voce === "A");
   assert.deepEqual(alto.note.filter((n) => n[0] >= t0 - 5 && n[0] < t1 - 5).map((n) => n[2]), [69, 68, 64, 64, 69, 68, 64, 64]);
 });
+
+test("capitolo 7: The First Nowell (Stainer), soprano, battute 1-3: la scala di do maggiore intera, da «first» ad «an-»", () => {
+  const r = capitolo("scala-maggiore").sezioni.find((s) => s.id === "forma").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: "the-first-nowell-stainer", voce: "S", battuta: 1 });
+  const xml = leggi("content/player/the-first-nowell-stainer/score.musicxml");
+  assert.doesNotMatch(xml, /<fifths>\s*-?[1-9]/, "nessuna alterazione in armatura");
+  assert.doesNotMatch(xml, /<alter>/, "nessuna nota alterata in tutto il brano: do maggiore");
+  const note = [1, 2, 3].flatMap((k) => battuta("the-first-nowell-stainer", "S", k).map((n) => ({ ...n, b: k })));
+  const da = note.findIndex((n) => n.sillaba === "first");
+  const scala = note.slice(da, da + 8);
+  assert.deepEqual(scala.map((n) => `${n.nome}${n.ottava}`), ["do4", "re4", "mi4", "fa4", "sol4", "la4", "si4", "do5"]);
+  assert.deepEqual([scala[0].b, scala[7].b], [1, 3]);
+  assert.equal(scala[7].sillaba, "an");
+  assert.deepEqual([scala[2].b, scala[3].b, scala[6].b], [2, 2, 3], "mi–fa alla battuta 2, si–do alla 3");
+  // la tonica: l'accordo finale e' do-mi-sol, con il do al basso
+  const parti = JSON.parse(leggi("content/player/the-first-nowell-stainer/note.json")).parti.filter((p) => p.tipo === "voce");
+  const ultime = Object.fromEntries(parti.map((p) => [p.voce, p.note[p.note.length - 1][2] % 12]));
+  assert.equal(ultime.B, 0);
+  assert.deepEqual([...new Set(Object.values(ultime))].sort((a, b) => a - b), [0, 4, 7]);
+  const sop = JSON.parse(leggi("content/player/the-first-nowell-stainer/note.json")).parti.find((p) => p.voce === "S").note;
+  assert.deepEqual(sop.slice(2, 10).map((n) => n[2]), [60, 62, 64, 65, 67, 69, 71, 72]);
+});

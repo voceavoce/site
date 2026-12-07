@@ -504,3 +504,14 @@ test("tastiera: i nomi scritti nel capitolo sostituiscono quelli del tasto (Reâ™
   assert.match(problemiNomiClip(cap(["Re4"]), clip)[0], /un nome breve per ogni nota \(2\)/);
   assert.equal(problemiNomiClip(cap("Re4"), clip).length, 1);
 });
+test("capitoli: 6, 7 e 8 in fila; il 7 rimanda al 6 e l'8 al 7; il 6 non rimanda a capitoli che non esistono", () => {
+  const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
+  const per = Object.fromEntries(t.capitoli.map((c) => [c.id, c]));
+  assert.deepEqual(["toni-semitoni-alterazioni", "scala-maggiore", "intervalli"].map((id) => per[id].ordine), [6, 7, 8]);
+  assert.deepEqual(per["toni-semitoni-alterazioni"].prima, []);
+  assert.deepEqual(per["scala-maggiore"].prima.map((p) => p.id), ["toni-semitoni-alterazioni"]);
+  assert.deepEqual(per.intervalli.prima.map((p) => p.id), ["scala-maggiore"]);
+  assert.equal(per["scala-maggiore"].precedente.url, "/teoria/toni-semitoni-alterazioni/");
+  assert.equal(per["scala-maggiore"].successivo.url, "/teoria/intervalli/");
+  for (const c of t.capitoli) assert.ok(c.domande.length >= 8 && [1, 2, 3].every((l) => c.domande.some((d) => d.livello === l)), c.id);
+});

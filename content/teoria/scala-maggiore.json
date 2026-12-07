@@ -1,0 +1,169 @@
+{
+  "id": "scala-maggiore",
+  "ordine": 7,
+  "lingua": "it",
+  "titolo": "La scala maggiore",
+  "sintesi": "Otto note in fila con una forma precisa di toni e semitoni: la scala maggiore, la sua «casa» e la nota che ci vuole tornare.",
+  "descrizione": "Come è fatta la scala maggiore (tono, tono, semitono, tono, tono, tono, semitono), che cosa sono i gradi, la tonica e la sensibile: capitolo di teoria musicale per coristi, con ascolti al pianoforte e un quiz.",
+  "durata_lettura_min": 7,
+  "stato_revisione": "bozza",
+  "prerequisiti": ["toni-semitoni-alterazioni"],
+  "obiettivi": [
+    "costruire la scala maggiore con toni e semitoni;",
+    "chiamare per numero i gradi della scala e trovare la tonica;",
+    "sentire perché la sensibile chiede di tornare alla tonica;",
+    "capire perché la scala di sol maggiore ha bisogno del fa♯."
+  ],
+  "sezioni": [
+    {
+      "id": "ascolta",
+      "titolo": "Ascolta: la scala",
+      "paragrafi": [
+        "Ascolta la prima clip: otto note che salgono a piccoli passi, da un do al do più acuto. Poi la seconda, che scende. È la scala di do maggiore, la più facile da vedere sul pianoforte: solo tasti bianchi.",
+        "Una scala è una fila di note vicine, una dopo l'altra, dentro un'ottava. Ce ne sono di diversi tipi: questa è la scala maggiore."
+      ],
+      "clip": [
+        { "id": "scala-do-su", "didascalia": "La scala di do maggiore che sale." },
+        { "id": "scala-do-giu", "didascalia": "La scala di do maggiore che scende." }
+      ]
+    },
+    {
+      "id": "forma",
+      "titolo": "Toni e semitoni: la forma della scala",
+      "paragrafi": [
+        "Guarda i passi della scala di do: do–re un tono, re–mi un tono, mi–fa un semitono, fa–sol un tono, sol–la un tono, la–si un tono, si–do un semitono.",
+        "La forma è sempre questa: tono, tono, semitono, tono, tono, tono, semitono. È la «ricetta» della scala maggiore. I due semitoni cadono tra la terza e la quarta nota e tra la settima e l'ottava."
+      ],
+      "clip": [
+        { "id": "scala-do-su", "didascalia": "Do, re, mi, fa, sol, la, si, do: tono, tono, semitono, tono, tono, tono, semitono." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "In The First Nowell, nella versione di John Stainer della nostra edizione di studio (in do maggiore), il soprano parte dal do alla battuta 1 e sale per gradi fino al do più acuto alla battuta 3: do, re, mi, fa, sol, la, si, do. È la scala di do maggiore intera, dalla parola «first» alla prima sillaba di «angel». I due semitoni sono mi–fa, alla battuta 2, e si–do, alla battuta 3.",
+        "brano": "the-first-nowell-stainer",
+        "voce": "S",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "gradi",
+      "titolo": "I gradi e la tonica",
+      "paragrafi": [
+        "Le note della scala si chiamano gradi e si contano dal basso: primo grado, secondo, terzo, fino al settimo. L'ottava nota è di nuovo il primo grado, un'ottava più in alto.",
+        "Il primo grado è la tonica: è la nota che dà il nome alla scala (do nella scala di do maggiore) ed è la «casa». Molti brani finiscono sulla tonica, e lì la musica sembra arrivata."
+      ],
+      "riquadro": {
+        "titolo": "Per chi vuole di più",
+        "testo": "Ogni grado ha anche un nome: tonica (primo), sopratonica (secondo), mediante (terzo), sottodominante (quarto), dominante (quinto), sopradominante (sesto), sensibile (settimo)."
+      }
+    },
+    {
+      "id": "casa",
+      "titolo": "La sensibile e il ritorno a casa",
+      "paragrafi": [
+        "Ascolta la scala che si ferma sul si, il settimo grado: resta in sospeso, come una frase senza punto. Poi ascolta la stessa scala che arriva al do: ora la musica è a casa.",
+        "Il settimo grado si chiama sensibile perché sta a un solo semitono sotto la tonica e «sente» il bisogno di salire. Quando nella tua parte c'è la sensibile seguita dalla tonica, canta quel semitono piccolo e preciso, senza calare."
+      ],
+      "clip": [
+        { "id": "casa-sospesa-si", "didascalia": "La scala si ferma sul si, il settimo grado: resta sospesa." },
+        { "id": "casa-risolve-do", "didascalia": "Si aspetta sul si, poi arriva il do: si torna a casa." }
+      ]
+    },
+    {
+      "id": "sol",
+      "titolo": "La stessa scala da un'altra nota",
+      "paragrafi": [
+        "La ricetta vale partendo da qualsiasi nota. Prova da sol con i soli tasti bianchi: sol, la, si, do, re, mi, fa, sol. I passi sono tono, tono, semitono, tono, tono, semitono, tono: l'ultimo semitono è nel posto sbagliato.",
+        "Per rimettere a posto la forma basta alzare il fa di un semitono: con il fa♯ si ha mi–fa♯ un tono e fa♯–sol un semitono. La scala di sol maggiore è sol, la, si, do, re, mi, fa♯, sol. Per non scrivere il diesis ogni volta, i brani in sol maggiore lo mettono una sola volta all'inizio di ogni rigo: è l'armatura."
+      ],
+      "clip": [
+        { "id": "scala-sol-su", "didascalia": "La scala di sol maggiore: la stessa forma, con il fa♯." }
+      ]
+    },
+    {
+      "id": "partitura",
+      "titolo": "Nella tua parte",
+      "paragrafi": [
+        "Quando la tua parte sale o scende per gradi vicini, stai cantando un pezzo di scala. Prova a capire dove sono i semitoni: sono i passi da tenere più stretti.",
+        "Cerca anche la tonica del brano: spesso è l'ultima nota della voce più grave. Sapere dov'è la «casa» ti aiuta a ritrovare l'intonazione quando ti perdi."
+      ]
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Apri la tastiera di allenamento, suona la scala di do sui tasti bianchi e cantala piano, salendo e scendendo. Prova a contare i gradi ad alta voce: uno, due, tre, fino a otto.",
+        "Poi canta la scala fino al si e fermati: senti come chiede di andare al do? Infine prova la scala da sol, ricordandoti il fa♯.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "quante-note", "tipo": "scelta", "livello": 1,
+      "testo": "Quante note diverse ha la scala maggiore, prima di tornare alla tonica un'ottava più in alto?",
+      "opzioni": ["Cinque", "Sei", "Sette", "Otto"],
+      "giusta": 2,
+      "spiegazione": "Sette note diverse: l'ottava è di nuovo la tonica, più acuta. Do, re, mi, fa, sol, la, si, e poi ancora do."
+    },
+    {
+      "id": "nome-tonica", "tipo": "scelta", "livello": 1,
+      "testo": "Come si chiama il primo grado della scala, la «casa»?",
+      "opzioni": ["Sensibile", "Tonica", "Dominante", "Bequadro"],
+      "giusta": 1,
+      "spiegazione": "È la tonica: dà il nome alla scala e molti brani finiscono lì."
+    },
+    {
+      "id": "su-giu", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta la scala. Sale o scende?",
+      "clip": ["scala-do-giu"],
+      "opzioni": ["Sale", "Scende"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Scende: parte dal do acuto e arriva al do più grave."
+    },
+    {
+      "id": "ricetta", "tipo": "scelta", "livello": 2,
+      "testo": "Qual è la forma della scala maggiore? (T = tono, S = semitono)",
+      "opzioni": ["T T T S T T S", "T S T T S T T", "T T S T T T S", "S T T T S T T"],
+      "giusta": 2,
+      "spiegazione": "Tono, tono, semitono, tono, tono, tono, semitono: nella scala di do i semitoni sono mi–fa e si–do."
+    },
+    {
+      "id": "dove-semitoni", "tipo": "scelta", "livello": 2,
+      "testo": "Nella scala maggiore, tra quali gradi cadono i due semitoni?",
+      "opzioni": ["Tra il primo e il secondo, e tra il quinto e il sesto", "Tra il terzo e il quarto, e tra il settimo e l'ottavo", "Tra il secondo e il terzo, e tra il sesto e il settimo", "Non ci sono semitoni"],
+      "giusta": 1,
+      "spiegazione": "Tra il terzo e il quarto (mi–fa nella scala di do) e tra il settimo e l'ottavo (si–do)."
+    },
+    {
+      "id": "a-casa", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta A e poi B. Quale delle due finisce «a casa», sulla tonica?",
+      "clip": ["casa-sospesa-si", "casa-risolve-do"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B arriva al do, la tonica. La A si ferma sul si, il settimo grado, e resta sospesa."
+    },
+    {
+      "id": "sensibile", "tipo": "scelta", "livello": 3,
+      "testo": "Come si chiama il settimo grado, un semitono sotto la tonica?",
+      "opzioni": ["Dominante", "Mediante", "Sopratonica", "Sensibile"],
+      "giusta": 3,
+      "spiegazione": "È la sensibile: sta a un semitono dalla tonica e chiede di salire fino a lei."
+    },
+    {
+      "id": "sol-maggiore", "tipo": "scelta", "livello": 3,
+      "testo": "Per costruire la scala maggiore partendo da sol serve un'alterazione. Quale?",
+      "opzioni": ["Fa♯", "Si♭", "Do♯", "Mi♭"],
+      "giusta": 0,
+      "spiegazione": "Il fa♯: così mi–fa♯ è un tono e fa♯–sol un semitono, come vuole la forma della scala maggiore."
+    },
+    {
+      "id": "first-nowell", "tipo": "scelta", "livello": 3,
+      "testo": "In The First Nowell (nella nostra edizione, in do maggiore) il soprano sale dalla battuta 1 alla 3: do, re, mi, fa, sol, la, si, do. Dove sono i due semitoni?",
+      "opzioni": ["Do–re e sol–la", "Re–mi e la–si", "Mi–fa e si–do", "Fa–sol e do–re"],
+      "giusta": 2,
+      "spiegazione": "Mi–fa e si–do: sono le due coppie di tasti bianchi senza un tasto nero in mezzo, tra il terzo e il quarto grado e tra il settimo e l'ottavo."
+    }
+  ]
+}
