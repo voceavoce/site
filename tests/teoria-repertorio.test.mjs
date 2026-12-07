@@ -145,7 +145,9 @@ function scritte(slug, voce, numeri) {
   const DUR = { whole: "1", half: "2", quarter: "4", eighth: "8", "16th": "16" };
   const ALT = { 1: "#", "-1": "b" };
   return numeri.map((k) => [...doc.querySelectorAll(`part[id="${sp.getAttribute("id")}"] > measure[number="${k}"] > note`)].map((n) => {
-    const d = `${DUR[n.querySelector("type").textContent]}${n.querySelector("dot") ? "." : ""}`;
+    // una pausa di battuta intera senza <type> (measure="yes") si scrive come nelle figure: pausa:1
+    const tipo = n.querySelector("type")?.textContent ?? (n.querySelector("rest")?.getAttribute("measure") === "yes" ? "whole" : undefined);
+    const d = `${DUR[tipo]}${n.querySelector("dot") ? "." : ""}`;
     const tied = [...n.querySelectorAll("notations tied")].map((x) => x.getAttribute("type"));
     const slur = [...n.querySelectorAll("notations slur")].map((x) => x.getAttribute("type"));
     const corona = n.querySelector("notations fermata") ? "^" : "";
@@ -832,4 +834,133 @@ test("capitolo 17: Veni sponsa Christi (Palestrina) bb. 129-133: fa maggiore col
   assert.equal(tutteLeNote(slug, "B").at(-1).nome, "sol");
   assert.deepEqual(suonanoNelPlayer(slug, 129), { S: [69], A: [60], T: [57], B: [53] });
   assert.deepEqual(suonanoNelPlayer(slug, 133), { S: [67], A: [62], T: [55], B: [55] });
+});
+
+// --- Capitolo 18 «Imitazione e contrappunto»: entrate, soggetto e risposta, voce per voce (stessa regola di
+// teoria_figure.imitazione: stessi passi in gradi della scala e stesse durate = la stessa melodia) -------------------
+const GRADO = { do: 0, re: 1, mi: 2, fa: 3, sol: 4, la: 5, si: 6 };
+/** Le prime `n` note cantate di una voce dalla battuta `da` (pause saltate, legature di valore unite): [{nome, ottava, quarti, b, t}]
+ * con t = istante d'attacco in semiminime dall'inizio della battuta `da`. */
+function soggettoDi(slug, voce, da, n = 6) {
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
+  const parte = doc.querySelector(`part[id="${sp.getAttribute("id")}"]`);
+  let div = 1, t = 0; const out = [];
+  for (const m of parte.querySelectorAll(":scope > measure")) {
+    const d = m.querySelector("attributes divisions"); if (d) div = Number(d.textContent);
+    const k = Number(m.getAttribute("number"));
+    for (const x of m.querySelectorAll(":scope > note")) {
+      if (x.querySelector("chord")) continue;
+      const q = Number(x.querySelector("duration").textContent) / div;
+      if (k >= da && x.querySelector("pitch")) {
+        const tie = [...x.querySelectorAll("tie")].map((e) => e.getAttribute("type"));
+        if (tie.includes("stop") && out.length) out.at(-1).quarti += q;
+        else out.push({ nome: NOMI[x.querySelector("step").textContent] + SEGNO[String(Number(x.querySelector("alter")?.textContent || 0))],
+          ottava: Number(x.querySelector("octave").textContent), quarti: q, b: k, t });
+      }
+      if (k >= da) t += q;
+    }
+    if (out.length > n) break;
+  }
+  return out.slice(0, n);
+}
+const grado = (x) => x.ottava * 7 + GRADO[x.nome.replace(/[♯♭]/, "")];
+/** Quante note dall'inizio hanno gli stessi passi (in gradi) e le stesse durate, e la distanza in gradi fra le prime note. */
+function imitazione(a, b) {
+  let k = 0;
+  while (k < Math.min(a.length, b.length) && a[k].quarti === b[k].quarti && (k === 0 || grado(a[k]) - grado(a[k - 1]) === grado(b[k]) - grado(b[k - 1]))) k++;
+  return { note_uguali: k, gradi: grado(b[0]) - grado(a[0]) };
+}
+
+test("capitolo 18: le clip del canone: il tenore canta la melodia del soprano un'ottava sotto, due battute dopo", () => {
+  const clip = JSON.parse(leggi("content/teoria/clip/imitazione-e-contrappunto.json")).clip;
+  const sola = clip["fra-martino"].note.map((n) => n[2]);
+  const canone = clip["fra-martino-canone"].note;
+  const tenore = canone.filter((n) => n[2] < 72 && n[2] < Math.min(...sola));
+  assert.deepEqual(tenore.map((n) => n[2] + 12), sola.slice(0, tenore.length), "le stesse note un'ottava sotto");
+  assert.equal(tenore.length, 8, "il tenore canta le prime due battute della melodia");
+  assert.equal(tenore[0][0], canone.filter((n) => !tenore.includes(n))[8][0], "e comincia insieme alla terza battuta del soprano");
+});
+
+test("capitolo 18: Ave Maria (Josquin) bb. 1-8: S b. 1, A b. 3 un'ottava sotto, T b. 5 sulle note del contralto, B b. 7 un'ottava sotto il tenore", () => {
+  const slug = "ave-maria-josquin";
+  const r = capitolo("imitazione-e-contrappunto").sezioni.find((s) => s.id === "entrate").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "T", battuta: 5 });
+  assert.doesNotMatch(leggi(`content/player/${slug}/score.musicxml`), /<fifths>\s*-?[1-9]/);
+  // le stesse note della figura ave-maria-entrate (teoria_figure.AVE_MARIA_SATB_1_7), voce per voce
+  const fig = { S: ["sol4:2 do5:2~", "do5:2 do5:2", "re5:2 mi5:2", "do5:1", "pausa:1", "pausa:1", "pausa:1"],
+    A: ["pausa:1", "pausa:1", "sol3:2 do4:2~", "do4:2 do4:2", "re4:2 mi4:2", "do4:1", "pausa:1"],
+    T: ["pausa:1", "pausa:1", "pausa:1", "pausa:1", "sol3:2 do4:2~", "do4:2 do4:2", "re4:2 mi4:2"],
+    B: ["pausa:1", "pausa:1", "pausa:1", "pausa:1", "pausa:1", "pausa:1", "sol2:2 do3:2~"] };
+  for (const [v, righe] of Object.entries(fig)) assert.deepEqual(senzaSillabe(scritte(slug, v, [1, 2, 3, 4, 5, 6, 7])), righe, v);
+  const s = Object.fromEntries(["S", "A", "T", "B"].map((v) => [v, soggettoDi(slug, v, 1)]));
+  assert.deepEqual(s.S.map((x) => `${x.nome}${x.ottava}`), ["sol4", "do5", "do5", "re5", "mi5", "do5"]);
+  assert.deepEqual(["S", "A", "T", "B"].map((v) => s[v][0].b), [1, 3, 5, 7], "le entrate: due battute l'una dall'altra");
+  assert.deepEqual(imitazione(s.S, s.A), { note_uguali: 6, gradi: -7 });
+  assert.deepEqual(imitazione(s.A, s.T), { note_uguali: 6, gradi: 0 });
+  assert.deepEqual(imitazione(s.T, s.B), { note_uguali: 6, gradi: -7 });
+  assert.deepEqual(["S", "A", "T", "B"].map((v) => scritte(slug, v, [s[v][0].b])[0].match(/«([^»]*)»/)[1]), ["A", "A", "A", "A"]);
+  // nel player: le prime note di ogni voce e la battuta d'attacco
+  const sync = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute;
+  const battutaDi = (ms) => sync.filter((b) => b.t * 1000 <= ms + 5).at(-1).numero;
+  const parti = Object.fromEntries(JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.filter((p) => p.tipo === "voce").map((p) => [p.voce, p.note]));
+  assert.deepEqual(["S", "A", "T", "B"].map((v) => battutaDi(parti[v][0][0])), ["1", "3", "5", "7"]);
+  assert.deepEqual(["S", "A", "T", "B"].map((v) => parti[v][0][2]), [67, 55, 55, 43]);
+});
+
+test("capitolo 18: Sicut cervus (Palestrina): T b. 1 sol3, A b. 3 re4 (quinta sopra, 4 note uguali poi terza invece di quarta), S b. 4 e B b. 6 come il tenore", () => {
+  const slug = "sicut-cervus-palestrina";
+  const r = capitolo("imitazione-e-contrappunto").sezioni.find((s) => s.id === "soggetto").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "A", battuta: 3 });
+  assert.equal(armatura(slug), 1);
+  // le stesse note della figura sicut-cervus-entrate (teoria_figure.SICUT_CERVUS_SATB_1_6)
+  const fig = { S: ["pausa:1", "pausa:1", "pausa:1", "pausa:2 sol4:2~", "sol4:2 sol4:2", "la4:2 sol4:4 re4:4"],
+    A: ["pausa:1", "pausa:1", "re4:1", "re4:2 mi4:2", "re4:4 si3:4 mi4:4. re4:8", "mi4:4 fa#4:4 sol4:2"],
+    T: ["sol3:1", "sol3:2 la3:2", "sol3:4 re3:4 sol3:4. la3:8", "si3:4 si3:4 do4:2", "si3:4 sol3:4 do4:4. si3:8", "do4:4 re4:4 si3:2~"],
+    B: ["pausa:1", "pausa:1", "pausa:1", "pausa:1", "pausa:1", "pausa:2 sol3:2~"] };
+  for (const [v, righe] of Object.entries(fig)) {
+    const r6 = senzaSillabe(scritte(slug, v, [1, 2, 3, 4, 5, 6]));
+    // la figura si ferma alla b. 6: le note legate alla b. 7 vi compaiono senza la legatura
+    assert.deepEqual([...r6.slice(0, 5), r6[5].replace(/~$/, "")], righe.map((x, i) => (i === 5 ? x.replace(/~$/, "") : x)), v);
+  }
+  const s = Object.fromEntries(["S", "A", "T", "B"].map((v) => [v, soggettoDi(slug, v, 1)]));
+  assert.deepEqual(s.T.map((x) => `${x.nome}${x.ottava}`), ["sol3", "sol3", "la3", "sol3", "re3", "sol3"]);
+  assert.deepEqual(s.A.map((x) => `${x.nome}${x.ottava}`).slice(0, 5), ["re4", "re4", "mi4", "re4", "si3"]);
+  assert.deepEqual(imitazione(s.T, s.A), { note_uguali: 4, gradi: 4 }, "una quinta sopra, uguale per quattro note");
+  assert.deepEqual([grado(s.T[4]) - grado(s.T[3]), grado(s.A[4]) - grado(s.A[3])], [-3, -2], "il tenore scende di quarta, il contralto di terza");
+  assert.deepEqual(s.T.slice(0, 5).map((x) => x.quarti), s.A.slice(0, 5).map((x) => x.quarti), "lo stesso ritmo");
+  assert.deepEqual(imitazione(s.T, s.S), { note_uguali: 6, gradi: 7 });
+  assert.deepEqual(imitazione(s.T, s.B), { note_uguali: 6, gradi: 0 });
+  assert.deepEqual(["T", "A", "S", "B"].map((v) => [s[v][0].b, s[v][0].t % 4]), [[1, 0], [3, 0], [4, 2], [6, 2]], "S e B a meta' battuta");
+  assert.deepEqual(scritte(slug, "T", [1, 2, 3]).join(" ").match(/«[^»]*»/g), ["«Si»", "«cut»", "«cer»", "«vus»", "«de»", "«si»", "«de»"]);
+  assert.deepEqual(noteTra(slug, "A", 3, 5).map((n) => n[2]), [62, 62, 64]);
+});
+
+test("capitolo 18: O magnum mysterium (Byrd) bb. 18-21 «ut animalia»: T b. 18, A due minime dopo sulle stesse note; poi S b. 19 (sib), T b. 20, A b. 21 (re)", () => {
+  const slug = "o-magnum-mysterium-beata-virgo-byrd";
+  const r = capitolo("imitazione-e-contrappunto").sezioni.find((s) => s.id === "imitazione-canone").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "A", battuta: 18 });
+  assert.equal(armatura(slug), -1);
+  assert.deepEqual(metri(slug, "S")[0], [1, "4/2"]);
+  // le stesse note della figura byrd-ut-animalia (teoria_figure.BYRD_AT_18_19): contralto e tenore
+  assert.deepEqual(senzaSillabe(scritte(slug, "A", [18, 19])).map((x) => x.replace(/[()]/g, "")), ["sol4:1 pausa:2 sol4:2", "re4:2 mib4:2 sib3:2. do4:4"]);
+  assert.deepEqual(senzaSillabe(scritte(slug, "T", [18, 19])).map((x) => x.replace(/[()]/g, "")), ["si3:2 sol4:2 re4:2 mib4:2", "sib3:2. do4:4 re4:1"]);
+  // le entrate di «ut»: la nota con la sillaba «ut» e le cinque che seguono
+  const entrata = (v, b) => {
+    const toks = scritte(slug, v, [b])[0].split(" ");
+    const note = toks.filter((t) => !t.startsWith("pausa"));
+    const i = note.findIndex((t) => t.includes("«ut»"));
+    return soggettoDi(slug, v, b, 12).slice(i, i + 6);
+  };
+  const T18 = entrata("T", 18), A18 = entrata("A", 18), S19 = entrata("S", 19), T20 = entrata("T", 20), A21 = entrata("A", 21);
+  assert.deepEqual(T18.map((x) => `${x.nome}${x.ottava}`), ["sol4", "re4", "mi♭4", "si♭3", "do4", "re4"]);
+  assert.deepEqual(A18.map((x) => `${x.nome}${x.ottava}`), T18.map((x) => `${x.nome}${x.ottava}`), "le stesse note");
+  assert.deepEqual(A18.map((x) => x.quarti), T18.map((x) => x.quarti), "lo stesso ritmo");
+  assert.equal(A18[0].t - T18[0].t, 4, "il contralto entra due minime (quattro semiminime) dopo");
+  for (const [nome, x, primo] of [["S19", S19, "si♭4"], ["T20", T20, "si♭3"], ["A21", A21, "re4"]]) {
+    assert.equal(`${x[0].nome}${x[0].ottava}`, primo, nome);
+    assert.ok(imitazione(T18, x).note_uguali >= 5, `${nome}: stesso ritmo e stessi passi (al piu' l'ultima nota dura diversamente)`);
+    assert.deepEqual(x.slice(1).map((n, i) => grado(n) - grado(x[i])), T18.slice(1).map((n, i) => grado(n) - grado(T18[i])), `${nome}: gli stessi passi, tutti e sei`);
+  }
+  assert.deepEqual(noteTra(slug, "T", 18, 20).map((n) => n[2]).slice(1, 7), [67, 62, 63, 58, 60, 62]);
 });

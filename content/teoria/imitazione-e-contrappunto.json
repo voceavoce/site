@@ -1,0 +1,200 @@
+{
+  "id": "imitazione-e-contrappunto",
+  "ordine": 18,
+  "prerequisiti": ["intervalli", "pulsazione-e-metro"],
+  "lingua": "it",
+  "titolo": "Imitazione e contrappunto",
+  "sintesi": "Quando le voci si rincorrono: entrare da soli dopo le pause, seguire il soggetto da una voce all'altra, imitazione e canone, il contrappunto come insieme di linee indipendenti.",
+  "descrizione": "Che cosa sono l'imitazione e il canone, come si segue un soggetto che passa da una voce all'altra, come si entra da soli dopo molte battute di pausa e che cosa vuol dire contrappunto: capitolo di teoria musicale per coristi, con ascolti al coro, figure a quattro voci, esempi da Josquin, Palestrina e Byrd e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire quando una voce imita un'altra;",
+    "distinguere l'imitazione dal canone;",
+    "entrare da soli dopo le pause, prendendo la nota da chi ha appena cantato lo stesso soggetto;",
+    "capire che cos'è il contrappunto: più melodie indipendenti insieme."
+  ],
+  "sezioni": [
+    {
+      "id": "suono",
+      "titolo": "Prima il suono: una melodia che rincorre se stessa",
+      "paragrafi": [
+        "Ascolta Fra Martino cantato da una voce sola. Poi ascoltalo a due voci: il soprano comincia, e dopo due battute il tenore canta la stessa melodia, un'ottava sotto, mentre il soprano va avanti.",
+        "Le due voci cantano la stessa melodia, ma in momenti diversi, e insieme suonano bene. Quando una voce ripete la melodia che un'altra ha appena cantato si parla di imitazione; quando la ripete tutta, dall'inizio alla fine, è un canone.",
+        "Un canone lo hai già incontrato nel capitolo 1: Musica est Dei donum di Lasso, dove le quattro voci entrano una dopo l'altra con la stessa melodia."
+      ],
+      "figura": {
+        "id": "fra-martino-canone",
+        "alt": "Due righi con l'indicazione 4/4 e quattro battute: sopra la chiave di violino, sotto la chiave di violino con l'8. Il rigo di sopra comincia subito con quattro semiminime, quello di sotto ha due battute di pausa e poi le stesse note.",
+        "didascalia": "Fra Martino a canone: il tenore entra alla terza battuta con la melodia che il soprano ha cantato all'inizio."
+      },
+      "clip": [
+        { "id": "fra-martino", "didascalia": "Fra Martino, una voce sola." },
+        { "id": "fra-martino-canone", "didascalia": "Fra Martino a canone, a due voci." }
+      ]
+    },
+    {
+      "id": "entrate",
+      "titolo": "Entrare da soli, dopo le pause",
+      "paragrafi": [
+        "Nella musica imitativa le voci spesso non cominciano insieme. Una voce comincia da sola; le altre aspettano, contano le battute di pausa, ed entrano una alla volta con lo stesso inizio di melodia. Ogni entrata è scoperta: per qualche istante si sente una voce sola che arriva.",
+        "Il trucco per entrare giusti è ascoltare chi canta il soggetto prima di te: la tua prima nota è spesso la stessa, oppure un'ottava o una quinta sopra o sotto. Quando la tua entrata arriva, la melodia ce l'hai già nell'orecchio."
+      ],
+      "figura": {
+        "id": "ave-maria-entrate",
+        "alt": "Quattro righi con l'indicazione 4/4 e sette battute. Il soprano comincia nella prima battuta; il contralto entra nella terza, il tenore nella quinta, il basso nella settima. Ogni voce ha prima le sue pause, e la prima nota di ogni entrata è in rosso.",
+        "didascalia": "Ave Maria di Josquin, le quattro voci, battute 1-7: «A-ve Ma-ri-a» in una voce dopo l'altra."
+      },
+      "clip": [
+        { "id": "ave-maria-entrate", "didascalia": "Ave Maria di Josquin, battute 1-7: soprano, contralto, tenore, basso." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio dell'Ave Maria di Josquin il soprano canta da solo «A-ve Ma-ri-a» nelle battute 1-4: sol, do, do, re, mi, do. Alla battuta 3 entra il contralto con la stessa melodia e lo stesso ritmo, un'ottava sotto; alla 5 il tenore, sulle stesse note del contralto; alla 7 il basso, un'ottava sotto il tenore. Ogni voce entra due battute dopo la precedente, e il basso aspetta sei battute. Il tenore può prendere la sua prima nota, il sol, dal contralto, che l'ha cantata due battute prima.",
+        "brano": "ave-maria-josquin",
+        "voce": "T",
+        "battuta": 5
+      }
+    },
+    {
+      "id": "soggetto",
+      "titolo": "Il soggetto e la risposta",
+      "paragrafi": [
+        "La melodia che passa da una voce all'altra si chiama soggetto. Non sempre torna uguale: spesso una voce lo canta cinque note più in alto (una quinta) o più in basso, e qualche intervallo cambia per restare nelle note della scala. La voce che lo riprende in questo modo dà la risposta.",
+        "In Sicut cervus di Palestrina, che hai già incontrato nel capitolo sulle chiavi, il tenore comincia da solo sul sol. Il contralto risponde una quinta sopra, sul re: le prime quattro note fanno gli stessi passi, poi il salto cambia. Il soprano riprende il soggetto del tenore un'ottava sopra, il basso sulle stesse note del tenore."
+      ],
+      "figura": {
+        "id": "sicut-cervus-entrate",
+        "alt": "Quattro righi con un diesis in chiave e l'indicazione 4/4, sei battute. Il tenore comincia nella prima battuta con una semibreve in rosso; il contralto entra nella terza, il soprano a metà della quarta, il basso a metà della sesta. La prima nota di ogni entrata è in rosso.",
+        "didascalia": "Sicut cervus, le quattro voci, battute 1-6: il soggetto al tenore, la risposta al contralto, poi soprano e basso."
+      },
+      "clip": [
+        { "id": "sicut-cervus-entrate", "didascalia": "Sicut cervus, battute 1-6." },
+        { "id": "sicut-cervus-contralto", "didascalia": "Le stesse battute, con il contralto in evidenza: la risposta una quinta sopra." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio il tenore canta «Si-cut cer-vus de-si-»: sol, sol, la, sol, re, sol. Alla battuta 3 il contralto entra sul re, una quinta sopra, con lo stesso ritmo: re, re, mi, re, e poi scende al si, un salto di terza dove il tenore saltava di quarta (dal sol al re). Alla battuta 4 il soprano entra sul sol, un'ottava sopra il tenore, e alla 6 il basso sul sol del tenore: tutti e due cantano le stesse note del tenore.",
+        "brano": "sicut-cervus-palestrina",
+        "voce": "A",
+        "battuta": 3
+      }
+    },
+    {
+      "id": "imitazione-canone",
+      "titolo": "Imitazione e canone",
+      "paragrafi": [
+        "Nel canone una voce ripete tutta la melodia di un'altra. Nell'imitazione no: le voci riprendono l'inizio, il soggetto, poi ognuna va per la sua strada. È il caso più frequente nella polifonia del Rinascimento: un brano è fatto di tanti soggetti, uno per ogni frase del testo, e ognuno passa da una voce all'altra.",
+        "In O magnum mysterium di Byrd, sulle parole «ut animalia», il tenore canta un breve motivo; due minime dopo il contralto canta le stesse note; poi lo stesso disegno passa al soprano e di nuovo alle altre voci, ogni volta su note diverse."
+      ],
+      "figura": {
+        "id": "byrd-ut-animalia",
+        "alt": "Due righi con un bemolle in chiave e l'indicazione 4/2, due battute: sopra il contralto in chiave di violino, sotto il tenore nella chiave di violino con l'8. In rosso il sol con cui comincia il motivo, prima nel tenore e due minime dopo nel contralto.",
+        "didascalia": "O magnum mysterium di Byrd, contralto e tenore, battute 18-19: «ut a-ni-ma-li-a»."
+      },
+      "clip": [
+        { "id": "byrd-ut-animalia", "didascalia": "O magnum mysterium, battute 18-19: il tenore, poi il contralto." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 18 il tenore canta «ut a-ni-ma-li-a» su sol, re, mi♭, si♭, do, re; due minime dopo il contralto canta le stesse note, con lo stesso ritmo. Alla battuta 19 il soprano riprende lo stesso disegno partendo dal si♭, alla 20 il tenore partendo dal si♭ un'ottava sotto, alla 21 il contralto partendo dal re: lo stesso disegno, con gli stessi passi sulle note della scala e quasi sempre lo stesso ritmo, ma partendo da note diverse. È imitazione, non canone: dopo il motivo ogni voce continua a modo suo.",
+        "brano": "o-magnum-mysterium-beata-virgo-byrd",
+        "voce": "A",
+        "battuta": 18
+      }
+    },
+    {
+      "id": "contrappunto",
+      "titolo": "Il contrappunto: linee indipendenti",
+      "paragrafi": [
+        "Contrappunto vuol dire scrivere più melodie che suonano insieme, ognuna con la sua forma e il suo ritmo. La parola viene dal latino «punctus contra punctum»: nota contro nota.",
+        "In un corale o in un inno le voci si muovono quasi sempre insieme, con le stesse sillabe nello stesso momento: si ascolta una successione di accordi. Nel contrappunto ogni voce è una melodia vera: una sale mentre l'altra scende, una tiene una nota lunga mentre l'altra si muove, e spesso le parole arrivano in momenti diversi.",
+        "L'imitazione è uno dei modi più comuni di scrivere contrappunto, ma non l'unico. Per il coro significa una cosa precisa: nel contrappunto non puoi appoggiarti al ritmo delle altre voci. La tua parte va cantata come una melodia a sé, con il suo respiro e le sue parole."
+      ]
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Canta Fra Martino a canone con qualcuno, o con la clip: prima entra tu e poi l'altro, poi il contrario. Tieni la tua melodia senza farti trascinare dall'altra voce.",
+        "Nei brani imitativi che studi, segna con la matita le entrate del soggetto in tutte le voci, non solo nella tua. Prima della tua entrata ascolta chi canta il soggetto: spesso la tua prima nota è la stessa, oppure un'ottava o una quinta sopra o sotto. Conta le pause battuta per battuta, ed entra deciso: in un'entrata scoperta si sente ogni voce.",
+        "Sulla tastiera di allenamento suona la prima nota della voce che entra prima di te e poi la tua: ti aiuta a sentire l'intervallo fra le due entrate. Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "imitazione", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è l'imitazione?",
+      "opzioni": ["Una voce ripete la melodia che un'altra ha appena cantato", "Tutte le voci cantano lo stesso ritmo insieme", "Una voce canta più forte delle altre", "Il coro ripete un brano due volte"],
+      "giusta": 0,
+      "spiegazione": "Nell'imitazione una voce riprende la melodia di un'altra, poco dopo, sulle stesse note o su altre."
+    },
+    {
+      "id": "ascolta-canone", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta le due versioni di Fra Martino, A e poi B. Quale è a canone?",
+      "clip": ["fra-martino", "fra-martino-canone"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Nella B una seconda voce entra dopo due battute con la stessa melodia: è un canone. La A è una voce sola."
+    },
+    {
+      "id": "canone", "tipo": "scelta", "livello": 1,
+      "testo": "Che differenza c'è fra canone e imitazione?",
+      "opzioni": ["Nel canone la voce ripete tutta la melodia, nell'imitazione solo l'inizio", "Nessuna", "Il canone è solo per voci femminili", "Nell'imitazione le voci cantano insieme"],
+      "giusta": 0,
+      "spiegazione": "Il canone è un'imitazione che dura dall'inizio alla fine; nell'imitazione dopo il soggetto ogni voce va per la sua strada."
+    },
+    {
+      "id": "soggetto", "tipo": "scelta", "livello": 2,
+      "testo": "Come si chiama la melodia che passa da una voce all'altra?",
+      "opzioni": ["Il soggetto", "Il basso continuo", "La cadenza", "L'armatura"],
+      "giusta": 0,
+      "spiegazione": "Il soggetto: la voce che lo riprende, magari una quinta sopra, dà la risposta."
+    },
+    {
+      "id": "entrata", "tipo": "scelta", "livello": 2,
+      "testo": "Devi entrare da solo dopo molte battute di pausa, con il soggetto. Qual è il modo migliore?",
+      "opzioni": ["Contare le pause e ascoltare chi canta il soggetto prima di te, per prendere la nota", "Aspettare che entrino tutti", "Entrare piano per non farsi sentire", "Guardare la voce accanto e partire con lei"],
+      "giusta": 0,
+      "spiegazione": "La tua prima nota è spesso quella della voce che ha appena cantato il soggetto, o un'ottava o una quinta sopra o sotto."
+    },
+    {
+      "id": "ave-maria", "tipo": "scelta", "livello": 2,
+      "testo": "Nell'Ave Maria di Josquin il soprano comincia alla battuta 1, e ogni voce entra due battute dopo la precedente. A che battuta entra il basso?",
+      "opzioni": ["Alla 7", "Alla 3", "Alla 5", "Alla 9"],
+      "giusta": 0,
+      "spiegazione": "Contralto alla 3, tenore alla 5, basso alla 7: il basso aspetta sei battute."
+    },
+    {
+      "id": "ascolta-contralto", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta Sicut cervus con il contralto in evidenza. La risposta del contralto comincia più in alto o più in basso del tenore?",
+      "clip": ["sicut-cervus-contralto"],
+      "opzioni": ["Più in alto: una quinta sopra", "Più in basso: una quinta sotto", "Sulla stessa nota", "Un'ottava sotto"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Il tenore comincia sul sol, il contralto sul re sopra: una quinta più in alto."
+    },
+    {
+      "id": "risposta", "tipo": "scelta", "livello": 3,
+      "testo": "In Sicut cervus la risposta del contralto è identica al soggetto del tenore?",
+      "opzioni": ["No: le prime quattro note sì, poi un salto di quarta diventa di terza", "Sì, nota per nota", "No: ha un ritmo diverso fin dall'inizio", "No: è il soggetto al contrario"],
+      "giusta": 0,
+      "spiegazione": "Il tenore scende dal sol al re (una quarta), il contralto dal re al si (una terza): la risposta si adatta alla scala."
+    },
+    {
+      "id": "byrd", "tipo": "scelta", "livello": 3,
+      "testo": "In O magnum mysterium di Byrd, il soprano riprende il motivo di «ut animalia» partendo dal si♭ invece che dal sol. È ancora imitazione?",
+      "opzioni": ["Sì: stesso ritmo e stesso disegno, su note diverse", "No: per imitare servono le stesse note", "No: è una cadenza", "Sì, ed è un canone"],
+      "giusta": 0,
+      "spiegazione": "L'imitazione può partire da qualunque nota: contano il ritmo e il disegno della melodia."
+    },
+    {
+      "id": "contrappunto", "tipo": "scelta", "livello": 3,
+      "testo": "Che cosa vuol dire contrappunto?",
+      "opzioni": ["Più melodie indipendenti che suonano insieme", "Un coro che canta tutto all'unisono", "Una melodia con l'accompagnamento di accordi", "Il punto più alto della frase"],
+      "giusta": 0,
+      "spiegazione": "Nel contrappunto ogni voce è una melodia a sé, con il suo ritmo e le sue parole; l'imitazione è uno dei suoi modi più comuni."
+    }
+  ]
+}
