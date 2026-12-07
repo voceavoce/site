@@ -135,3 +135,43 @@ test("capitolo 3: Resonet in laudibus (Gallus), soprano bb. 1-4 in 3/4: lunga-co
   for (const b of [1, 2, 3]) { const n = noteTra(slug, "S", b, b + 1); assert.equal(n.length, 2); assert.ok(Math.abs(n[0][1] - 2 * n[1][1]) < 5, `b. ${b}`); }
   assert.equal(noteTra(slug, "S", 4, 5).length, 1);
 });
+
+/** Le note SCRITTE di alcune battute di una parte, nella scrittura breve della pipeline (teoria_figure): «re5:16», «pausa:8»,
+ * col punto «re5:4.», con «~» la legatura di valore, «(» e «)» quella di portamento, «^» la corona; accanto la sillaba. */
+function scritte(slug, voce, numeri) {
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
+  const DUR = { whole: "1", half: "2", quarter: "4", eighth: "8", "16th": "16" };
+  const ALT = { 1: "#", "-1": "b" };
+  return numeri.map((k) => [...doc.querySelectorAll(`part[id="${sp.getAttribute("id")}"] > measure[number="${k}"] > note`)].map((n) => {
+    const d = `${DUR[n.querySelector("type").textContent]}${n.querySelector("dot") ? "." : ""}`;
+    const tied = [...n.querySelectorAll("notations tied")].map((x) => x.getAttribute("type"));
+    const slur = [...n.querySelectorAll("notations slur")].map((x) => x.getAttribute("type"));
+    const corona = n.querySelector("notations fermata") ? "^" : "";
+    if (n.querySelector("rest")) return `pausa:${d}${corona}`;
+    const nome = `${NOMI[n.querySelector("step").textContent]}${ALT[n.querySelector("alter")?.textContent] || ""}${n.querySelector("octave").textContent}`;
+    const sillaba = n.querySelector("lyric text")?.textContent;
+    return `${slur.includes("start") ? "(" : ""}${nome}:${d}${tied.includes("start") ? "~" : ""}${corona}${slur.includes("stop") ? ")" : ""}${sillaba ? `«${sillaba}»` : ""}`;
+  }).join(" "));
+}
+/** Durata di un battito (semiminima) in ms alla battuta `k`, dal sync.json del player (battuta di 4/4 senza corone). */
+const battito = (slug, k) => { const s = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute; const i = s.findIndex((b) => b.numero === String(k)); return (s[i + 1].t - s[i].t) * 1000 / 4; };
+
+test("capitolo 4: Hallelujah (Handel), soprano bb. 19-20: tre pause (minima, semiminima, croma), poi «Hal-le» su due semicrome", () => {
+  const slug = "hallelujah-handel";
+  const r = capitolo("figure-e-pause").sezioni.find((s) => s.id === "hallelujah").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 19 });
+  assert.equal(armatura(slug), 2, "due diesis in chiave, come nella figura");
+  // le stesse note della figura hallelujah-soprano (pipeline: teoria_figure.HALLELUJAH_SOPRANO_19_20)
+  assert.deepEqual(scritte(slug, "S", [19, 20]), [
+    "pausa:2 pausa:4 pausa:8 re5:16«Hal» re5:16«le»",
+    "re5:8«lu» re5:8«jah,» pausa:8 re5:16«Hal» re5:16«le» re5:8«lu» re5:8«jah,» pausa:8 re5:16«Hal» re5:16«le»",
+  ]);
+  // nell'audio del player: il soprano entra dopo tre battiti e mezzo; ogni semicroma dura la meta' di una croma
+  const q = battito(slug, 19);
+  const n = noteTra(slug, "S", 19, 21);
+  const t19 = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute.find((b) => b.numero === "19").t * 1000;
+  assert.ok(Math.abs(n[0][0] - t19 - 3.5 * q) < 5, "entrata dopo 3 battiti e mezzo");
+  assert.deepEqual(n.map((x) => Math.round((x[1] / q) * 4)), [1, 1, 2, 2, 1, 1, 2, 2, 1, 1], "semicrome (1/4) e crome (2/4) in quarti di battito");
+  assert.ok(n.every((x) => x[2] === 74), "tutto sul re5");
+});

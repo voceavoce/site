@@ -504,18 +504,21 @@ test("tastiera: i nomi scritti nel capitolo sostituiscono quelli del tasto (Reâ™
   assert.match(problemiNomiClip(cap(["Re4"]), clip)[0], /un nome breve per ogni nota \(2\)/);
   assert.equal(problemiNomiClip(cap("Re4"), clip).length, 1);
 });
-test("capitoli: 1-3 e 6-8 in fila; prerequisiti come nel piano (2 e 3 dopo l'1, il 6 dopo il 2, il 7 dopo il 6, l'8 dopo il 7)", () => {
+test("capitoli: 1-4 e 6-8 in fila; prerequisiti come nel piano (2 e 3 dopo l'1, il 4 dopo il 3, il 6 dopo il 2, il 7 dopo il 6, l'8 dopo il 7)", () => {
   const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
   const per = Object.fromEntries(t.capitoli.map((c) => [c.id, c]));
-  assert.deepEqual(["alto-basso-lungo-corto", "rigo-e-chiavi", "pulsazione-e-metro", "toni-semitoni-alterazioni", "scala-maggiore", "intervalli"].map((id) => per[id].ordine), [1, 2, 3, 6, 7, 8]);
+  assert.deepEqual(["alto-basso-lungo-corto", "rigo-e-chiavi", "pulsazione-e-metro", "figure-e-pause", "toni-semitoni-alterazioni", "scala-maggiore", "intervalli"].map((id) => per[id].ordine), [1, 2, 3, 4, 6, 7, 8]);
   assert.deepEqual(per["alto-basso-lungo-corto"].prima, []);
   assert.deepEqual(per["rigo-e-chiavi"].prima.map((p) => p.id), ["alto-basso-lungo-corto"]);
   assert.deepEqual(per["pulsazione-e-metro"].prima.map((p) => p.id), ["alto-basso-lungo-corto"]);
+  assert.deepEqual(per["figure-e-pause"].prima.map((p) => p.id), ["pulsazione-e-metro"]);
   assert.deepEqual(per["toni-semitoni-alterazioni"].prima.map((p) => p.id), ["rigo-e-chiavi"]);
-  // i capitoli 4 e 5 non ci sono ancora: dal 3 si passa al 6 (nessun link a pagine inesistenti) e l'indice lo dice
-  assert.equal(per["pulsazione-e-metro"].successivo.url, "/teoria/toni-semitoni-alterazioni/");
-  assert.equal(per["toni-semitoni-alterazioni"].precedente.url, "/teoria/pulsazione-e-metro/");
-  assert.deepEqual(t.mancanti, [4, 5]);
+  // dal 3 al 4; il 5 non c'e' ancora: dal 4 si passa al 6 e l'indice lo dice
+  assert.equal(per["pulsazione-e-metro"].successivo.url, "/teoria/figure-e-pause/");
+  assert.equal(per["figure-e-pause"].precedente.url, "/teoria/pulsazione-e-metro/");
+  assert.equal(per["figure-e-pause"].successivo.url, "/teoria/toni-semitoni-alterazioni/");
+  assert.equal(per["toni-semitoni-alterazioni"].precedente.url, "/teoria/figure-e-pause/");
+  assert.deepEqual(t.mancanti, [5]);
   assert.deepEqual(per["scala-maggiore"].prima.map((p) => p.id), ["toni-semitoni-alterazioni"]);
   assert.deepEqual(per.intervalli.prima.map((p) => p.id), ["scala-maggiore"]);
   assert.equal(per["scala-maggiore"].precedente.url, "/teoria/toni-semitoni-alterazioni/");
@@ -543,9 +546,10 @@ test("capitoli spediti: ognuno valido da solo, con le figure sul disco (SVG con 
       assert.ok(f.alt.length >= 40 && f.didascalia.length >= 20 && f.alt !== f.didascalia, `${c.id}/${f.id}: alt e didascalia`);
     }
   }
-  // le figure arrivano dove servono: capitolo 2 (rigo e chiavi) e 3 (battuta e tempi); il capitolo 1 parte dal suono
+  // le figure arrivano dove servono: capitolo 2 (rigo e chiavi), 3 (battuta e tempi), 4 (figure e pause); il capitolo 1 parte
+  // dal suono
   const n = (id) => t.capitoli.find((c) => c.id === id).sezioni.filter((s) => s.figura).length;
-  assert.deepEqual([n("alto-basso-lungo-corto"), n("rigo-e-chiavi") >= 5, n("pulsazione-e-metro") >= 3], [0, true, true]);
+  assert.deepEqual([n("alto-basso-lungo-corto"), n("rigo-e-chiavi") >= 5, n("pulsazione-e-metro") >= 3, n("figure-e-pause") >= 5], [0, true, true, true]);
 });
 
 test("capitoli spediti: ogni MP3 citato esiste e non e' vuoto; ogni figura sul disco e' citata da un capitolo", () => {

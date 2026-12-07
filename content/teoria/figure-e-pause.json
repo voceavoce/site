@@ -1,0 +1,240 @@
+{
+  "id": "figure-e-pause",
+  "ordine": 4,
+  "prerequisiti": ["pulsazione-e-metro"],
+  "lingua": "it",
+  "titolo": "Figure e pause",
+  "sintesi": "Quanto dura una nota: semibreve, minima, semiminima, croma e semicroma, le pause che valgono come loro e come si conta una battuta.",
+  "descrizione": "Le figure musicali (semibreve, minima, semiminima, croma, semicroma), le pause e come si conta una battuta: capitolo di teoria musicale per coristi, con ascolti al pianoforte, figure sul rigo, un esempio dall'Hallelujah di Handel e un quiz.",
+  "durata_lettura_min": 8,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "riconoscere a orecchio una nota lunga quattro battiti, due, uno, mezzo e un quarto;",
+    "leggere semibreve, minima, semiminima, croma e semicroma;",
+    "leggere le pause e sapere quanto silenzio vale ognuna;",
+    "contare una battuta e controllare che i valori tornino."
+  ],
+  "sezioni": [
+    {
+      "id": "ascolta",
+      "titolo": "Prima ascolta",
+      "paragrafi": [
+        "In queste clip la nota grave batte sempre lo stesso battito, quattro volte: è una battuta in 4. Sopra, la nota cambia durata: prima un solo suono lungo quanto tutti e quattro i battiti, poi due suoni, poi quattro, otto, sedici.",
+        "Ascoltale in fila e conta «uno, due, tre, quattro» insieme alla nota grave: il battito resta lo stesso, cambia quante note ci stanno dentro. Anche qui le clip vanno a 100 battiti al minuto."
+      ],
+      "clip": [
+        { "id": "valore-semibreve", "didascalia": "Un solo suono, lungo quattro battiti.", "tastiera": false },
+        { "id": "valore-minime", "didascalia": "Due suoni di due battiti.", "tastiera": false },
+        { "id": "valore-semiminime", "didascalia": "Quattro suoni, uno per battito.", "tastiera": false },
+        { "id": "valore-crome", "didascalia": "Otto suoni, due per battito.", "tastiera": false },
+        { "id": "valore-semicrome", "didascalia": "Sedici suoni, quattro per battito.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "figure",
+      "titolo": "Le figure",
+      "paragrafi": [
+        "Sul rigo la durata di una nota si legge dalla sua forma, che si chiama figura. Le figure più usate sono cinque, e ognuna vale la metà di quella prima.",
+        "La semibreve è un ovale bianco senza gambo. La minima è bianca con il gambo. La semiminima è nera con il gambo. La croma è nera con il gambo e una codetta; la semicroma ha due codette.",
+        "Nei tempi 2/4, 3/4 e 4/4 il battito è la semiminima. Allora una semibreve vale quattro battiti, una minima due, una semiminima uno, una croma mezzo battito e una semicroma un quarto di battito. Per questo una battuta di 4/4 si riempie con una semibreve, oppure con due minime, oppure con quattro semiminime.",
+        "Il gambo può andare in su o in giù: dipende da dove sta la nota sul rigo, la durata non cambia."
+      ],
+      "figura": {
+        "id": "semibreve-minime-semiminime",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e tre battute. Nella prima una sola nota bianca senza gambo; nella seconda due note bianche con il gambo; nella terza quattro note nere con il gambo.",
+        "didascalia": "Semibreve, minime, semiminime: ogni battuta vale quattro battiti."
+      }
+    },
+    {
+      "id": "crome",
+      "titolo": "Crome e semicrome",
+      "paragrafi": [
+        "Quando più crome stanno vicine, al posto delle codette spesso hanno un tratto che le unisce, la travatura: due crome unite fanno un battito. Le semicrome hanno due tratti, e quattro semicrome fanno un battito.",
+        "Nelle parti del coro trovi anche crome e semicrome ognuna con la sua codetta, una per sillaba: il valore è lo stesso.",
+        "Per contarle si divide il battito: sulle crome si conta «uno e, due e, tre e, quattro e»; sulle semicrome ogni metà si divide ancora in due."
+      ],
+      "figura": {
+        "id": "crome-semicrome",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima otto note nere unite a coppie da un tratto; nella seconda sedici note nere unite a gruppi di quattro da due tratti.",
+        "didascalia": "Otto crome e sedici semicrome: in ogni battuta sempre quattro battiti."
+      }
+    },
+    {
+      "id": "pause",
+      "titolo": "Le pause",
+      "paragrafi": [
+        "Anche il silenzio ha una durata, e si scrive. Ogni figura ha la sua pausa, che vale lo stesso tempo: pausa di semibreve, di minima, di semiminima, di croma, di semicroma. Durante una pausa il battito non si ferma: si conta in silenzio.",
+        "La pausa di semibreve è un rettangolino appeso sotto la quarta riga; la pausa di minima è lo stesso rettangolino appoggiato sopra la terza riga. La pausa di semiminima ha la forma di una piccola saetta.",
+        "Attenzione: la pausa di semibreve si usa anche per dire «tutta la battuta in silenzio», in qualunque tempo, anche in 3/4."
+      ],
+      "figura": {
+        "id": "pause-lunghe",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e tre battute. Nella prima solo un rettangolino nero appeso a una riga; nella seconda una nota bianca con il gambo e un rettangolino appoggiato su una riga; nella terza due volte una nota nera seguita da un segno a saetta.",
+        "didascalia": "Pausa di semibreve; minima e pausa di minima; semiminime e pause di semiminima."
+      },
+      "clip": [
+        { "id": "pausa-minima", "didascalia": "Una minima, poi due battiti di silenzio.", "tastiera": false },
+        { "id": "pause-semiminima", "didascalia": "Suono, silenzio, suono, silenzio: un battito ciascuno.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "pause-corte",
+      "titolo": "Le pause corte",
+      "paragrafi": [
+        "La pausa di croma somiglia a un 7 con un ricciolo e vale mezzo battito; quella di semicroma ha due riccioli e vale un quarto di battito.",
+        "Sono silenzi brevissimi, ma contano: nella clip la nota grave continua a battere anche durante le pause, ed è lì che si conta."
+      ],
+      "figura": {
+        "id": "pause-corte",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima quattro volte una nota nera con una codetta seguita da un segno simile a un 7; nella seconda quattro volte una nota con due codette seguita da un segno con due riccioli e da uno con un ricciolo.",
+        "didascalia": "Croma e pausa di croma; semicroma, pausa di semicroma e pausa di croma."
+      },
+      "clip": [
+        { "id": "pause-croma", "didascalia": "Croma e pausa di croma, quattro volte.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "contare",
+      "titolo": "Contare una battuta",
+      "paragrafi": [
+        "In una battuta di 4/4 figure e pause, sommate, fanno sempre quattro battiti; in 3/4 tre, in 2/4 due. È il modo più semplice per controllare una lettura: se il conto non torna, c'è una figura letta male.",
+        "Prova con la figura. Prima battuta: minima (2), semiminima (1), due crome (mezzo più mezzo): 4. Seconda: semiminima (1), pausa di semiminima (1), minima (2): 4. Terza: due crome (1), quattro semicrome (1), minima (2): 4.",
+        "Poi ascolta la clip seguendo la figura e batti il tempo: la nota grave segna i battiti, anche nella pausa."
+      ],
+      "figura": {
+        "id": "conta-battute",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e tre battute. Prima battuta: una nota bianca con il gambo, una nera, due nere unite da un tratto. Seconda: una nota nera, un segno a saetta, una nota bianca con il gambo. Terza: due note unite da un tratto, quattro note unite da due tratti, una nota bianca con il gambo.",
+        "didascalia": "Tre battute da contare: in ognuna figure e pause fanno quattro battiti."
+      },
+      "clip": [
+        { "id": "conta-battute", "didascalia": "Le tre battute della figura, sopra il battito.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "hallelujah",
+      "titolo": "Il ritmo dell'Hallelujah",
+      "paragrafi": [
+        "Il coro «Hallelujah» del Messiah di Handel è pieno di crome, semicrome e pause corte. Guarda il soprano nella figura: la battuta 19 comincia con tre pause, poi arrivano due semicrome.",
+        "Conta: pausa di minima (2 battiti), pausa di semiminima (1), pausa di croma (mezzo) e due semicrome (un quarto ciascuna): quattro battiti. Il soprano entra sull'ultimo mezzo battito, con «Hal-le»."
+      ],
+      "figura": {
+        "id": "hallelujah-soprano",
+        "alt": "Rigo in chiave di violino con due diesis in chiave e l'indicazione 4/4, due battute. Nella prima tre pause di lunghezza diversa e poi due note nere con due codette; nella seconda note nere con una o due codette, tutte alla stessa altezza, separate da due pause corte.",
+        "didascalia": "Hallelujah, soprano, battute 19-20: «Hal-le» | «lu-jah, Hal-le-lu-jah, Hal-le»."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio dell'Hallelujah di Handel, alla battuta 19 il soprano tace per tre battiti e mezzo, poi canta «Hal-le» su due semicrome. Alla battuta 20 lo stesso schema torna due volte: due crome («lu-jah»), una pausa di croma, due semicrome («Hal-le»). Tutto sullo stesso re: qui conta solo il ritmo.",
+        "brano": "hallelujah-handel",
+        "voce": "S",
+        "battuta": 19
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Apri la tastiera di allenamento, accendi il metronomo in 4 a una velocità comoda, tra 60 e 80, e canta su una sola nota: prima una semibreve (un suono per battuta), poi due minime, quattro semiminime, otto crome. Il metronomo non cambia: cambia quante note ci metti dentro.",
+        "Poi prova le pause: canta sul primo e sul terzo battito e taci sul secondo e sul quarto, contando in silenzio. Quando leggi la tua parte, fai il conto delle battute che ti sembrano difficili: se non torna, rileggi le figure.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera con il metronomo", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "quanti-battiti-minima", "tipo": "scelta", "livello": 1,
+      "testo": "In 4/4, quanti battiti vale una minima?",
+      "opzioni": ["Uno", "Due", "Tre", "Quattro"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Due: la minima vale la metà della semibreve, che ne vale quattro."
+    },
+    {
+      "id": "figura-quattro", "tipo": "scelta", "livello": 1,
+      "testo": "Quale figura vale quattro battiti in 4/4?",
+      "opzioni": ["La semibreve", "La minima", "La semiminima", "La croma"],
+      "giusta": 0,
+      "spiegazione": "La semibreve: un ovale bianco senza gambo, che da sola riempie una battuta di 4/4."
+    },
+    {
+      "id": "ascolto-crome", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: quante note ci sono in ogni battito della nota grave?",
+      "clip": ["valore-crome"],
+      "opzioni": ["Una", "Due", "Quattro"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Due: sono crome, mezzo battito ciascuna."
+    },
+    {
+      "id": "semiminima-crome", "tipo": "scelta", "livello": 1,
+      "testo": "Quante crome ci vogliono per fare una semiminima?",
+      "opzioni": ["Due", "Tre", "Quattro", "Otto"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Due: ogni figura vale la metà di quella prima."
+    },
+    {
+      "id": "valore-croma", "tipo": "scelta", "livello": 2,
+      "testo": "In 4/4, quanto vale una croma?",
+      "opzioni": ["Mezzo battito", "Un battito", "Due battiti", "Un quarto di battito"],
+      "giusta": 0,
+      "spiegazione": "Mezzo battito: due crome fanno una semiminima, cioè un battito."
+    },
+    {
+      "id": "pausa-semiminima", "tipo": "scelta", "livello": 2,
+      "testo": "Quanto dura una pausa di semiminima in 4/4?",
+      "opzioni": ["Un battito di silenzio", "Mezzo battito di silenzio", "Due battiti di silenzio", "Dipende dal direttore"],
+      "giusta": 0,
+      "spiegazione": "Un battito: ogni pausa vale quanto la figura con lo stesso nome."
+    },
+    {
+      "id": "completa-battuta", "tipo": "scelta", "livello": 2,
+      "testo": "In 4/4 una battuta ha già una minima e una semiminima. Che cosa manca per completarla?",
+      "opzioni": ["Una semiminima", "Una minima", "Una semibreve", "Due minime"],
+      "giusta": 0,
+      "spiegazione": "Una semiminima: 2 + 1 + 1 = 4 battiti."
+    },
+    {
+      "id": "ascolto-minime", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta: quanti battiti dura ogni nota?",
+      "clip": ["valore-minime"],
+      "opzioni": ["Uno", "Due", "Quattro"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Due: sono minime, due in una battuta di 4."
+    },
+    {
+      "id": "pausa-appesa", "tipo": "scelta", "livello": 2,
+      "testo": "Un rettangolino nero appeso sotto la quarta riga del rigo è…",
+      "opzioni": ["la pausa di semibreve", "la pausa di minima", "la pausa di semiminima", "una nota"],
+      "giusta": 0,
+      "spiegazione": "La pausa di semibreve. Quella di minima ha la stessa forma, ma è appoggiata sopra la terza riga."
+    },
+    {
+      "id": "silenzio-tre-quarti", "tipo": "scelta", "livello": 3,
+      "testo": "In 3/4, come si scrive di solito una battuta tutta in silenzio?",
+      "opzioni": ["Con una pausa di semibreve", "Con tre pause di croma", "Con una pausa di minima", "Non si scrive niente"],
+      "giusta": 0,
+      "spiegazione": "Con una pausa di semibreve: vale «tutta la battuta» in qualunque tempo."
+    },
+    {
+      "id": "semicrome-battito", "tipo": "scelta", "livello": 3,
+      "testo": "Quante semicrome stanno in un battito di 4/4?",
+      "opzioni": ["Due", "Quattro", "Otto", "Sedici"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Quattro: ogni semicroma vale un quarto di semiminima."
+    },
+    {
+      "id": "ascolto-pause", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta e conta: in quali battiti c'è silenzio?",
+      "clip": ["pause-semiminima"],
+      "opzioni": ["Nel secondo e nel quarto", "Nel primo e nel terzo", "Solo nel quarto"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Nel secondo e nel quarto: la nota suona sul primo e sul terzo, e dopo ognuna c'è una pausa di semiminima."
+    },
+    {
+      "id": "hallelujah-pause", "tipo": "scelta", "livello": 3,
+      "testo": "Alla battuta 19 dell'Hallelujah il soprano tace per tre battiti e mezzo. Quali pause, una dopo l'altra, fanno tre battiti e mezzo?",
+      "opzioni": ["Minima, semiminima, croma", "Semibreve, croma", "Minima, minima", "Tre semiminime"],
+      "giusta": 0,
+      "spiegazione": "Minima (2) + semiminima (1) + croma (mezzo) = tre e mezzo. La semibreve da sola ne vale già quattro."
+    }
+  ]
+}
