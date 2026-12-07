@@ -1,0 +1,177 @@
+{
+  "id": "toni-semitoni-alterazioni",
+  "ordine": 6,
+  "lingua": "it",
+  "titolo": "Toni, semitoni, alterazioni",
+  "sintesi": "Il passo più piccolo tra due note, i segni che alzano o abbassano un suono e fino a dove valgono nella battuta.",
+  "descrizione": "Che cosa sono tono e semitono, a che cosa servono diesis, bemolle e bequadro e fino a dove valgono: capitolo di teoria musicale per coristi, con ascolti al pianoforte e un quiz.",
+  "durata_lettura_min": 7,
+  "stato_revisione": "bozza",
+  "obiettivi": [
+    "riconoscere un semitono e un tono, sulla tastiera e a orecchio;",
+    "sapere che cosa fanno diesis (♯), bemolle (♭) e bequadro (♮);",
+    "sapere fino a dove vale un'alterazione scritta nella tua parte;",
+    "capire perché do♯ e re♭ sono lo stesso tasto del pianoforte."
+  ],
+  "sezioni": [
+    {
+      "id": "semitono",
+      "titolo": "Il passo più piccolo: il semitono",
+      "paragrafi": [
+        "Ascolta le due clip qui sotto: due note vicinissime, quasi attaccate. È la distanza più piccola tra due note nella musica che cantiamo in coro, e si chiama semitono.",
+        "Sul pianoforte un semitono è il passo da un tasto a quello subito accanto, bianco o nero che sia. Di solito tra due tasti bianchi c'è un tasto nero. Tra mi e fa, e tra si e do, invece, il tasto nero non c'è: quelle due coppie di note bianche sono già a un semitono."
+      ],
+      "clip": [
+        { "id": "semitono-mi-fa", "didascalia": "Mi e fa: un semitono, senza tasti neri in mezzo." },
+        { "id": "semitono-si-do", "didascalia": "Si e do: l'altro semitono tra due tasti bianchi." }
+      ]
+    },
+    {
+      "id": "tono",
+      "titolo": "Il tono: due semitoni",
+      "paragrafi": [
+        "Due semitoni in fila fanno un tono. Da do a re, per esempio, c'è un tasto nero in mezzo: do, tasto nero, re. Sono due passi da un semitono, cioè un tono.",
+        "Le altre coppie di tasti bianchi vicini (do–re, re–mi, fa–sol, sol–la, la–si) sono tutte a un tono. Solo mi–fa e si–do sono a un semitono."
+      ],
+      "clip": [
+        { "id": "tono-do-re", "didascalia": "Do e re: un tono, con un tasto nero in mezzo." },
+        { "id": "semitoni-do-dodiesis-re", "didascalia": "Do, do♯, re: due semitoni, cioè un tono." }
+      ],
+      "riquadro": {
+        "titolo": "Per chi vuole di più",
+        "testo": "Da un do al do successivo, un'ottava, ci sono dodici semitoni: sette tasti bianchi e cinque neri. Ogni tasto del pianoforte è a un semitono dal suo vicino."
+      }
+    },
+    {
+      "id": "alterazioni",
+      "titolo": "Diesis, bemolle, bequadro",
+      "paragrafi": [
+        "Le alterazioni sono tre segni che cambiano l'altezza di una nota. Si scrivono subito prima della nota, sulla stessa riga o nello stesso spazio del rigo.",
+        "Il diesis (♯) alza la nota di un semitono: do♯ è un semitono sopra il do. Il bemolle (♭) la abbassa di un semitono: re♭ è un semitono sotto il re. Il bequadro (♮) annulla il diesis o il bemolle: la nota torna naturale."
+      ],
+      "clip": [
+        { "id": "diesis-do-dodiesis", "didascalia": "Do e poi do♯: il diesis alza di un semitono." },
+        { "id": "bemolle-re-rebemolle", "didascalia": "Re e poi re♭: il bemolle abbassa di un semitono.", "nomi": ["Re4", "Re♭4"] },
+        { "id": "bequadro-fadiesis-fa", "didascalia": "Fa♯ e poi fa con il bequadro: si torna al fa naturale, un semitono sotto." }
+      ]
+    },
+    {
+      "id": "enarmonia",
+      "titolo": "Due nomi per lo stesso suono",
+      "paragrafi": [
+        "Sul pianoforte do♯ e re♭ sono lo stesso tasto nero: suonano uguale. Due note con nomi diversi e lo stesso suono si dicono enarmoniche.",
+        "Il nome lo sceglie chi scrive la musica, secondo la tonalità e il percorso della melodia. Per chi canta conta una cosa: se nella tua parte c'è re♭ e un'altra voce canta do♯, al pianoforte è la stessa nota."
+      ],
+      "clip": [
+        { "id": "enarmonia-dodiesis-rebemolle", "didascalia": "Do♯ e poi re♭: due nomi, lo stesso suono.", "nomi": ["Do♯4", "Re♭4"] }
+      ]
+    },
+    {
+      "id": "battuta",
+      "titolo": "Fino alla stanghetta",
+      "paragrafi": [
+        "Un'alterazione scritta davanti a una nota non vale solo per quella nota. Vale anche per le note uguali che vengono dopo nella stessa battuta, alla stessa altezza sul rigo, anche se non hanno il segno.",
+        "La stanghetta, la linea verticale che chiude la battuta, cancella tutto. Nella battuta dopo la nota torna come la vuole l'armatura, cioè le alterazioni scritte all'inizio di ogni rigo. Se il compositore vuole ancora il diesis, lo scrive di nuovo."
+      ],
+      "clip": [
+        { "id": "battuta-fadiesis-sol-fadiesis", "didascalia": "Fa♯, sol e di nuovo fa senza segno: nella stessa battuta il diesis vale ancora, quindi è fa♯." }
+      ],
+      "riquadro": {
+        "titolo": "Per chi vuole di più",
+        "testo": "Un'eccezione: se la nota alterata è unita da una legatura di valore alla stessa nota nella battuta dopo, il suono continua e l'alterazione resta. A volte, per prudenza, l'edizione ripete il segno anche dove non servirebbe, spesso tra parentesi: è un'alterazione di cortesia, un promemoria per chi legge."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nell'Hallelujah di Handel, alla battuta 62 della nostra edizione di studio, il contralto canta due volte sol♯. Il primo, sulla sillaba «-er» di «ever», ha il diesis scritto. Il secondo, su «-jah» di «Hallelujah», più avanti nella stessa battuta, non ha nessun segno: è ancora sol♯, perché il diesis vale fino alla stanghetta. Alla battuta 63 il diesis è scritto di nuovo: è cominciata una battuta nuova.",
+        "brano": "hallelujah-handel",
+        "voce": "A",
+        "battuta": 62
+      }
+    },
+    {
+      "id": "partitura",
+      "titolo": "Nella tua parte",
+      "paragrafi": [
+        "Prima di cantare un passaggio nuovo, cerca con gli occhi i segni ♯, ♭ e ♮ nella tua parte. Per ognuno chiediti fino a dove vale: su quella nota, fino alla fine della battuta.",
+        "Se studi su una copia di carta, segna a matita le note che restano alterate senza avere il segno davanti. È un punto dove è facile sbagliare, perché l'occhio non vede niente di speciale."
+      ]
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Apri la tastiera di allenamento e suona un do, poi il tasto nero subito a destra: è do♯, un semitono sopra. Poi il tasto bianco dopo: re. Due semitoni, un tono.",
+        "Prova a cantare do, do♯, re lentamente, tenendo ogni nota ferma senza scivolare verso la successiva. Poi canta mi–fa e si–do: i due semitoni tra tasti bianchi.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "tono-semitoni", "tipo": "scelta", "livello": 1,
+      "testo": "Quanti semitoni fanno un tono?",
+      "opzioni": ["Uno", "Due", "Tre", "Quattro"],
+      "giusta": 1,
+      "spiegazione": "Un tono è fatto di due semitoni: da do a re si passa per do♯."
+    },
+    {
+      "id": "cosa-diesis", "tipo": "scelta", "livello": 1,
+      "testo": "Che cosa fa il diesis (♯) scritto davanti a una nota?",
+      "opzioni": ["La abbassa di un semitono", "La fa durare di più", "La alza di un semitono", "La alza di un tono"],
+      "giusta": 2,
+      "spiegazione": "Il diesis alza la nota di un semitono. Il bemolle (♭) la abbassa di un semitono."
+    },
+    {
+      "id": "ascolta-bemolle", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: un re e poi un re♭. La seconda nota è più acuta o più grave della prima?",
+      "clip": ["bemolle-re-rebemolle"],
+      "opzioni": ["Più acuta: sale", "Più grave: scende"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Scende di un semitono: il bemolle abbassa la nota."
+    },
+    {
+      "id": "bianchi-semitono", "tipo": "scelta", "livello": 2,
+      "testo": "Tra quali di queste coppie di tasti bianchi vicini c'è solo un semitono?",
+      "opzioni": ["Do e re", "Sol e la", "La e si", "Mi e fa"],
+      "giusta": 3,
+      "spiegazione": "Tra mi e fa non c'è nessun tasto nero: sono a un semitono. Lo stesso vale per si e do. Le altre coppie sono a un tono."
+    },
+    {
+      "id": "quale-semitono", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta le due coppie di note, A e poi B. In quale le due note sono a un semitono?",
+      "clip": ["tono-do-re", "semitono-mi-fa"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B: mi e fa sono a un semitono. La A è do–re, un tono, con un tasto nero in mezzo."
+    },
+    {
+      "id": "enarmonia", "tipo": "scelta", "livello": 2,
+      "testo": "Sul pianoforte, do♯ e re♭…",
+      "opzioni": ["sono lo stesso tasto", "sono a un tono di distanza", "sono a un semitono di distanza", "sono a un'ottava di distanza"],
+      "giusta": 0,
+      "spiegazione": "Sono lo stesso tasto nero, tra do e re: due nomi per lo stesso suono. Si dicono note enarmoniche."
+    },
+    {
+      "id": "bequadro", "tipo": "scelta", "livello": 2,
+      "testo": "Nella stessa battuta trovi prima un fa♯ e poi un fa con il bequadro (♮). Come canti il secondo fa?",
+      "opzioni": ["Fa♯, come il primo", "Fa naturale, un semitono sotto il fa♯", "Sol", "Fa♭"],
+      "giusta": 1,
+      "spiegazione": "Il bequadro annulla il diesis: il secondo fa è naturale, un semitono sotto il fa♯."
+    },
+    {
+      "id": "stessa-battuta", "tipo": "scelta", "livello": 3,
+      "testo": "In una battuta c'è un do♯. Più avanti, nella stessa battuta e alla stessa altezza sul rigo, c'è un altro do senza segni. Come lo canti?",
+      "opzioni": ["Do naturale: il segno vale per una nota sola", "Re", "Do♯: il diesis vale fino alla stanghetta", "Dipende dalla voce che canta"],
+      "giusta": 2,
+      "spiegazione": "Un'alterazione vale per le note uguali che seguono nella stessa battuta, anche senza segno: è ancora do♯."
+    },
+    {
+      "id": "dopo-stanghetta", "tipo": "scelta", "livello": 3,
+      "testo": "Nella battuta dopo, oltre la stanghetta, trovi lo stesso do senza segni e non legato alla nota di prima. L'armatura non ha alterazioni. Come lo canti?",
+      "opzioni": ["Do♯: il diesis vale per tutto il brano", "Re♭", "Si", "Do naturale: con la stanghetta il diesis non vale più"],
+      "giusta": 3,
+      "spiegazione": "La stanghetta cancella le alterazioni della battuta: la nota torna come la vuole l'armatura, che qui non ha alterazioni. È un do naturale."
+    }
+  ]
+}

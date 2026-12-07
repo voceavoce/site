@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "strumento": "pianoforte",
+ "clip": {
+  "semitono-mi-fa": {
+   "note": [
+    [
+     0,
+     1000,
+     64
+    ],
+    [
+     1000,
+     1600,
+     65
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Mi → Fa: un semitono, nessun tasto nero in mezzo"
+  },
+  "semitono-si-do": {
+   "note": [
+    [
+     0,
+     1000,
+     71
+    ],
+    [
+     1000,
+     1600,
+     72
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Si → Do: un semitono, nessun tasto nero in mezzo"
+  },
+  "tono-do-re": {
+   "note": [
+    [
+     0,
+     1000,
+     60
+    ],
+    [
+     1000,
+     1600,
+     62
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Do → Re: un tono, c'è un tasto nero in mezzo"
+  },
+  "semitoni-do-dodiesis-re": {
+   "note": [
+    [
+     0,
+     1000,
+     60
+    ],
+    [
+     1000,
+     1000,
+     61
+    ],
+    [
+     2000,
+     1600,
+     62
+    ]
+   ],
+   "durata_ms": 3950,
+   "didascalia": "Do → Do♯ → Re: due semitoni fanno un tono"
+  },
+  "diesis-do-dodiesis": {
+   "note": [
+    [
+     0,
+     1000,
+     60
+    ],
+    [
+     1000,
+     1600,
+     61
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Do → Do♯: il diesis alza di un semitono"
+  },
+  "bemolle-re-rebemolle": {
+   "note": [
+    [
+     0,
+     1000,
+     62
+    ],
+    [
+     1000,
+     1600,
+     61
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Re → Re♭: il bemolle abbassa di un semitono"
+  },
+  "enarmonia-dodiesis-rebemolle": {
+   "note": [
+    [
+     0,
+     1000,
+     61
+    ],
+    [
+     1000,
+     1600,
+     61
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Do♯ e Re♭: due nomi, lo stesso suono"
+  },
+  "bequadro-fadiesis-fa": {
+   "note": [
+    [
+     0,
+     1000,
+     66
+    ],
+    [
+     1000,
+     1600,
+     65
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Fa♯ → Fa: il bequadro annulla il diesis"
+  },
+  "battuta-fadiesis-sol-fadiesis": {
+   "note": [
+    [
+     0,
+     1000,
+     66
+    ],
+    [
+     1000,
+     1000,
+     67
+    ],
+    [
+     2000,
+     1600,
+     66
+    ]
+   ],
+   "durata_ms": 3950,
+   "didascalia": "Fa♯ Sol Fa: nella stessa battuta il diesis vale ancora, il secondo Fa è Fa♯"
+  }
+ }
+}

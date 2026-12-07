@@ -245,7 +245,7 @@ test("teoria: il capitolo spedito e' valido (clip esistenti, risposte dentro le 
   assert.ok(t.capitoli.length >= 1);
   const c = t.capitoli.find((x) => x.id === "intervalli");
   assert.equal(c.stato_revisione, "bozza", "finche' non lo rivede l'utente resta bozza (e noindex)");
-  assert.deepEqual(t.registro[0].domande, c.domande.map((d) => d.id));
+  assert.deepEqual(t.registro.find((r) => r.id === "intervalli").domande, c.domande.map((d) => d.id));
   assert.ok(c.domande.filter((d) => d.tipo === "ascolto").length >= 5);
 });
 test("teoria: la validazione scova i difetti", () => {
