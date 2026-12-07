@@ -14,7 +14,8 @@ const clipDelle = (c) => c.sezioni.flatMap((s) => s.clip || []);
 function clipConTastiera(c) {
   for (const k of clipDelle(c).filter((x) => x.tastiera !== false)) {
     const note = CLIP[k.id].note;
-    const j = note.findIndex((n) => n[2] !== note[0][2] && n[0] > note[0][0]);
+    // la prima nota di altezza diversa che dura abbastanza da vederla accesa (capp. 19-20: crome da 150 ms nei melismi)
+    const j = note.findIndex((n) => n[2] !== note[0][2] && n[0] > note[0][0] && n[1] >= 250);
     if (j > 0) return { id: k.id, prima: note[0][2], dopo: note[j][2], inizio: note[j][0] };
   }
   return null;
