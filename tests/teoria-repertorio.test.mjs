@@ -364,3 +364,58 @@ test("capitolo 11: Os justi (Bruckner), primo soprano bb. 1-4 in tempo tagliato;
   assert.ok(Math.abs(noteTra(slug, "S1", 1, 2)[0][0] - t1 - d / 2) < 15);
   assert.deepEqual([...new Set(metri("lacrymosa-from-requiem-mozart", "S").map((x) => x[1]))], ["12/8"]);
 });
+
+/** Il ritmo di una battuta in semiminime: "fa4:2 mi4:4~" -> [2, 1]. */
+const ritmoDi = (riga) => riga.replace(/«[^»]*»/g, "").split(" ").filter(Boolean).map((t) => { const m = /:(\d+)(\.?)/.exec(t); return (4 / Number(m[1])) * (m[2] ? 1.5 : 1); });
+
+test("capitolo 12: Guerrero, Los Reyes siguen la estrella bb. 93-97: emiolia alle bb. 94-95 in TUTTE le voci (IV-V-I nel basso)", () => {
+  const slug = "los-reyes-siguen-la-estrella-guerrero";
+  const r = capitolo("emiolia-e-cambi-di-metro").sezioni.find((s) => s.id === "guerrero").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 93 });
+  assert.deepEqual([...new Set(metri(slug, "S").map((x) => x[1]))], ["3/4"]);
+  assert.equal(armatura(slug), -1);
+  // le stesse note della figura guerrero-emiolia (teoria_figure.GUERRERO_93_97, soprano e basso)
+  assert.deepEqual(senzaSillabe(scritte(slug, "S", [93, 94, 95, 96, 97])), ["sib4:4 la4:2", "fa4:2 mi4:4~", "mi4:4 fa4:2~", "fa4:2.~", "fa4:2."]);
+  assert.deepEqual(senzaSillabe(scritte(slug, "B", [93, 94, 95, 96, 97])), ["sol3:4 fa3:2", "sib2:2 do3:4~", "do3:4 fa3:2~", "fa3:2.~", "fa3:2."]);
+  for (const v of ["S", "A", "T", "B"]) {
+    const [b94, b95] = scritte(slug, v, [94, 95]);
+    // 94-95: minima, minima legata a cavallo della stanghetta, minima (2 | 1~1 | 2)
+    assert.deepEqual([...ritmoDi(b94), ...ritmoDi(b95)], [2, 1, 1, 2], `${v}: ${b94} | ${b95}`);
+    assert.match(b94, /~/, `${v}: la seconda minima e' legata`);
+  }
+  assert.deepEqual(ritmoDi(scritte(slug, "S", [93])[0]), [1, 2], "la b. 93 e' un 3/4 normale (non un'emiolia)");
+});
+
+test("capitolo 12: Tallis, O Lord in thee bb. 1-2 (3/2): b. 1 tutti 1+2+1+2; dalla b. 2 S 1+2+1+2 contro A, T, B 1+1+2+2", () => {
+  const slug = "o-lord-in-thee-is-all-my-trust-tallis";
+  const r = capitolo("emiolia-e-cambi-di-metro").sezioni.find((s) => s.id === "tallis").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 1 });
+  assert.deepEqual([...new Set(metri(slug, "S").map((x) => x[1]))], ["3/2"]);
+  assert.equal(armatura(slug), -2);
+  assert.deepEqual(scritte(slug, "S", [1, 2]), ["sol4:4«O» sol4:2«Lord,» la4:4«in» sol4:2«Thee»", "fa4:4«is» sol4:2«all» fa#4:4«my» sol4:2«trust.»"]);
+  assert.deepEqual(senzaSillabe(scritte(slug, "B", [1, 2])), ["sol3:4 sol3:2 fa3:4 sol3:2", "re3:4 sol3:4 re3:2 sol3:2"]);
+  for (const v of ["S", "A", "T", "B"]) assert.deepEqual(ritmoDi(scritte(slug, v, [1])[0]), [1, 2, 1, 2], `${v} b. 1`);
+  // l'incastro delle battute nominate nel testo: S in due gruppi da tre, A T B in tre minime nella seconda meta'
+  for (const k of [2, 4, 6, 8, 12, 16]) {
+    assert.deepEqual(ritmoDi(scritte(slug, "S", [k])[0]), [1, 2, 1, 2], `S b. ${k}`);
+    for (const v of ["A", "T", "B"]) assert.deepEqual(ritmoDi(scritte(slug, v, [k])[0]), [1, 1, 2, 2], `${v} b. ${k}`);
+  }
+  assert.match(r.testo, /battute 4, 6, 8, 12 e 16\./);
+});
+
+test("capitolo 12: Victoria, Duo Seraphim: 3/2 dalla b. 48 alla 51, 2/2 alla 52; nel player la minima resta la stessa", () => {
+  const slug = "duo-seraphim-victoria";
+  const r = capitolo("emiolia-e-cambi-di-metro").sezioni.find((s) => s.id === "cambi-di-metro").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S1", battuta: 48 });
+  const m = Object.fromEntries(metri(slug, "S1"));
+  assert.equal(m[1], "2/2"); assert.equal(m[48], "3/2"); assert.equal(m[52], "2/2");
+  assert.deepEqual(Object.entries(m).filter(([k]) => Number(k) !== 48).map(([, x]) => x), ["2/2", "2/2", "2/2"], "fuori dalle bb. 48-51 sempre 2/2 (la b. 6 lo ripete)");
+  assert.equal(armatura(slug), -1);
+  // le stesse note della figura victoria-tres (teoria_figure.VICTORIA_S1_48_52)
+  const b = scritte(slug, "S1", [48, 49, 50, 51, 52]);
+  assert.deepEqual(senzaSillabe(b), ["fa4:2 la4:2 sol4:2", "fa4:2. re4:4 mi4:2", "fa4:2 do5:2 do5:2", "la4:2. sib4:4 sol4:2", "la4:1"]);
+  assert.equal(b.join(" ").match(/«[^»]*»/g).join(" "), "«ctus:» «et» «hi» «tres» «u» «num» «sunt,» «et» «hi» «tres» «u» «num» «sunt.»");
+  const d = durateBattute(slug);
+  for (const k of [48, 49, 50, 51]) assert.ok(Math.abs(d[k] / d[47] - 1.5) < 0.02, `b. ${k}: ${d[k]} contro ${d[47]}`);
+  assert.ok(Math.abs(d[52] / d[47] - 1) < 0.02);
+});

@@ -1,0 +1,222 @@
+{
+  "id": "emiolia-e-cambi-di-metro",
+  "ordine": 12,
+  "prerequisiti": ["metri-composti-e-tempo-tagliato"],
+  "lingua": "it",
+  "titolo": "Emiolia e cambi di metro",
+  "sintesi": "Il «tre contro due»: due battute in tre che per un momento si cantano come tre battiti lunghi, il segreto di tante cadenze del Rinascimento. E i brani che cambiano metro a metà.",
+  "descrizione": "L'emiolia, due battute in tre cantate come tre battiti lunghi, e i cambi di metro: capitolo di teoria musicale per coristi, con ascolti al pianoforte e battito, figure sul rigo, esempi veri da Guerrero, Tallis e Victoria e un quiz.",
+  "durata_lettura_min": 8,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire un'emiolia: tre battiti lunghi al posto di due battute in tre;",
+    "riconoscerla sul rigo, anche quando la minima scavalca la stanghetta;",
+    "accorgersi quando una voce va in tre e un'altra in due;",
+    "leggere un cambio di metro senza perdere il battito."
+  ],
+  "sezioni": [
+    {
+      "id": "ascolta",
+      "titolo": "Ascolta prima",
+      "paragrafi": [
+        "Ascolta le due clip. Cominciano uguali: due battute di 3/4, con il battito grave sotto ogni semiminima. Nella prima le ultime due battute restano in tre. Nella seconda, sulle stesse note, il passo si allarga: tre battiti lunghi, una minima ciascuno, e la frase si ferma.",
+        "Quell'allargarsi si chiama emiolia: la durata di due battute in tre, cioè sei semiminime, divisa in tre parti da due invece che in due parti da tre. È il «tre contro due»."
+      ],
+      "clip": [
+        { "id": "senza-emiolia", "didascalia": "Quattro battute di 3/4: sempre in tre.", "tastiera": false },
+        { "id": "con-emiolia", "didascalia": "Le stesse note, ma alla fine tre minime: l'emiolia.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "sul-rigo",
+      "titolo": "Come si scrive",
+      "paragrafi": [
+        "Le edizioni la scrivono in due modi. Il primo lascia il 3/4 e fa scavalcare la stanghetta a una minima con una legatura di valore: la seconda minima comincia sul terzo battito di una battuta e finisce sul primo della successiva. Il secondo modo cambia metro e scrive le due battute come una sola battuta di 3/2, tre minime.",
+        "Le due righe della figura suonano identiche. Il segno > mostra dove cade il peso: nella riga di sopra, alla fine, cade anche dove la battuta non lo prevede."
+      ],
+      "figura": {
+        "id": "emiolia-tre-quarti",
+        "alt": "Rigo in chiave di violino con un bemolle in chiave e l'indicazione 3/4, quattro battute. Le prime due hanno una nota bianca e una nera; nella terza una nota bianca e una nera legata con un arco alla prima nota nera della quarta battuta, che finisce con una nota bianca.",
+        "didascalia": "Emiolia scritta in 3/4: la seconda minima scavalca la stanghetta con una legatura di valore."
+      }
+    },
+    {
+      "id": "tre-mezzi",
+      "titolo": "La stessa emiolia in 3/2",
+      "paragrafi": [
+        "Qui le ultime due battute di 3/4 diventano una battuta di 3/2: tre minime, ciascuna con il suo peso. Si legge meglio, ma il suono è lo stesso. Quando nella tua parte trovi minime che scavalcano la stanghetta verso la fine di una frase in tre, pensa all'emiolia."
+      ],
+      "figura": {
+        "id": "emiolia-tre-mezzi",
+        "alt": "Rigo in chiave di violino con un bemolle in chiave: due battute di 3/4 con una nota bianca e una nera, poi l'indicazione 3/2 e una battuta di tre note bianche, ognuna con un segno di accento.",
+        "didascalia": "La stessa emiolia scritta con un cambio di metro: due battute di 3/4, poi una di 3/2."
+      }
+    },
+    {
+      "id": "guerrero",
+      "titolo": "L'emiolia nella cadenza",
+      "paragrafi": [
+        "Nella musica del Cinquecento in tre l'emiolia arriva quasi sempre alla cadenza, le ultime note di una frase: rallenta il passo senza cambiare velocità. Ascolta la fine di Los Reyes siguen la estrella di Francisco Guerrero, soprano e basso: dopo una battuta normale, le due successive si muovono a minime."
+      ],
+      "figura": {
+        "id": "guerrero-emiolia",
+        "alt": "Due righi, chiave di violino sopra e di basso sotto, con un bemolle in chiave e l'indicazione 3/4, cinque battute. Nella seconda e nella terza battuta ogni rigo ha una nota bianca, una nota nera legata alla nota nera della battuta dopo, e una nota bianca. Le ultime due battute sono note bianche col punto legate.",
+        "didascalia": "Los Reyes siguen la estrella, soprano e basso, battute 93-97: l'emiolia alle battute 94-95, poi la nota finale."
+      },
+      "clip": [
+        { "id": "guerrero-cadenza", "didascalia": "Los Reyes siguen la estrella, soprano e basso, battute 93-97.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di Los Reyes siguen la estrella, in 3/4, la battuta 93 è un 3/4 normale. Alle battute 94 e 95 tutte e quattro le voci cantano tre minime, la seconda legata a cavallo della stanghetta: nel soprano fa, mi, fa; nel basso si bemolle, do, fa. L'ultima minima, fa nel soprano e nel basso, si lega all'accordo finale delle battute 96 e 97.",
+        "brano": "los-reyes-siguen-la-estrella-guerrero",
+        "voce": "S",
+        "battuta": 93
+      }
+    },
+    {
+      "id": "tallis",
+      "titolo": "Tre contro due nello stesso momento",
+      "paragrafi": [
+        "L'emiolia può stare anche in una voce sola, mentre le altre restano nel metro. All'inizio di O Lord, in thee is all my trust di Thomas Tallis, in 3/2, il soprano canta semiminima e minima, due volte: due gruppi da tre semiminime. Alla battuta 2 il basso, invece, nella seconda metà va a minime, il 3/2 vero. Nello stesso momento una voce va in due e l'altra in tre."
+      ],
+      "figura": {
+        "id": "tallis-tre-contro-due",
+        "alt": "Due righi, chiave di violino sopra e di basso sotto, con due bemolli in chiave e l'indicazione 3/2, due battute. Il rigo di sopra alterna due volte una nota nera e una nota bianca in tutte e due le battute; quello di sotto fa lo stesso nella prima battuta, nella seconda ha due note nere e due note bianche.",
+        "didascalia": "O Lord, in thee is all my trust, soprano e basso, battute 1-2: alla battuta 2 il soprano va in due, il basso in tre."
+      },
+      "clip": [
+        { "id": "tallis-tre-contro-due", "didascalia": "O Lord, in thee is all my trust, soprano e basso, battute 1-2.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di O Lord, in thee is all my trust, in 3/2, alla battuta 1 tutte le voci cantano semiminima e minima, due volte. Dalla battuta 2 il soprano tiene quel ritmo, «is all my trust», mentre contralto, tenore e basso cantano due semiminime e due minime. Lo stesso incastro torna alle battute 4, 6, 8, 12 e 16.",
+        "brano": "o-lord-in-thee-is-all-my-trust-tallis",
+        "voce": "S",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "cambi-di-metro",
+      "titolo": "Quando il metro cambia",
+      "paragrafi": [
+        "A volte un brano cambia metro per qualche battuta. La nuova indicazione di tempo si scrive all'inizio della battuta, e vale fino all'indicazione successiva. La domanda da farsi è sempre la stessa: quale figura resta uguale?",
+        "Nel Duo Seraphim di Tomás Luis de Victoria, in 2/2, alla battuta 48 il metro diventa 3/2 per quattro battute, proprio dove il testo dice «et hi tres unum sunt», «e questi tre sono una cosa sola». La minima resta la stessa: le battute passano da due minime a tre e poi, alla battuta 52, di nuovo a due."
+      ],
+      "figura": {
+        "id": "victoria-tres",
+        "alt": "Rigo in chiave di violino con un bemolle in chiave e l'indicazione 3/2, quattro battute di note bianche, alcune col punto e alcune nere; poi l'indicazione 2/2 e una nota bianca senza gambo.",
+        "didascalia": "Duo Seraphim, primo soprano, battute 48-52: quattro battute di 3/2, poi di nuovo 2/2."
+      },
+      "clip": [
+        { "id": "victoria-tres", "didascalia": "Duo Seraphim, primo soprano, battute 48-52: il battito resta la minima.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio del Duo Seraphim il primo soprano passa dal 2/2 al 3/2 alla battuta 48, sull'ultima sillaba di «Sanctus»; canta due volte «et hi tres unum» e torna al 2/2 alla battuta 52, su «sunt». Nel player del brano ogni battuta di 3/2 dura una volta e mezza una di 2/2: la minima non cambia.",
+        "brano": "duo-seraphim-victoria",
+        "voce": "S1",
+        "battuta": 48
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Apri la tastiera con il metronomo in 3 a 90. Conta due battute in tre battendo le mani su ogni colpo; poi, senza fermare il metronomo, batti le mani un colpo sì e uno no: tre battiti lunghi sopra le stesse sei semiminime. È l'emiolia.",
+        "Quando nella tua parte trovi una minima che scavalca la stanghetta in un brano in tre, segnala a matita con tre piccole lineette sopra le tre minime. E a ogni nuova indicazione di tempo chiediti quale figura resta uguale.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri il metronomo in 3 a 90", "href": "/teoria/strumento/?metro=1&bpm=90&batt=3" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "cos-e-emiolia", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è l'emiolia?",
+      "opzioni": ["Due battute in tre cantate come tre battiti lunghi", "Un abbellimento sulla nota finale", "Un rallentando alla fine della frase", "Una pausa lunga tre battiti"],
+      "giusta": 0,
+      "spiegazione": "Sei semiminime divise in tre minime invece che in due battute da tre: il «tre contro due»."
+    },
+    {
+      "id": "ascolto-emiolia", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta la fine della clip: le ultime note restano in tre o diventano tre battiti lunghi?",
+      "clip": ["con-emiolia"],
+      "opzioni": ["Tre battiti lunghi", "Restano in tre"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Tre battiti lunghi: il battito grave arriva su ogni minima. È un'emiolia."
+    },
+    {
+      "id": "ascolto-senza", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: in questa clip c'è un'emiolia?",
+      "clip": ["senza-emiolia"],
+      "opzioni": ["No, resta sempre in tre", "Sì, alla fine"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "No: il battito grave arriva su ogni semiminima fino alla fine, tre per battuta."
+    },
+    {
+      "id": "dove-cade", "tipo": "scelta", "livello": 1,
+      "testo": "Nella musica del Cinquecento in tre, dove si trova più spesso l'emiolia?",
+      "opzioni": ["Alla cadenza, alla fine di una frase", "Sulla prima nota del brano", "Nelle pause", "Solo nei brani in 4/4"],
+      "giusta": 0,
+      "spiegazione": "Alla cadenza: allarga il passo e prepara la fine della frase."
+    },
+    {
+      "id": "minima-scavalca", "tipo": "scelta", "livello": 2,
+      "testo": "In un brano in 3/4, una minima legata a cavallo della stanghetta verso la fine di una frase fa pensare a…",
+      "opzioni": ["un'emiolia", "un cambio di chiave", "una corona", "un errore di stampa"],
+      "giusta": 0,
+      "spiegazione": "A un'emiolia: la minima comincia sul terzo battito e la legatura la porta nella battuta dopo."
+    },
+    {
+      "id": "quante-semiminime", "tipo": "scelta", "livello": 2,
+      "testo": "Quante semiminime dura un'emiolia in 3/4?",
+      "opzioni": ["Sei", "Tre", "Quattro", "Due"],
+      "giusta": 0,
+      "spiegazione": "Sei: due battute di 3/4, divise in tre minime."
+    },
+    {
+      "id": "tre-mezzi-al-posto", "tipo": "scelta", "livello": 2,
+      "testo": "Al posto delle minime legate, un'edizione può scrivere l'emiolia come…",
+      "opzioni": ["una battuta di 3/2", "una battuta di 6/8", "una battuta di 2/4", "una corona"],
+      "giusta": 0,
+      "spiegazione": "Una battuta di 3/2: tre minime, lunga quanto due battute di 3/4."
+    },
+    {
+      "id": "nuovo-metro", "tipo": "scelta", "livello": 2,
+      "testo": "Una nuova indicazione di tempo a metà brano vale…",
+      "opzioni": ["fino all'indicazione successiva", "solo per quella battuta", "solo per la voce che la porta", "fino alla prossima pausa"],
+      "giusta": 0,
+      "spiegazione": "Fino all'indicazione successiva: per questo, nel Duo Seraphim, alla battuta 52 si riscrive 2/2."
+    },
+    {
+      "id": "victoria-minima", "tipo": "scelta", "livello": 3,
+      "testo": "Nel Duo Seraphim, passando dal 2/2 al 3/2, che cosa resta uguale?",
+      "opzioni": ["La durata della minima", "La durata della battuta", "Il numero di battiti per battuta", "La velocità delle semibrevi col punto"],
+      "giusta": 0,
+      "spiegazione": "La minima: le battute di 3/2 hanno una minima in più e durano una volta e mezza."
+    },
+    {
+      "id": "ascolto-voci", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta Tallis: alla seconda battuta, quale voce si muove a minime regolari nella seconda metà?",
+      "clip": ["tallis-tre-contro-due"],
+      "opzioni": ["Il basso", "Il soprano", "Nessuna delle due"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Il basso: due semiminime e poi due minime. Il soprano continua con semiminima e minima, due gruppi da tre."
+    },
+    {
+      "id": "emiolia-tempo", "tipo": "scelta", "livello": 3,
+      "testo": "Durante un'emiolia la velocità del battito…",
+      "opzioni": ["non cambia: cambia solo come si raggruppano le note", "rallenta della metà", "accelera", "si ferma per un battito"],
+      "giusta": 0,
+      "spiegazione": "Non cambia: le semiminime vanno alla stessa velocità, ma si raggruppano a due. Il passo sembra allargarsi."
+    },
+    {
+      "id": "guerrero-battute", "tipo": "scelta", "livello": 3,
+      "testo": "In Los Reyes siguen la estrella di Guerrero, quante battute di 3/4 occupa l'emiolia finale?",
+      "opzioni": ["Due", "Una", "Tre", "Quattro"],
+      "giusta": 0,
+      "spiegazione": "Due, le battute 94 e 95: tre minime, la seconda legata a cavallo della stanghetta."
+    }
+  ]
+}
