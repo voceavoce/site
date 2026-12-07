@@ -82,10 +82,11 @@ function montaIndice(ctx) {
       totaleDovute += da;
       const stato_el = scheda.querySelector("[data-gioco-stato]");
       svuota(stato_el);
-      stato_el.append(
+      // el() scarta i figli null; Element.append() no (scriverebbe «null»): qui si passa da el()
+      stato_el.append(el("span", {},
         el("span", { class: "stelle", role: "img", "aria-label": cap.tentativi ? stelleAria(cap.stelle) : "Non ancora iniziato" }, cap.tentativi ? stelleTesto(cap.stelle) : "☆☆☆"),
         " ", cap.tentativi ? `Migliore: ${cap.migliore}%` : "Non ancora iniziato",
-        da ? el("strong", { class: "gioco__badge" }, ` · ${plurale(da, "domanda da ripassare", "domande da ripassare")}`) : null);
+        da ? el("strong", { class: "gioco__badge" }, ` · ${plurale(da, "domanda da ripassare", "domande da ripassare")}`) : null));
     }
     const box = document.querySelector("[data-gioco-ripasso]");
     if (box && ctx.salva) {

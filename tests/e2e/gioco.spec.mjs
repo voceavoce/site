@@ -36,7 +36,7 @@ test.beforeEach(async ({ page }) => { await page.clock.install({ time: GIORNO })
 test("indice: capitoli, pannello dei progressi (senza salvataggio) con 3 medaglie dichiarate", async ({ page }) => {
   await page.goto("/teoria/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Teoria musicale");
-  await expect(page.locator("[data-gioco-scheda=intervalli] [data-gioco-stato]")).toContainText("Non ancora iniziato");
+  await expect(page.locator("[data-gioco-scheda=intervalli] [data-gioco-stato]")).toHaveText(/^\s*☆☆☆\s+Non ancora iniziato\s*$/);   // testo ESATTO: «Non ancora iniziatonull» sfuggiva a toContainText
   await expect(page.locator(".medaglia")).toHaveCount(3);                       // «Costanza» e «Ripasso fatto» servono piu' giorni: senza salvataggio non si mostrano
   await expect(page.locator(".medaglia").first()).toContainText("Finisci un quiz");   // le regole sono visibili da subito
   await expect(page.locator("[data-gioco-pannello]")).toContainText("I progressi non vengono salvati");
@@ -78,7 +78,7 @@ test("quiz perfetto: 3 stelle e medaglie nella visita, ma niente viene salvato",
   await expect(page.locator(".gioco__migliore")).toHaveCount(0);                   // ricaricando si riparte da zero
   await expect(page.locator("#quiz-inizia")).toHaveText("Inizia il quiz");
   await page.goto("/teoria/");
-  await expect(page.locator("[data-gioco-scheda=intervalli] [data-gioco-stato]")).toContainText("Non ancora iniziato");
+  await expect(page.locator("[data-gioco-scheda=intervalli] [data-gioco-stato]")).toHaveText(/^\s*☆☆☆\s+Non ancora iniziato\s*$/);   // testo ESATTO: «Non ancora iniziatonull» sfuggiva a toContainText
 });
 
 test("errori: nessuna promessa di ripasso, serie o giorni, perche' i progressi non si salvano", async ({ page }) => {
