@@ -127,6 +127,13 @@
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
     <div>{% include "components/info-links.njk" %}</div>
+    {#- Teoria: le pagine esistono solo in italiano, quindi il link c'e' solo nel sito italiano (niente voce nel menu tradotto) #}
+    {%- if lang == "it" %}
+    <div>
+      <h2>Teoria musicale</h2>
+      <ul class="footer-list"><li><a href="{{ 'it' | routeUrl('theory') }}">Capitoli brevi per coristi, con ascolti e quiz</a></li></ul>
+    </div>
+    {%- endif %}
     <p class="fine">© {{ site.buildTime.slice(0, 4) }} {{ 'footer.rights' | t(lang) }} · {{ 'footer.note' | t(lang) }}</p>
   </div>
 </footer>

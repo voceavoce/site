@@ -244,7 +244,7 @@ test("teoria: il capitolo spedito e' valido (clip esistenti, risposte dentro le 
   const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
   assert.ok(t.capitoli.length >= 1);
   const c = t.capitoli.find((x) => x.id === "intervalli");
-  assert.equal(c.stato_revisione, "bozza", "finche' non lo rivede l'utente resta bozza (e noindex)");
+  assert.equal(c.stato_revisione, "pubblicato", "pubblicato su richiesta dell'utente (7/12/2026): indicizzato e in sitemap");
   assert.deepEqual(t.registro.find((r) => r.id === "intervalli").domande, c.domande.map((d) => d.id));
   assert.ok(c.domande.filter((d) => d.tipo === "ascolto").length >= 5);
 });

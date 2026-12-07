@@ -6,7 +6,7 @@
   "sintesi": "Dare un nome alla distanza tra due note, contarla e riconoscerla a orecchio: la base per leggere la propria parte.",
   "descrizione": "Che cos'è un intervallo, come si conta e come si riconosce: capitolo di teoria musicale per coristi, con ascolti al pianoforte e un quiz.",
   "durata_lettura_min": 8,
-  "stato_revisione": "bozza",
+  "stato_revisione": "pubblicato",
   "prerequisiti": ["scala-maggiore"],
   "obiettivi": [
     "contare e nominare un intervallo, da seconda a ottava;",

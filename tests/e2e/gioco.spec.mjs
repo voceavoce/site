@@ -42,7 +42,7 @@ test("indice: capitoli, pannello dei progressi (senza salvataggio) con 3 medagli
   await expect(page.locator("[data-gioco-pannello]")).toContainText("I progressi non vengono salvati");
   await expect(page.locator("#codice-mio, #codice-altro")).toHaveCount(0);            // il codice di recupero non c'e' piu'
   await expect(page.locator("[data-gioco-ripasso]")).toBeHidden();
-  await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", /noindex/);
+  await expect(page.locator("meta[name=robots]")).toHaveCount(0);                    // capitoli pubblicati: l'indice si indicizza
   await expect(page.locator("link[rel=alternate][hreflang]")).toHaveCount(0);        // pagina solo italiana: niente hreflang fantasma
 });
 
