@@ -96,6 +96,10 @@
       <ul>
         {%- set navItems = [["choir","coro"],["arias","arie"],["methods","metodi"],["composers","compositori"],["seasons","stagioni"],["search","cerca"]] %}
         {%- for item in navItems %}
+        {#- Teoria: le pagine esistono solo in italiano, quindi la voce c'e' solo nel menu italiano (prima di «Cerca») #}
+        {%- if item[0] == "search" and lang == "it" %}
+        <li><a href="{{ 'it' | routeUrl('theory') }}"{% if routeSection == "theory" %} aria-current="page"{% endif %}>Teoria</a></li>
+        {%- endif %}
         <li><a href="{{ lang | routeUrl(item[0]) }}"{% if routeSection == item[0] %} aria-current="page"{% endif %}>{{ ('nav.' ~ item[1]) | t(lang) }}</a></li>
         {%- endfor %}
       </ul>
@@ -127,13 +131,6 @@
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
     <div>{% include "components/info-links.njk" %}</div>
-    {#- Teoria: le pagine esistono solo in italiano, quindi il link c'e' solo nel sito italiano (niente voce nel menu tradotto) #}
-    {%- if lang == "it" %}
-    <div>
-      <h2>Teoria musicale</h2>
-      <ul class="footer-list"><li><a href="{{ 'it' | routeUrl('theory') }}">Capitoli brevi per coristi, con ascolti e quiz</a></li></ul>
-    </div>
-    {%- endif %}
     <p class="fine">© {{ site.buildTime.slice(0, 4) }} {{ 'footer.rights' | t(lang) }} · {{ 'footer.note' | t(lang) }}</p>
   </div>
 </footer>
