@@ -6,9 +6,9 @@ pagination:
   alias: cap
 ---
 <div class="wrap teoria teoria--colonne">
-<article>
+<article{% if cap.stato_revisione == "pubblicato" %} data-pagefind-body{% endif %}>
 <p class="eyebrow">Teoria · Capitolo {{ cap.ordine }}</p>
-<h1>{{ cap.titolo }}</h1>
+<h1 data-pagefind-meta="title">{{ cap.titolo }}</h1>
 <p class="lead">{{ cap.sintesi }}</p>
 <p class="meta">{{ cap.durata_lettura_min }} minuti di lettura · ascolti al pianoforte · quiz di {{ cap.domande.length }} domande</p>
 {%- if cap.prima.length %}
@@ -18,7 +18,7 @@ pagination:
 <p class="teoria__bozza" role="note"><strong>Bozza.</strong> Questo capitolo è in prova e non è ancora stato rivisto: la pagina non viene indicizzata.</p>
 {%- endif %}
 
-<nav class="teoria__indice" aria-label="In questa pagina">
+<nav class="teoria__indice" aria-label="In questa pagina" data-pagefind-ignore>
   <ul>
     {%- for s in cap.sezioni %}<li><a href="#{{ s.id }}">{{ s.titolo }}</a></li>{% endfor %}
     <li><a href="#quiz">Mettiti alla prova</a></li>
@@ -36,7 +36,7 @@ pagination:
   {%- for p in s.paragrafi %}<p>{{ p }}</p>{% endfor %}
   {%- if s.link %}<p><a class="btn" href="{{ s.link.href }}">{{ s.link.testo }}</a></p>{% endif %}
   {%- if s.clip %}
-  <ul class="clip">
+  <ul class="clip" data-pagefind-ignore>
     {%- for c in s.clip %}
     <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="{{ teoria.clip.clip[c.id].mp3 }}" aria-label="{{ c.didascalia }}"></audio>{% if teoria.clip.clip[c.id] %}{{ teoria.clip.clip[c.id].note | tastiera(c.id, c.nomi) | safe }}<a class="clip__prova" href="/teoria/strumento/?note={{ teoria.clip.clip[c.id].note | paramNote }}">Provala sulla tastiera<span class="sr-only">: {{ c.didascalia }}</span></a>{% endif %}</li>
     {%- endfor %}
@@ -68,7 +68,7 @@ pagination:
 </section>
 {%- endfor %}
 
-<section id="quiz" aria-labelledby="quiz-titolo-statico">
+<section id="quiz" aria-labelledby="quiz-titolo-statico" data-pagefind-ignore>
   <div class="gioco" data-gioco-app hidden></div>
   <div data-gioco-statico>
     <h2 id="quiz-titolo-statico">Mettiti alla prova</h2>
@@ -85,7 +85,7 @@ pagination:
   </div>
 </section>
 
-<nav class="capitoli-nav" aria-label="Altri capitoli">
+<nav class="capitoli-nav" aria-label="Altri capitoli" data-pagefind-ignore>
   <ul>
     {%- if cap.precedente %}
     <li class="capitoli-nav__prec"><a href="{{ cap.precedente.url }}" rel="prev"><span class="capitoli-nav__dir">Capitolo precedente</span> <span class="capitoli-nav__titolo">{{ cap.precedente.ordine }}. {{ cap.precedente.titolo }}</span></a></li>
@@ -97,7 +97,7 @@ pagination:
   </ul>
 </nav>
 
-<nav class="scopri" aria-labelledby="scopri-h">
+<nav class="scopri" aria-labelledby="scopri-h" data-pagefind-ignore>
   <h2 id="scopri-h">Continua a scoprire</h2>
   <ul>
     <li><a href="{{ 'it' | routeUrl('choir') }}">I brani del coro</a><span>: per ogni brano un video per voce e il player di studio, con la partitura che scorre mentre ascolti.</span></li>

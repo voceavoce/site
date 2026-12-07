@@ -13,12 +13,15 @@ const PREDEFINITI = {
   metodi: { voce: "flauto", accompagnamento: "pianoforte" },
 };
 
+// i manifest scrivono la linea al singolare («aria», «metodo»): senza questo alias arie e metodi ricadevano sul coro (pianoforte + organo)
+const LINEA_ALIAS = { aria: "arie", metodo: "metodi" };
+
 /**
  * Strumento per ogni traccia: la preferenza salvata (se esiste ancora nel catalogo) oppure il predefinito della linea.
  * `salvate` = { <chiave|tipo>: id } (le preferenze valgono per tipo: "voce" e "accompagnamento").
  */
 export function scegliStrumenti(tracce, linea, ids, salvate = {}) {
-  const base = PREDEFINITI[linea] || PREDEFINITI.coro;
+  const base = PREDEFINITI[LINEA_ALIAS[linea] || linea] || PREDEFINITI.coro;
   const out = {};
   for (const t of tracce) {
     const tipo = t.tipo === "accompagnamento" ? "accompagnamento" : "voce";

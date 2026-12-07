@@ -17,6 +17,12 @@ test("strumenti: predefiniti per linea (voci e accompagnamento diversi)", () => 
   assert.deepEqual(scegliStrumenti(tracce, "linea-sconosciuta", IDS).soprano, "pianoforte");
 });
 
+test("strumenti: la linea al singolare dei manifest («aria», «metodo») vale come arie e metodi", () => {
+  const flauto = { soprano: "flauto", alto: "flauto", accompagnamento: "pianoforte" };
+  assert.deepEqual(scegliStrumenti(tracce, "aria", IDS), flauto);
+  assert.deepEqual(scegliStrumenti(tracce, "metodo", IDS), flauto);
+});
+
 test("strumenti: le preferenze valgono per tipo o per traccia, se lo strumento esiste ancora", () => {
   const r = scegliStrumenti(tracce, "coro", IDS, { voce: "coro", alto: "archi", accompagnamento: "non-esiste" });
   assert.deepEqual(r, { soprano: "coro", alto: "archi", accompagnamento: "organo" });
