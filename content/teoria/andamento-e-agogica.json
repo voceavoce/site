@@ -1,0 +1,236 @@
+{
+  "id": "andamento-e-agogica",
+  "ordine": 13,
+  "prerequisiti": ["pulsazione-e-metro"],
+  "lingua": "it",
+  "titolo": "Andamento e agogica",
+  "sintesi": "Quanto è veloce il battito e come si muove: le parole dell'andamento (Adagio, Andante, Allegro), il ritardando e l'«a tempo», il respiro e la corona.",
+  "descrizione": "Andamento e agogica per coristi: Adagio, Andante, Allegro, ritardando, rallentando e a tempo, il segno di respiro e la corona, con ascolti al pianoforte e battito, figure sul rigo, esempi veri da Mozart, Stainer e Lasso e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire la differenza tra Adagio, Andante e Allegro;",
+    "riconoscere un ritardando e sapere che cosa chiede «a tempo»;",
+    "prendere il respiro dalla nota prima, senza far tardare la nota dopo;",
+    "leggere queste indicazioni nella propria parte."
+  ],
+  "sezioni": [
+    {
+      "id": "ascolta",
+      "titolo": "La stessa melodia, tre andamenti",
+      "paragrafi": [
+        "Ascolta le tre clip: note e ritmo sono identici, cambia solo la velocità del battito. Nel capitolo 3 hai imparato a sentire la pulsazione; l'andamento dice quanto è veloce.",
+        "La velocità si indica con parole italiane, scritte sopra il rigo all'inizio del brano. Le più comuni, dalla più lenta alla più mossa: Largo, Adagio, Andante, Moderato, Allegro, Presto. Andante vuol dire «andando», a passo d'uomo."
+      ],
+      "clip": [
+        { "id": "andamento-adagio", "didascalia": "Adagio: 66 battiti al minuto.", "tastiera": false },
+        { "id": "andamento-andante", "didascalia": "Andante: 92 battiti al minuto.", "tastiera": false },
+        { "id": "andamento-allegro", "didascalia": "Allegro: 132 battiti al minuto.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "metronomo",
+      "titolo": "Parole e numeri",
+      "paragrafi": [
+        "Le parole non danno un numero preciso: un Andante può essere più o meno mosso, e lo decide chi dirige guardando il brano, il testo e lo spazio in cui si canta. A volte l'edizione aggiunge un numero di metronomo, per esempio una semiminima = 92: novantadue battiti al minuto.",
+        "Spesso le parole si accompagnano: «ma non troppo», «molto», «con moto». Il God so loved the world di John Stainer comincia con «Andante ma non lento»: andante, ma senza trascinarlo."
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di God so loved the world di John Stainer, in 3/4, l'indicazione in testa al brano è «Andante ma non lento». Più avanti, alla battuta 65, trovi «dim.», diminuendo, e alla 66 «rall.», rallentando.",
+        "brano": "god-so-loved-the-world-stainer",
+        "voce": "S",
+        "battuta": 65
+      }
+    },
+    {
+      "id": "ritardando",
+      "titolo": "Ritardando e a tempo",
+      "paragrafi": [
+        "L'agogica sono i piccoli cambiamenti di velocità dentro il brano. Il più comune è il ritardando, scritto «rit.»: il passo rallenta poco a poco. «Rall.», rallentando, vuol dire la stessa cosa. Di solito arriva alla fine di una frase o del brano.",
+        "Dopo un ritardando, «a tempo» chiede di tornare al passo di prima. Nella prima clip il ritardando porta alla fine; nella seconda, dopo il rallentando, la terza battuta riparte a tempo. Ascolta il battito grave: si allarga e, nella seconda, torna regolare."
+      ],
+      "clip": [
+        { "id": "ritardando", "didascalia": "Ritardando: il passo rallenta fino all'ultima nota.", "tastiera": false },
+        { "id": "ritardando-a-tempo", "didascalia": "Rallenta nella seconda battuta, poi «a tempo»: il passo di prima.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di Surrexit pastor bonus di Orlando di Lasso il primo soprano trova «meno vivo» alla battuta 32, «a tempo» alla 39 e «rit.» alla 64. Lasso non le ha scritte: nel Cinquecento non si mettevano parole d'andamento, sono suggerimenti di chi ha curato l'edizione. Il player del brano tiene il tempo regolare: i cambi li decide il direttore.",
+        "brano": "surrexit-pastor-bonus-lasso",
+        "voce": "S1",
+        "battuta": 32
+      }
+    },
+    {
+      "id": "respiro",
+      "titolo": "Il segno di respiro",
+      "paragrafi": [
+        "Una piccola virgola sopra il rigo è il segno di respiro: lì la frase si stacca e si prende fiato. Il respiro non ferma il battito: si ruba un po' di durata alla nota prima, così la nota dopo arriva in tempo.",
+        "Ascolta le due clip. Nella prima il si si accorcia e il do arriva puntuale sul battito. Nella seconda il si dura tutto il suo valore e il respiro si prende dopo: il do arriva in ritardo, mentre il battito grave è già passato. In coro succede spesso."
+      ],
+      "figura": {
+        "id": "respiro",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e tre battute: quattro note nere; due note bianche, con una piccola virgola sopra il rigo dopo la seconda; una nota bianca senza gambo.",
+        "didascalia": "Il segno di respiro, una virgola sopra il rigo, dopo il si della seconda battuta."
+      },
+      "clip": [
+        { "id": "respiro-in-tempo", "didascalia": "Respiro preso dalla nota prima: il do arriva in tempo.", "tastiera": false },
+        { "id": "respiro-in-ritardo", "didascalia": "Respiro preso dopo il si: il do arriva tardi.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "ave-verum",
+      "titolo": "I respiri dell'Ave verum",
+      "paragrafi": [
+        "Nell'Ave verum corpus di Wolfgang Amadeus Mozart la frase d'apertura è fatta di brevi respiri. Guarda la parte del soprano: un respiro dopo «A-ve, a-ve», un altro dopo «ve-rum cor-pus». Ascolta le prime due battute: la minima di «-ve» si accorcia per lasciare il fiato."
+      ],
+      "figura": {
+        "id": "ave-verum-respiri",
+        "alt": "Rigo in chiave di violino con due diesis in chiave e la grande C, quattro battute di note bianche e nere, alcune unite da archi; dopo l'ultima nota della seconda battuta e dopo l'ultima della quarta c'è una piccola virgola sopra il rigo.",
+        "didascalia": "Ave verum corpus, soprano, battute 3-6: «A-ve, a-ve, ve-rum cor-pus», con due respiri."
+      },
+      "clip": [
+        { "id": "ave-verum-respiro", "didascalia": "Ave verum corpus, soprano, battute 3-4, con il respiro dopo «a-ve».", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio dell'Ave verum corpus il soprano ha il segno di respiro alla battuta 4, dopo il sol di «a-ve», e alla battuta 6, dopo il fa diesis di «cor-pus». Alla battuta 4 il sol porta il bequadro: subito prima, nella stessa battuta, c'era un sol diesis.",
+        "brano": "ave-verum-corpus-mozart",
+        "voce": "S",
+        "battuta": 4
+      }
+    },
+    {
+      "id": "corona",
+      "titolo": "La corona",
+      "paragrafi": [
+        "La corona l'hai incontrata nel capitolo 5: un piccolo semicerchio con un punto, sopra la nota, che chiede di tenerla più a lungo del suo valore. Quanto, lo decide chi dirige; poi il battito riparte. Spesso arriva alla fine di un ritardando, sull'ultima nota di una frase.",
+        "In God so loved the world di Stainer la corona sta sulla parola «life», alla battuta 67, subito dopo il «rall.» della battuta 66."
+      ],
+      "figura": {
+        "id": "stainer-corona",
+        "alt": "Rigo in chiave di violino con due diesis in chiave e l'indicazione 3/4, tre battute: una nota bianca col punto unita da un arco alla nota bianca della battuta dopo, seguita da una nota nera; nell'ultima battuta una nota bianca col punto con una corona sopra.",
+        "didascalia": "God so loved the world, soprano, battute 65-67: la corona su «life»."
+      },
+      "clip": [
+        { "id": "con-corona", "didascalia": "Dal capitolo 5: con la corona il battito aspetta.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di God so loved the world il soprano canta «-lasting life», la fine di «everlasting life», alle battute 65-67: la corona è sul la di «life», alla battuta 67. Nel player del brano quella battuta dura una volta e mezza le altre, per la corona; il «rall.» della battuta 66 il player non lo fa: lo fa il coro, seguendo il direttore.",
+        "brano": "god-so-loved-the-world-stainer",
+        "voce": "S",
+        "battuta": 67
+      },
+      "link": { "testo": "Rileggi la corona nel capitolo 5", "href": "/teoria/punto-legatura-corona/" }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Apri la tastiera con il metronomo acceso: parte in 4 a 66, un Adagio. Canta su una nota sola quattro semiminime e una semibreve, poi alza il numero a 92 e a 132: le stesse note, tre andamenti. Il nome dell'andamento lo vedi accanto al numero.",
+        "Per il respiro: canta quattro semiminime e una minima, e prendi fiato dentro la minima, così la battuta dopo comincia esattamente sul colpo. Se arrivi tardi, il respiro l'hai preso dopo.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri il metronomo a 66", "href": "/teoria/strumento/?metro=1&bpm=66" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "piu-lento", "tipo": "scelta", "livello": 1,
+      "testo": "Quale di questi andamenti è il più lento?",
+      "opzioni": ["Adagio", "Andante", "Allegro", "Presto"],
+      "giusta": 0,
+      "spiegazione": "Adagio: dalla più lenta alla più mossa, Largo, Adagio, Andante, Moderato, Allegro, Presto."
+    },
+    {
+      "id": "ascolto-andamento", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: è un Adagio o un Allegro?",
+      "clip": ["andamento-allegro"],
+      "opzioni": ["Allegro", "Adagio"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Allegro: 132 battiti al minuto, il doppio di un Adagio a 66."
+    },
+    {
+      "id": "rit", "tipo": "scelta", "livello": 1,
+      "testo": "Che cosa chiede «rit.» sopra il rigo?",
+      "opzioni": ["Di rallentare poco a poco", "Di ripetere la battuta", "Di tornare all'inizio", "Di cantare più piano"],
+      "giusta": 0,
+      "spiegazione": "Ritardando: il passo rallenta poco a poco. «Rall.», rallentando, vuol dire la stessa cosa."
+    },
+    {
+      "id": "segno-respiro", "tipo": "scelta", "livello": 1,
+      "testo": "Come si scrive il segno di respiro?",
+      "opzioni": ["Con una piccola virgola sopra il rigo", "Con un semicerchio con un punto", "Con una pausa di semiminima", "Con una doppia stanghetta"],
+      "giusta": 0,
+      "spiegazione": "Una piccola virgola sopra il rigo. Il semicerchio con il punto è la corona."
+    },
+    {
+      "id": "a-tempo", "tipo": "scelta", "livello": 2,
+      "testo": "Dopo un rallentando trovi «a tempo». Che cosa fai?",
+      "opzioni": ["Torno alla velocità di prima", "Rallento ancora", "Mi fermo sulla nota", "Canto più forte"],
+      "giusta": 0,
+      "spiegazione": "Torno al passo di prima del rallentando."
+    },
+    {
+      "id": "da-dove-respiro", "tipo": "scelta", "livello": 2,
+      "testo": "Il tempo per il respiro si prende…",
+      "opzioni": ["dalla nota prima, accorciandola", "dalla nota dopo, attaccandola in ritardo", "fermando il battito", "da una pausa che si aggiunge"],
+      "giusta": 0,
+      "spiegazione": "Dalla nota prima: così la nota dopo arriva in tempo e il battito non si ferma."
+    },
+    {
+      "id": "ascolto-respiro", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta: dopo il respiro il do arriva in tempo o in ritardo?",
+      "clip": ["respiro-in-ritardo"],
+      "opzioni": ["In ritardo", "In tempo"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "In ritardo: il si dura tutto il suo valore e il fiato si prende dopo. Il battito grave arriva prima del do."
+    },
+    {
+      "id": "ascolto-rit", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta il battito grave: alla fine il passo resta uguale o si allarga?",
+      "clip": ["ritardando"],
+      "opzioni": ["Si allarga", "Resta uguale", "Si stringe"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Si allarga: è un ritardando, i battiti si fanno sempre più distanti fino all'ultima nota."
+    },
+    {
+      "id": "andante", "tipo": "scelta", "livello": 2,
+      "testo": "Che cosa vuol dire «Andante»?",
+      "opzioni": ["Andando, a passo d'uomo", "Molto veloce", "Molto lento e largo", "Rallentando"],
+      "giusta": 0,
+      "spiegazione": "Andando: un andamento moderato, a passo d'uomo."
+    },
+    {
+      "id": "corona-quanto", "tipo": "scelta", "livello": 3,
+      "testo": "Quanto si tiene una nota con la corona?",
+      "opzioni": ["Più del suo valore: quanto, lo decide chi dirige", "Esattamente il doppio", "Un battito in meno", "Fino alla fine del brano"],
+      "giusta": 0,
+      "spiegazione": "Più del suo valore, senza una misura fissa: lo decide chi dirige, poi il battito riparte."
+    },
+    {
+      "id": "metronomo-numero", "tipo": "scelta", "livello": 3,
+      "testo": "Sopra il rigo trovi «semiminima = 92». Che cosa vuol dire?",
+      "opzioni": ["Novantadue semiminime al minuto", "Novantadue battute al minuto", "Novantadue secondi di musica", "Novantadue note nella battuta"],
+      "giusta": 0,
+      "spiegazione": "Novantadue battiti al minuto, uno per semiminima: è un numero di metronomo."
+    },
+    {
+      "id": "lasso-editoriale", "tipo": "scelta", "livello": 3,
+      "testo": "In un'edizione di un mottetto del Cinquecento trovi «meno vivo» e «rit.». Chi le ha scritte, di solito?",
+      "opzioni": ["Chi ha curato l'edizione moderna", "Il compositore", "Il copista del Cinquecento", "Nessuno: fanno parte del testo"],
+      "giusta": 0,
+      "spiegazione": "Chi ha curato l'edizione: nel Cinquecento non si scrivevano parole d'andamento. Sono suggerimenti, da concordare con il direttore."
+    },
+    {
+      "id": "ascolto-a-tempo", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta: dopo il rallentando, l'ultima battuta torna al passo di prima?",
+      "clip": ["ritardando-a-tempo"],
+      "opzioni": ["Sì, riparte a tempo", "No, continua a rallentare"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Sì: dopo il rallentando della seconda battuta, la terza riparte a tempo."
+    }
+  ]
+}

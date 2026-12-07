@@ -419,3 +419,64 @@ test("capitolo 12: Victoria, Duo Seraphim: 3/2 dalla b. 48 alla 51, 2/2 alla 52;
   for (const k of [48, 49, 50, 51]) assert.ok(Math.abs(d[k] / d[47] - 1.5) < 0.02, `b. ${k}: ${d[k]} contro ${d[47]}`);
   assert.ok(Math.abs(d[52] / d[47] - 1) < 0.02);
 });
+
+/** Le parole sopra il rigo (direction/words) di una parte: [[numero, "rall."], ...]. */
+function parole(slug, voce) {
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
+  return [...doc.querySelectorAll(`part[id="${sp.getAttribute("id")}"] > measure`)].flatMap((m) =>
+    [...m.querySelectorAll("direction words")].map((w) => w.textContent.trim()).filter(Boolean).map((w) => [Number(m.getAttribute("number")), w]));
+}
+
+test("capitolo 13: Stainer, God so loved the world: «Andante ma non lento» in testa, dim. b. 65, rall. b. 66, corona su «life» b. 67", () => {
+  const slug = "god-so-loved-the-world-stainer";
+  const c = capitolo("andamento-e-agogica");
+  const r1 = c.sezioni.find((s) => s.id === "metronomo").repertorio, r2 = c.sezioni.find((s) => s.id === "corona").repertorio;
+  assert.deepEqual([r1.brano, r1.voce, r1.battuta, r2.brano, r2.voce, r2.battuta], [slug, "S", 65, slug, "S", 67]);
+  const w = parole(slug, "S");
+  assert.ok(w.some(([k, x]) => k <= 2 && x === "Andante ma non lento"), "in testa al brano");
+  assert.ok(w.some(([k, x]) => k === 65 && x === "dim.") && w.some(([k, x]) => k === 66 && x === "rall."));
+  assert.deepEqual([...new Set(metri(slug, "S").map((x) => x[1]))], ["3/4"]);
+  assert.equal(armatura(slug), 2);
+  // le stesse note della figura stainer-corona (teoria_figure.STAINER_SOPRANO_65_67): la corona sul la di «life»
+  assert.deepEqual(scritte(slug, "S", [65, 66, 67]), ["(do#5:2.«last»", "re5:2) si4:4«ing»", "la4:2.^«life.»"]);
+  // nel player la b. 67 (corona) dura una volta e mezza; la b. 66 (rall.) no: il rallentando lo fa il coro
+  const d = durateBattute(slug);
+  assert.ok(Math.abs(d[67] / d[64] - 1.5) < 0.02, `${d[67]} contro ${d[64]}`);
+  assert.ok(Math.abs(d[66] / d[64] - 1) < 0.02 && Math.abs(d[65] / d[64] - 1) < 0.02);
+  assert.match(r2.testo, /una volta e mezza/);
+});
+
+test("capitolo 13: Lasso, Surrexit pastor bonus S1: «meno vivo» b. 32, «a tempo» b. 39, «rit.» b. 64; nel player il tempo non cambia", () => {
+  const slug = "surrexit-pastor-bonus-lasso";
+  const r = capitolo("andamento-e-agogica").sezioni.find((s) => s.id === "ritardando").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S1", battuta: 32 });
+  assert.deepEqual(parole(slug, "S1"), [[32, "meno vivo"], [39, "a tempo"], [64, "rit."]]);
+  const d = Object.entries(durateBattute(slug)).filter(([k]) => [31, 32, 35, 38, 39, 63, 64].includes(Number(k))).map(([, ms]) => ms);
+  assert.ok(Math.max(...d) - Math.min(...d) < 15, `battute del player: ${d.join(", ")} ms`);
+  assert.match(r.testo, /tiene il tempo regolare/);
+});
+
+test("capitolo 13: Mozart, Ave verum soprano bb. 3-6: respiri dopo «a-ve» (b. 4) e «cor-pus» (b. 6); il sol della b. 4 col bequadro", () => {
+  const slug = "ave-verum-corpus-mozart";
+  const r = capitolo("andamento-e-agogica").sezioni.find((s) => s.id === "ave-verum").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 4 });
+  // le stesse note della figura ave-verum-respiri (teoria_figure.AVE_VERUM_SOPRANO_3_6)
+  assert.deepEqual(scritte(slug, "S", [3, 4, 5, 6]), ["la4:2«A» (re5:4«ve,» fa#4:4)", "(la4:4«a» sol#4:4) sol4:2'«ve»", "(sol4:4«ve» si4:4) (la4:4«rum» sol4:4)", "sol4:4«cor» fa#4:4 fa#4:2'«pus»"]);
+  assert.equal(armatura(slug), 2);
+  // il bequadro e' scritto nell'edizione (accidental natural), non solo dedotto
+  assert.match(leggi(`content/player/${slug}/score.musicxml`), /<accidental>natural<\/accidental>/);
+  // «Maestoso» nell'XML non e' di Mozart: il capitolo non lo nomina
+  assert.doesNotMatch(JSON.stringify(capitolo("andamento-e-agogica")), /Maestoso/);
+});
+
+test("capitolo 13: gli andamenti delle clip hanno il nome che lo strumento di allenamento mostra a quel numero", async () => {
+  const { nomeAndamento } = await import("../src/assets/js/gioco/strumento-lib.js");
+  const c = capitolo("andamento-e-agogica");
+  for (const cl of c.sezioni.find((s) => s.id === "ascolta").clip) {
+    const [, nome, bpm] = /^(\w+): (\d+) battiti al minuto\.$/.exec(cl.didascalia);
+    assert.equal(nomeAndamento(Number(bpm)), nome, cl.didascalia);
+    assert.equal(cl.id, `andamento-${nome.toLowerCase()}`);
+  }
+  assert.equal(nomeAndamento(66), "Adagio", "il link «Apri il metronomo a 66» apre un Adagio");
+});
