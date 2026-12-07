@@ -55,7 +55,7 @@
   .tasto--nero { fill: #1c2233; }
   .tasto--nota { fill: #ffc24d; stroke-width: 2.5; }
   .tasto--suona { fill: #ff8a1f; stroke-width: 3.5; }
-  .tasto__nome { fill: #3a4256; font-size: 8px; }
+  .tasto__nome { fill: #1c2233; font-size: 8px; }
   .tasto__segno circle { fill: #121a2c; }
   .tasto__segno text { fill: #fff; font-size: 11px; font-weight: 700; }
   @media (prefers-reduced-motion: reduce) { .tasto { transition: none; } }
