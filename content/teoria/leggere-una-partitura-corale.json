@@ -1,0 +1,355 @@
+{
+  "id": "leggere-una-partitura-corale",
+  "ordine": 20,
+  "prerequisiti": [
+    "rigo-e-chiavi",
+    "parola-e-musica"
+  ],
+  "lingua": "it",
+  "titolo": "Leggere una partitura corale",
+  "sintesi": "Mettere insieme tutto: il sistema a quattro voci, le partiture su due righi, ritornelli e caselle, da capo e dal segno, le dinamiche, e come non perdere mai la propria parte.",
+  "descrizione": "Come si legge una partitura per coro: il sistema SATB, la riduzione su due righi, ritornelli, prima e seconda casella, D.C. al Fine e D.S. al Coda, le dinamiche, e come seguire la propria parte senza perdersi: capitolo di teoria musicale per coristi, con ascolti al coro e al pianoforte, figure, esempi da The Coventry Carol e Byrd e un quiz.",
+  "durata_lettura_min": 10,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "trovare la propria parte in un sistema a quattro voci o su due righi;",
+    "seguire ritornelli, caselle, da capo e dal segno nell'ordine giusto;",
+    "leggere le dinamiche: piano, forte, crescendo, diminuendo;",
+    "non perdersi: battute, pause e le voci degli altri come punti di riferimento."
+  ],
+  "sezioni": [
+    {
+      "id": "suono",
+      "titolo": "Prima il suono: quattro voci, una è la tua",
+      "paragrafi": [
+        "Ascolta l'inizio di The Coventry Carol a quattro voci: soprano, contralto, tenore e basso cantano le stesse parole, «Lul-ly, Thou lit-tle ti-ny Child», insieme, ognuno con le sue note. Poi riascolta le stesse battute con il contralto in evidenza: è quello che senti in un video di studio, la tua voce davanti e le altre intorno.",
+        "Questo capitolo mette insieme quello che hai visto nei capitoli precedenti, dalle chiavi alle parole sotto le note, per leggere una pagina intera di musica corale."
+      ],
+      "clip": [
+        {
+          "id": "coventry-tutti",
+          "didascalia": "The Coventry Carol, battute 1-4: le quattro voci."
+        },
+        {
+          "id": "coventry-contralto",
+          "didascalia": "Le stesse battute con il contralto in evidenza."
+        }
+      ]
+    },
+    {
+      "id": "sistema",
+      "titolo": "Il sistema: un rigo per voce",
+      "paragrafi": [
+        "In una partitura corale ogni voce ha il suo rigo, e i righi che si cantano insieme stanno uno sopra l'altro, uniti a sinistra da una linea: questo gruppo si chiama sistema (o accollatura). Dall'alto: soprano, contralto, tenore, basso. Il tenore è di solito in chiave di violino con l'8 sotto, che vuol dire un'ottava più in basso di come è scritto (capitolo 2).",
+        "Un sistema si legge in due direzioni. In orizzontale segui il tuo rigo, nota dopo nota. In verticale, le note che stanno sulla stessa linea si cantano nello stesso momento: lo vedi anche dalle sillabe, che sono allineate. Le battute coincidono per tutte le voci, e le stanghette sono allineate.",
+        "Quando una pagina ha più sistemi, finito il primo si va all'inizio di quello sotto, sempre sul proprio rigo: il soprano resta il primo rigo, il basso l'ultimo. Il numero all'inizio di ogni sistema è il numero della battuta."
+      ],
+      "figura": {
+        "id": "coventry-sistema",
+        "alt": "Quattro righi uno sopra l'altro, uniti a sinistra: chiave di violino, chiave di violino, chiave di violino con l'8, chiave di basso; due bemolli e il tempo 3/4, quattro battute, la p sotto ogni rigo. Sotto ogni rigo lo stesso testo, «Lul-ly, Thou lit-tle ti-ny Child,», con le sillabe allineate.",
+        "didascalia": "The Coventry Carol, battute 1-4: soprano, contralto, tenore e basso in un sistema."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di The Coventry Carol le quattro voci, nelle battute 1-4, cantano le stesse sillabe nello stesso momento: «Lul-ly, Thou lit-tle ti-ny Child,». Le note sono diverse, il ritmo è lo stesso. Il contralto, in queste quattro battute, canta otto note: sette sono re, una sola è fa.",
+        "brano": "the-coventry-carol",
+        "voce": "A",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "due-righi",
+      "titolo": "Quattro voci su due righi",
+      "paragrafi": [
+        "Per risparmiare spazio molte edizioni, soprattutto di canti brevi e di inni, scrivono le quattro voci su due righi: soprano e contralto sul rigo in chiave di violino, tenore e basso su quello in chiave di basso. Su ogni rigo la voce più acuta ha i gambi in su, quella più grave i gambi in giù.",
+        "In una partitura così il contralto legge le note con il gambo in giù sul rigo di sopra, il tenore quelle con il gambo in su sul rigo di sotto. Il tenore qui è scritto in chiave di basso, alla sua altezza vera. Le parole spesso compaiono una volta sola, fra i due righi o sotto il primo: valgono per tutti."
+      ],
+      "figura": {
+        "id": "coventry-due-righi",
+        "alt": "Due righi uniti a sinistra, chiave di violino sopra e chiave di basso sotto, due bemolli e il tempo 3/4, quattro battute. Su ogni rigo due voci: le note con i gambi in su e quelle con i gambi in giù. Il testo «Lul-ly, Thou lit-tle ti-ny Child,» è scritto una volta sola, sotto il primo rigo.",
+        "didascalia": "Le stesse battute di The Coventry Carol su due righi: soprano e contralto sopra, tenore e basso sotto."
+      }
+    },
+    {
+      "id": "ritornelli",
+      "titolo": "Ritornelli e caselle",
+      "paragrafi": [
+        "Il ritornello è una doppia stanghetta con due punti verso l'interno. Quando arrivi a quella con i punti a sinistra, :‖, torni indietro fino a quella con i punti a destra, ‖:, oppure all'inizio del brano se non c'è; e la seconda volta prosegui.",
+        "Spesso le ultime battute del ritornello cambiano la seconda volta. Allora sopra il rigo ci sono le caselle: una parentesi con «1.» sulle battute da cantare la prima volta, e una con «2.» su quelle da cantare la seconda. La seconda volta salti la prima casella e vai direttamente alla seconda.",
+        "Nelle strofe di un canto le parole cambiano a ogni ritornello: sotto le note ci sono più righe di testo, numerate. La prima volta si canta la prima riga, la seconda volta la seconda."
+      ],
+      "figura": {
+        "id": "ritornello-caselle",
+        "alt": "Un rigo in chiave di violino, tempo 2/4, quattro battute. All'inizio della prima battuta il segno di inizio ritornello; sopra la terza battuta una parentesi con «1.», e alla sua fine il segno di fine ritornello; sopra la quarta una parentesi con «2.».",
+        "didascalia": "Un esempio: si canta 1, 2, 3, poi da capo 1, 2 e, saltando la casella «1.», la 4."
+      },
+      "clip": [
+        {
+          "id": "ritornello-caselle",
+          "didascalia": "L'esempio come si canta: sei battute."
+        }
+      ]
+    },
+    {
+      "id": "da-capo",
+      "titolo": "Da capo e Fine",
+      "paragrafi": [
+        "Altre indicazioni fanno saltare a un punto lontano della partitura. «D.C.», da capo, vuol dire: torna all'inizio. «D.C. al Fine»: torna all'inizio e canta fino alla parola «Fine», dove il brano finisce.",
+        "Nei nostri video di studio e nel player ritornelli, caselle e da capo sono sempre scritti per esteso: la musica si legge dalla prima all'ultima battuta, senza salti, e le battute sono numerate di seguito. Per questo un brano può avere più battute, e numeri diversi, rispetto alla copia del tuo coro: se il direttore dice «dalla battuta 20», cerca le parole e le note, non solo il numero."
+      ],
+      "figura": {
+        "id": "da-capo-al-fine",
+        "alt": "Un rigo in chiave di violino, tempo 2/4, sei battute. Sopra la fine della terza battuta la parola «Fine», sopra la fine della sesta «D.C. al Fine».",
+        "didascalia": "Un esempio di D.C. al Fine: si cantano le battute 1-6, poi da capo le 1-3, e si finisce su «Fine»."
+      },
+      "clip": [
+        {
+          "id": "da-capo-al-fine",
+          "didascalia": "D.C. al Fine come si canta: nove battute."
+        }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "La seconda parte di O magnum mysterium di Byrd, Beata Virgo, nell'edizione da cui parte la nostra ha 31 battute, con «Fine» alla battuta 17 e «D.C. al fine» alla 31. Nella nostra edizione di studio la Beata Virgo comincia alla battuta 46 e il da capo è scritto per esteso: le battute 77-93 ripetono le 46-62 nota per nota, in tutte e quattro le voci, con in più la corona sull'ultima nota. In mezzo, nelle battute 63-76, il verso «Ave Maria» è a tre voci: il basso tace.",
+        "brano": "o-magnum-mysterium-beata-virgo-byrd",
+        "voce": "B",
+        "battuta": 77
+      }
+    },
+    {
+      "id": "dal-segno",
+      "titolo": "Dal segno e la coda",
+      "paragrafi": [
+        "«D.S.», dal segno, vuol dire: torna al segno, una S tagliata da una linea obliqua con due punti, e non all'inizio. «D.S. al Coda»: torna al segno, canta fino a «al Coda» e da lì salta alla coda, la parte finale, che comincia con il segno della coda, un cerchio attraversato da una croce.",
+        "Prima di cantare un brano con questi segni, cercali tutti e segna a matita il percorso: una freccia dal D.S. al segno, una da «al Coda» alla coda."
+      ],
+      "figura": {
+        "id": "dal-segno-al-coda",
+        "alt": "Un rigo in chiave di violino, tempo 2/4, sei battute. Sopra l'inizio della seconda battuta il segno; sopra la fine della terza «al Coda», sopra la fine della quarta «D.S. al Coda»; sopra l'inizio della quinta il segno della coda.",
+        "didascalia": "Un esempio di D.S. al Coda: si cantano le battute 1-4, poi dal segno le 2-3, poi la coda, 5-6."
+      },
+      "clip": [
+        {
+          "id": "dal-segno-al-coda",
+          "didascalia": "D.S. al Coda come si canta: otto battute."
+        }
+      ]
+    },
+    {
+      "id": "dinamiche",
+      "titolo": "Le dinamiche: piano e forte",
+      "paragrafi": [
+        "Le dinamiche dicono quanto forte cantare. Si scrivono sotto il rigo, con lettere italiane in corsivo: p (piano), f (forte), con le sfumature pp (pianissimo), mp (mezzopiano), mf (mezzoforte), ff (fortissimo). Valgono da dove sono scritte fino alla dinamica successiva.",
+        "Per cambiare a poco a poco si usano le forcelle: quella che si apre, <, è un crescendo, quella che si chiude, >, un diminuendo. Al loro posto si trovano anche le parole «cresc.» e «dim.». Il crescendo e il diminuendo arrivano fino alla dinamica scritta dopo.",
+        "Le dinamiche sono relative: un forte del coro intero non è il forte di un solista, e un piano deve restare intonato e sostenuto. Segui quello che chiede il direttore."
+      ],
+      "figura": {
+        "id": "dinamiche-frase",
+        "alt": "Un rigo in chiave di violino, tempo 4/4, quattro battute. Sotto la prima battuta la p; sotto la seconda una forcella che si apre fino alla f, sotto la terza una forcella che si chiude fino alla p.",
+        "didascalia": "Piano, crescendo fino al forte, diminuendo fino al piano."
+      },
+      "clip": [
+        {
+          "id": "dinamiche-frase",
+          "didascalia": "La frase della figura al pianoforte, con le dinamiche."
+        }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella partitura della nostra edizione di studio di The Coventry Carol le quattro voci hanno le stesse dinamiche nella prima strofa: p alla battuta 1, cresc. alla 5, mf alla 8, dim. alla 11, pp alla 13. È il segno che il coro respira e cresce insieme: nessuna voce deve uscire dalle altre.",
+        "brano": "the-coventry-carol",
+        "voce": "S",
+        "battuta": 5
+      }
+    },
+    {
+      "id": "seguire-la-parte",
+      "titolo": "Come non perdere la propria parte",
+      "paragrafi": [
+        "Tieni l'occhio sul tuo rigo, ma ascolta e guarda le altre voci: quando hai una nota ripetuta o una pausa lunga, la melodia di un'altra voce ti dice dove sei. Nelle pause conta le battute, e prima di rientrare ascolta chi canta la tua nota, o una nota vicina (capitolo 18).",
+        "Se ti perdi, non fermarti a cercare: guarda il numero di battuta all'inizio del sistema, cerca le parole che il coro sta cantando, e rientra all'inizio della frase successiva. Le sillabe sono allineate in tutte le voci, e le parole sono il punto di riferimento più veloce."
+      ],
+      "clip": [
+        {
+          "id": "coventry-contralto",
+          "didascalia": "The Coventry Carol, battute 1-4, il contralto in evidenza."
+        }
+      ]
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Prendi la partitura di un brano che studi e, prima di cantare, sfogliala tutta: trova il tuo rigo in ogni sistema, cerca ritornelli, caselle, D.C. e D.S., e segna a matita il percorso; segna le dinamiche principali e i punti dove respiri.",
+        "Poi canta con il video di studio della tua voce seguendo la partitura col dito, battuta per battuta; la seconda volta segui una voce diversa dalla tua, per allenare l'occhio a leggere in verticale.",
+        "Con questo capitolo hai visto tutti gli argomenti della teoria per coristi: torna ai capitoli quando ti serve, e usa la tastiera di allenamento per le note e gli intervalli. Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": {
+        "testo": "Apri la tastiera di allenamento",
+        "href": "/teoria/strumento/"
+      }
+    }
+  ],
+  "domande": [
+    {
+      "id": "sistema",
+      "tipo": "scelta",
+      "livello": 1,
+      "testo": "Che cos'è un sistema in una partitura corale?",
+      "opzioni": [
+        "Un gruppo di righi che si cantano insieme, uniti da una linea a sinistra",
+        "Il rigo di una voce sola",
+        "La prima battuta del brano",
+        "L'insieme delle dinamiche"
+      ],
+      "giusta": 0,
+      "spiegazione": "Il sistema (o accollatura) riunisce i righi di tutte le voci che cantano insieme; si legge in orizzontale sul proprio rigo e in verticale per vedere che cosa suona insieme."
+    },
+    {
+      "id": "ordine-voci",
+      "tipo": "scelta",
+      "livello": 1,
+      "testo": "In un sistema a quattro voci, qual è l'ordine dei righi dall'alto?",
+      "opzioni": [
+        "Soprano, contralto, tenore, basso",
+        "Basso, tenore, contralto, soprano",
+        "Soprano, tenore, contralto, basso",
+        "Contralto, soprano, basso, tenore"
+      ],
+      "giusta": 0,
+      "spiegazione": "Dalla voce più acuta alla più grave: soprano, contralto, tenore, basso."
+    },
+    {
+      "id": "fine-ritornello",
+      "tipo": "scelta",
+      "livello": 1,
+      "testo": "Arrivi a una doppia stanghetta con due punti a sinistra, :‖. Che cosa fai?",
+      "opzioni": [
+        "Torno al segno di inizio ritornello, o all'inizio del brano se non c'è",
+        "Mi fermo: il brano è finito",
+        "Respiro e proseguo",
+        "Ripeto solo l'ultima battuta"
+      ],
+      "giusta": 0,
+      "spiegazione": "È la fine del ritornello: si torna al segno con i punti a destra, ‖:, o all'inizio; la seconda volta si prosegue."
+    },
+    {
+      "id": "ascolta-evidenza",
+      "tipo": "ascolto",
+      "livello": 1,
+      "testo": "Ascolta A e poi B. In quale il contralto è in evidenza?",
+      "clip": [
+        "coventry-tutti",
+        "coventry-contralto"
+      ],
+      "opzioni": [
+        "A",
+        "B"
+      ],
+      "giusta": 1,
+      "fisse": true,
+      "spiegazione": "Nella B il contralto è più forte e le altre voci più leggere; nella A le quattro voci hanno lo stesso volume."
+    },
+    {
+      "id": "caselle",
+      "tipo": "scelta",
+      "livello": 2,
+      "testo": "Un ritornello ha la prima e la seconda casella. Che cosa canti la seconda volta?",
+      "opzioni": [
+        "Salto la prima casella e canto la seconda",
+        "Canto la prima e poi la seconda",
+        "Canto solo la prima casella",
+        "Torno di nuovo all'inizio"
+      ],
+      "giusta": 0,
+      "spiegazione": "La casella «1.» vale solo la prima volta: la seconda volta si salta e si va alla «2.»."
+    },
+    {
+      "id": "dc-al-fine",
+      "tipo": "scelta",
+      "livello": 2,
+      "testo": "Che cosa vuol dire «D.C. al Fine»?",
+      "opzioni": [
+        "Torna all'inizio e canta fino alla parola «Fine»",
+        "Torna al segno e vai alla coda",
+        "Il brano finisce qui",
+        "Ripeti la battuta precedente"
+      ],
+      "giusta": 0,
+      "spiegazione": "D.C. sta per «da capo»: si torna all'inizio e il brano finisce dove è scritto «Fine»."
+    },
+    {
+      "id": "forcella",
+      "tipo": "scelta",
+      "livello": 2,
+      "testo": "Sotto il rigo c'è una forcella che si apre, <. Che cosa vuol dire?",
+      "opzioni": [
+        "Crescendo: a poco a poco più forte",
+        "Diminuendo: a poco a poco più piano",
+        "Accento sulla nota",
+        "Rallentare"
+      ],
+      "giusta": 0,
+      "spiegazione": "La forcella che si apre è un crescendo, fino alla dinamica scritta dopo; quella che si chiude, >, è un diminuendo."
+    },
+    {
+      "id": "ascolta-dinamiche",
+      "tipo": "ascolto",
+      "livello": 2,
+      "testo": "Ascolta la frase. Come cambia il volume?",
+      "clip": [
+        "dinamiche-frase"
+      ],
+      "opzioni": [
+        "Piano, poi cresce fino al forte, poi torna piano",
+        "Sempre forte",
+        "Forte, poi sempre più piano fino alla fine",
+        "Sempre piano"
+      ],
+      "giusta": 0,
+      "spiegazione": "È la frase della figura: p, crescendo fino a f, diminuendo fino a p."
+    },
+    {
+      "id": "ds-al-coda",
+      "tipo": "scelta",
+      "livello": 3,
+      "testo": "In sei battute c'è il segno alla 2, «al Coda» alla 3, «D.S. al Coda» alla 4 e la coda alla 5. In che ordine si cantano?",
+      "opzioni": [
+        "1, 2, 3, 4, poi 2, 3, poi 5, 6",
+        "1, 2, 3, 4, 5, 6",
+        "1, 2, 3, 4, poi 1, 2, 3, 4, 5, 6",
+        "1, 2, 3, poi 5, 6"
+      ],
+      "giusta": 0,
+      "spiegazione": "Alla battuta 4 si torna al segno (battuta 2), si canta fino a «al Coda» (battuta 3) e si salta alla coda (battute 5-6)."
+    },
+    {
+      "id": "video-per-esteso",
+      "tipo": "scelta",
+      "livello": 3,
+      "testo": "Nella copia del tuo coro un brano ha un ritornello. Come lo trovi nel nostro player?",
+      "opzioni": [
+        "Scritto per esteso, con le battute numerate di seguito",
+        "Con lo stesso segno di ritornello",
+        "Senza la ripetizione",
+        "Su una pagina separata"
+      ],
+      "giusta": 0,
+      "spiegazione": "Nel player e nei video le ripetizioni sono scritte per esteso: per questo i numeri di battuta possono essere diversi da quelli della tua copia."
+    },
+    {
+      "id": "due-righi-contralto",
+      "tipo": "scelta",
+      "livello": 3,
+      "testo": "In una partitura su due righi, quali note canta il contralto?",
+      "opzioni": [
+        "Quelle con il gambo in giù sul rigo in chiave di violino",
+        "Quelle con il gambo in su sul rigo in chiave di violino",
+        "Quelle con il gambo in su sul rigo in chiave di basso",
+        "Quelle con il gambo in giù sul rigo in chiave di basso"
+      ],
+      "giusta": 0,
+      "spiegazione": "Soprano e contralto stanno sul rigo di sopra: il soprano con i gambi in su, il contralto con i gambi in giù."
+    }
+  ]
+}

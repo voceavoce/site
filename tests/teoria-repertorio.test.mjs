@@ -2,7 +2,7 @@
 // (content/player/<slug>/score.musicxml e note.json), non sul ricordo: se l'edizione cambia, il test lo dice.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { JSDOM } from "jsdom";
 
 const leggi = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
@@ -1093,4 +1093,98 @@ test("capitolo 19: respiri e pause a fine parola (Ave verum: 9 respiri, 3 pause 
   assert.equal(ca.filter((f) => punteggiatura(f.sillaba)).length, 5);
   assert.match(r.testo, /nove segni di respiro e tre pause/);
   assert.match(r.testo, /si ferma sei volte, sempre alla fine di una parola, e cinque volte su sei/);
+});
+
+// --- Capitolo 20 «Leggere una partitura corale»: sistema, ritornelli svolti, da capo, dinamiche, voce per voce ---------
+const sezione20 = (id) => capitolo("leggere-una-partitura-corale").sezioni.find((s) => s.id === id);
+const COVENTRY = "the-coventry-carol";
+const BYRD_OMM = "o-magnum-mysterium-beata-virgo-byrd";
+/** Le dinamiche scritte di una parte: [[battuta, "p" | "cresc." ...]], dai <direction> del MusicXML (segni e parole). */
+function dinamiche(slug, voce) {
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
+  return [...doc.querySelectorAll(`part[id="${sp.getAttribute("id")}"] > measure`)].flatMap((m) => [...m.querySelectorAll(":scope > direction")].flatMap((d) => {
+    const k = Number(m.getAttribute("number"));
+    const segni = [...d.querySelectorAll("dynamics > *")].map((x) => x.tagName);
+    const parole = [...d.querySelectorAll("words")].map((x) => x.textContent.trim()).filter((x) => /^(cresc|dim|decresc)/.test(x));
+    const forcelle = [...d.querySelectorAll("wedge")].map((x) => x.getAttribute("type")).filter((t) => t !== "stop").map((t) => (t === "crescendo" ? "<" : ">"));
+    return [...segni, ...parole, ...forcelle].map((x) => [k, x]);
+  }));
+}
+
+test("capitolo 20: Coventry Carol bb. 1-4: le quattro voci come la figura, stesse sillabe insieme; il contralto: 8 note, 7 re e un fa", () => {
+  const r = sezione20("sistema").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: COVENTRY, voce: "A", battuta: 1 });
+  // teoria_figure.COVENTRY_SATB_1_4
+  const FIG = [["!p sol4:4«Lul-» sol4:4«ly,» fa#4:4«Thou»", "!p re4:4«Lul-» re4:4«ly,» re4:4«Thou»", "!p sib3:4«Lul-» sib3:4«ly,» la3:4«Thou»", "!p sol3:4«Lul-» sol3:4«ly,» re3:4«Thou»"],
+    ["sol4:2«lit-» sib4:4«tle»", "re4:2«lit-» re4:4«tle»", "sib3:2«lit-» sib3:4«tle»", "sol3:2«lit-» sol3:4«tle»"],
+    ["la4:2«ti-» sol4:4«ny»", "fa4:2«ti-» re4:4«ny»", "do4:2«ti-» sib3:4«ny»", "fa3:2«ti-» sol3:4«ny»"],
+    ["fa#4:2.«Child,»", "re4:2.«Child,»", "la3:2.«Child,»", "re3:2.«Child,»"]];
+  ["S", "A", "T", "B"].forEach((v, i) => assert.deepEqual(scritte(COVENTRY, v, [1, 2, 3, 4]), comeScritto(FIG.map((b) => b[i])), v));
+  const ritmo = (v) => sequenza(COVENTRY, v).filter((x) => x.k <= 4).map((x) => [x.k, x.inizio, x.durata, x.testo]);
+  for (const v of ["A", "T", "B"]) assert.deepEqual(ritmo(v), ritmo("S"), `${v}: stesso ritmo e stesse sillabe del soprano`);
+  assert.equal(armatura(COVENTRY), -2);
+  assert.deepEqual([...new Set(metri(COVENTRY, "S").map((x) => x[1]))].slice(0, 1), ["3/4"]);
+  const alto = sequenza(COVENTRY, "A").filter((x) => x.k <= 4 && !x.pausa).map((x) => x.nome);
+  assert.equal(alto.length, 8);
+  assert.deepEqual([alto.filter((n) => n === "re4").length, alto.filter((n) => n === "fa4").length], [7, 1]);
+  assert.match(r.testo, /otto note: sette sono re, una sola è fa/);
+  assert.deepEqual(["S", "A", "T", "B"].map((v) => chiave(COVENTRY, v)), ["G2", "G2", "G2-1", "F4"], "le chiavi della figura");
+});
+
+test("capitolo 20: Coventry Carol, prima strofa: p b. 1, cresc. b. 5, mf b. 8, dim. b. 11, pp b. 13, uguali nelle quattro voci", () => {
+  const r = sezione20("dinamiche").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: COVENTRY, voce: "S", battuta: 5 });
+  const STROFA = [[1, "p"], [5, "cresc."], [8, "mf"], [11, "dim."], [13, "pp"]];
+  for (const v of ["S", "A", "T", "B"]) assert.deepEqual(dinamiche(COVENTRY, v).filter(([k]) => k <= 16), STROFA, v);
+  assert.match(r.testo, /p alla battuta 1, cresc\. alla 5, mf alla 8, dim\. alla 11, pp alla 13/);
+});
+
+test("capitolo 20: Beata Virgo (Byrd): il da capo scritto per esteso, bb. 77-93 = 46-62 in tutte le voci; bb. 63-76 il basso tace", () => {
+  const r = sezione20("da-capo").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: BYRD_OMM, voce: "B", battuta: 77 });
+  const da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  for (const v of ["S", "A", "T", "B"]) {
+    const fine = scritte(BYRD_OMM, v, da(77, 93));
+    assert.ok(fine.at(-1).includes("^"), `${v}: la corona finale a b. 93`);
+    // note, ritmi e sillabe uguali (le legature di portamento dell'edizione non sempre: B b. 48 non apre quella della b. 79)
+    const nude = (righe) => righe.map((x) => x.replace(/[()^]/g, ""));
+    assert.deepEqual(nude(fine), nude(scritte(BYRD_OMM, v, da(46, 62))), `${v}: nota per nota`);
+    assert.ok(!scritte(BYRD_OMM, v, [62])[0].includes("^"), `${v}: alla b. 62 nessuna corona`);
+  }
+  assert.ok(sequenza(BYRD_OMM, "B").filter((x) => x.k >= 63 && x.k <= 76).every((x) => x.pausa), "il basso tace");
+  for (const v of ["S", "A", "T"]) assert.ok(sequenza(BYRD_OMM, v).some((x) => x.k >= 63 && x.k <= 76 && !x.pausa), `${v} canta il verso`);
+  assert.deepEqual(noteTra(BYRD_OMM, "B", 63, 77), [], "nel player il basso non ha note");
+  assert.equal(JSON.parse(leggi(`content/player/${BYRD_OMM}/sync.json`)).battute.length, 93);
+  assert.match(r.testo, /le battute 77-93 ripetono le 46-62 nota per nota/);
+});
+
+test("capitolo 20: nel player nessun ritornello, casella, segno o da capo; battute sempre numerate di seguito (tutti i brani)", () => {
+  const brani = readdirSync(new URL("../content/player/", import.meta.url)).filter((s) => { try { leggi(`content/player/${s}/sync.json`); return true; } catch { return false; } });
+  assert.ok(brani.length > 100);
+  for (const s of brani) {
+    const xml = leggi(`content/player/${s}/score.musicxml`);
+    assert.doesNotMatch(xml, /<repeat\b|<ending\b|<segno\b|<coda\b|D\.\s?C\.|D\.\s?S\.|[Dd]a [Cc]apo|<words>\s*Fine/, s);
+    const n = JSON.parse(leggi(`content/player/${s}/sync.json`)).battute.map((b) => String(b.numero));
+    assert.deepEqual(n, n.map((_, i) => String(i + 1)), s);
+  }
+  assert.match(sezione20("da-capo").paragrafi.join(" "), /sempre scritti per esteso/);
+});
+
+test("capitolo 20: le clip degli esempi costruiti suonano nell'ordine in cui si legge, e le dinamiche della figura", () => {
+  const clip = JSON.parse(leggi("content/teoria/clip/leggere-una-partitura-corale.json")).clip;
+  const midi = (id) => clip[id].note.map((n) => n[2]);
+  // ritornello: battute 1, 2, 3 (prima casella), 1, 2, 4 (seconda) — teoria_figure.RITORNELLO_CASELLE
+  assert.deepEqual(midi("ritornello-caselle"), [72, 74, 76, 77, 74, 72, 74, 76, 77, 72]);
+  // D.C. al Fine: 1-6, poi 1-3 (Fine) — teoria_figure.DA_CAPO_AL_FINE
+  assert.deepEqual(midi("da-capo-al-fine"), [72, 74, 76, 74, 72, 76, 77, 79, 77, 76, 74, 72, 74, 76, 74, 72]);
+  // D.S. al Coda: 1-4, poi 2-3 (dal segno ad «al Coda»), poi la coda 5-6 — teoria_figure.DAL_SEGNO_AL_CODA
+  assert.deepEqual(midi("dal-segno-al-coda"), [67, 69, 71, 72, 74, 72, 71, 71, 72, 74, 74, 71, 72]);
+  // p, crescendo fino al f (mi5), diminuendo fino al p (la4)
+  const v = clip["dinamiche-frase"].note.map((n) => n[3]);
+  assert.deepEqual([v[0], v[5], v[9], v[10]], [55, 96, 55, 55]);
+  assert.ok(v[2] < v[3] && v[3] < v[4] && v[4] < v[5] && v[6] > v[7] && v[7] > v[8] && v[8] > v[9]);
+  assert.equal(clip["dinamiche-frase"].note.length, 11);
+  const cap = capitolo("leggere-una-partitura-corale");
+  assert.match(cap.sezioni.find((s) => s.id === "dal-segno").figura.didascalia, /1-4, poi dal segno le 2-3, poi la coda, 5-6/);
 });
