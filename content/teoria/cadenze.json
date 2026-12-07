@@ -1,0 +1,276 @@
+{
+  "id": "cadenze",
+  "ordine": 15,
+  "prerequisiti": ["accordi-e-triadi"],
+  "lingua": "it",
+  "titolo": "Cadenze",
+  "sintesi": "Come finisce una frase: chiusa o sospesa. La cadenza perfetta, la plagale dell'«Amen», la semicadenza e perché il basso salta di quinta.",
+  "descrizione": "Che cos'è una cadenza, la cadenza perfetta (dominante-tonica), la cadenza plagale dell'«Amen», la semicadenza che lascia la frase sospesa e perché il basso salta di quinta: capitolo di teoria musicale per coristi, con ascolti al coro, figure a quattro voci, esempi da Locus iste di Bruckner e da We Three Kings e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire se una frase finisce chiusa o resta sospesa;",
+    "riconoscere la cadenza perfetta, la plagale e la semicadenza;",
+    "capire perché nella cadenza il basso salta di quinta (o di quarta);",
+    "usare questi nomi con cautela nella musica del Cinquecento."
+  ],
+  "sezioni": [
+    {
+      "id": "suono",
+      "titolo": "Prima il suono: chiusa o sospesa",
+      "paragrafi": [
+        "Ascolta due frasi a quattro voci. Cominciano uguali, ma la prima finisce come una frase col punto: si è arrivati. La seconda si ferma come su una virgola, e si aspetta che la musica continui.",
+        "Il modo in cui finisce una frase si chiama cadenza: la musica «cade» e si posa. Le cadenze si riconoscono dagli ultimi due accordi, e il coro le sente prima ancora di saperle nominare."
+      ],
+      "clip": [
+        { "id": "frase-chiusa", "didascalia": "Una frase che si chiude." },
+        { "id": "frase-sospesa", "didascalia": "La stessa frase che resta sospesa." }
+      ]
+    },
+    {
+      "id": "perfetta",
+      "titolo": "La cadenza perfetta: dominante, tonica",
+      "paragrafi": [
+        "Nel capitolo sugli accordi hai visto che in do maggiore gli accordi più importanti sono quelli del primo grado (do, la tonica), del quarto (fa, la sottodominante) e del quinto (sol, la dominante).",
+        "La chiusura più forte è il passaggio dalla dominante alla tonica: sol-si-re, poi do-mi-sol. Si chiama cadenza autentica; quando i due accordi hanno la fondamentale al basso e il soprano arriva sulla tonica, come nella figura, la si chiama cadenza perfetta.",
+        "Nella figura il soprano canta si e poi do: la sensibile che sale alla tonica, il semitono del capitolo sulla scala maggiore. Il basso canta sol e poi do."
+      ],
+      "figura": {
+        "id": "frase-chiusa",
+        "alt": "Quattro righi con l'indicazione 4/4, due battute di due minime per rigo. In alto il soprano: do, do, si, do. Poi il contralto, il tenore nella chiave di violino con l'8 e il basso in chiave di basso, che canta do, fa grave, sol grave, do.",
+        "didascalia": "Una frase a quattro voci in do maggiore: tonica, sottodominante, dominante, tonica. Le ultime due battute sono la cadenza perfetta."
+      },
+      "clip": [
+        { "id": "cadenza-perfetta", "didascalia": "Cadenza perfetta: dominante, poi tonica." }
+      ]
+    },
+    {
+      "id": "basso",
+      "titolo": "Perché il basso salta di quinta",
+      "paragrafi": [
+        "Nelle cadenze il basso di solito canta la fondamentale di ogni accordo. La fondamentale della dominante, il sol, sta una quinta sopra quella della tonica, il do: così nella cadenza perfetta il basso fa un salto da sol a do.",
+        "Il salto si può fare in due modi: scendendo di una quinta (sol3, do3) oppure salendo di una quarta (sol2, do3). Le note sono le stesse, sol e do, e si arriva allo stesso do: è sempre il basso della cadenza. Se nella tua parte di basso vedi un salto da sol a do (o, in un'altra tonalità, dalla dominante alla tonica) alla fine di una frase, quasi sempre è una cadenza."
+      ],
+      "figura": {
+        "id": "basso-sol-do",
+        "alt": "Rigo in chiave di basso con l'indicazione 4/4 e due battute di due minime: nella prima sol nel quarto spazio e do nel secondo spazio, nella seconda sol sulla prima riga e lo stesso do nel secondo spazio.",
+        "didascalia": "Il basso da sol a do: scende di quinta, oppure sale di quarta."
+      },
+      "clip": [
+        { "id": "basso-quinta-giu", "didascalia": "Da sol a do scendendo di quinta." },
+        { "id": "basso-quarta-su", "didascalia": "Da sol a do salendo di quarta: lo stesso do." }
+      ]
+    },
+    {
+      "id": "locus-iste",
+      "titolo": "La cadenza finale di Locus iste",
+      "paragrafi": [
+        "Locus iste di Bruckner, in do maggiore, finisce con una cadenza autentica: su «-ctus» l'accordo di sol maggiore, su «est» quello di do maggiore."
+      ],
+      "figura": {
+        "id": "locus-iste-cadenza",
+        "alt": "Quattro righi con l'indicazione 4/4 e due battute. Nella prima due minime per rigo, sempre la stessa nota: re, si, sol e sol grave nel basso. Nella seconda una minima col punto e una pausa: mi, do, sol e do nel basso.",
+        "didascalia": "Locus iste, le quattro voci, battute 47-48: «(fa)-ctus est»."
+      },
+      "clip": [
+        { "id": "locus-iste-cadenza", "didascalia": "Locus iste, battute 47-48: sol maggiore, poi do maggiore." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 47 il basso canta sol, il tenore sol, il contralto si e il soprano re: l'accordo di sol maggiore, la dominante. Alla battuta 48 il basso sale di una quarta al do, il contralto sale dal si al do (la sensibile che va alla tonica), il tenore resta sul sol e il soprano sale al mi. Il soprano finisce sulla terza dell'accordo e non sulla tonica: per i manuali più rigorosi è una cadenza autentica ma non perfetta.",
+        "brano": "locus-iste-bruckner",
+        "voce": "A",
+        "battuta": 47
+      }
+    },
+    {
+      "id": "plagale",
+      "titolo": "La cadenza plagale: «Amen»",
+      "paragrafi": [
+        "Si può chiudere anche passando dalla sottodominante alla tonica: fa-la-do, poi do-mi-sol. È la cadenza plagale, più morbida della perfetta. Il basso fa un salto da fa a do, sale di quinta o scende di quarta, e il do, che sta in tutti e due gli accordi, può restare fermo: nella figura lo tiene il soprano.",
+        "È la chiusura tipica dell'«Amen» alla fine di un inno, tanto che la si chiama anche cadenza dell'«Amen». Anche l'«Amen» della Lacrymosa che hai visto nel capitolo 14 è una cadenza plagale: sol minore, l'accordo del quarto grado di re minore, poi re maggiore."
+      ],
+      "figura": {
+        "id": "cadenza-plagale",
+        "alt": "Quattro righi con l'indicazione 4/4 e una battuta di due minime per rigo: il soprano do e do, il contralto la e sol, il tenore fa e mi, il basso fa grave e do.",
+        "didascalia": "Cadenza plagale in do maggiore: sottodominante, poi tonica."
+      },
+      "clip": [
+        { "id": "cadenza-plagale", "didascalia": "Cadenza plagale: sottodominante, poi tonica." }
+      ]
+    },
+    {
+      "id": "we-three-kings",
+      "titolo": "L'«Amen» di We Three Kings",
+      "paragrafi": [
+        "We Three Kings of Orient Are chiude con un «Amen» su due accordi: do maggiore, poi sol maggiore."
+      ],
+      "figura": {
+        "id": "we-three-kings-amen",
+        "alt": "Quattro righi con un diesis in chiave e l'indicazione 3/8, due battute con una semiminima col punto per rigo. Il soprano canta sol tutte e due le volte; il contralto mi e re; il tenore do e si; il basso do e poi due note insieme, sol grave e sol un'ottava sopra.",
+        "didascalia": "We Three Kings of Orient Are, le quattro voci, battute 65-66: «A-men»."
+      },
+      "clip": [
+        { "id": "we-three-kings-amen", "didascalia": "We Three Kings, battute 65-66: do maggiore, poi sol maggiore." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio il brano chiude in sol maggiore (un diesis in chiave). Alla battuta 65, su «A-», l'accordo è do maggiore, il quarto grado: il basso canta do, il tenore do, il contralto mi, il soprano sol. Alla battuta 66, su «-men», è sol maggiore, la tonica: il basso scende di una quarta al sol, il tenore va al si, il contralto al re, e il soprano resta sul sol, la nota in comune ai due accordi. Sull'ultimo accordo i bassi si dividono: sol grave e sol un'ottava sopra.",
+        "brano": "we-three-kings-of-orient-are-hopkins",
+        "voce": "B",
+        "battuta": 65
+      }
+    },
+    {
+      "id": "semicadenza",
+      "titolo": "La semicadenza: una frase sospesa",
+      "paragrafi": [
+        "Una frase può anche fermarsi sull'accordo di dominante: è la semicadenza, detta anche cadenza sospesa. È la seconda frase che hai ascoltato all'inizio: tonica, sottodominante, tonica e poi dominante. La musica si ferma, ma non è arrivata: chiede di continuare, come una virgola.",
+        "Per il coro è un'indicazione utile: dopo una semicadenza la frase non è finita, e il respiro non deve spezzare il discorso."
+      ],
+      "figura": {
+        "id": "frase-sospesa",
+        "alt": "Quattro righi con l'indicazione 4/4, due battute di due minime per rigo, uguali alla frase chiusa nella prima battuta. Nella seconda il soprano canta do e si, il basso do e sol grave: la frase finisce sull'accordo di sol.",
+        "didascalia": "La stessa frase che si ferma sulla dominante: tonica, sottodominante, tonica, dominante."
+      },
+      "clip": [
+        { "id": "frase-sospesa", "didascalia": "La frase si ferma sulla dominante: semicadenza." }
+      ]
+    },
+    {
+      "id": "locus-iste-semicadenza",
+      "titolo": "Una semicadenza in Locus iste",
+      "paragrafi": [
+        "Lo stesso Locus iste, prima di arrivare alla cadenza finale, si ferma su una semicadenza: «a Deo factus est» finisce sull'accordo di sol maggiore, la dominante di do."
+      ],
+      "figura": {
+        "id": "locus-iste-semicadenza",
+        "alt": "Quattro righi con l'indicazione 4/4 e due battute. Nella seconda battuta soprano, contralto e tenore cantano una semiminima e poi hanno una pausa; il basso continua da solo con quattro semiminime, tre sol e un la.",
+        "didascalia": "Locus iste, le quattro voci, battute 11-12: «fa-ctus est», poi il basso riparte da solo."
+      },
+      "clip": [
+        { "id": "locus-iste-semicadenza", "didascalia": "Locus iste, battute 11-12: la frase si ferma su sol maggiore." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 12 su «est» le voci si fermano sull'accordo di sol maggiore: il basso sol, il tenore re, il contralto sol, il soprano si. Il basso tiene il sol per tutta la battuta 11 e alla 12 riparte da solo, su «in-ae-sti-»: la frase si è fermata, ma il brano va avanti. La cadenza finale, sulla tonica, è quella delle battute 47 e 48 che hai visto sopra.",
+        "brano": "locus-iste-bruckner",
+        "voce": "B",
+        "battuta": 11
+      }
+    },
+    {
+      "id": "cinquecento",
+      "titolo": "Una cautela: le cadenze nel Cinquecento",
+      "paragrafi": [
+        "I nomi di questo capitolo, dominante, tonica, cadenza perfetta e plagale, vengono dalla musica tonale, quella che si afferma dalla fine del Seicento: Mozart, Bruckner, gli inni dell'Ottocento.",
+        "Nella polifonia del Rinascimento, Palestrina, Victoria, Lasso, Byrd, la chiusura di una frase si pensava in un altro modo: non come una successione di accordi, ma come un movimento delle voci verso la nota finale, per esempio una voce che sale di un semitono mentre un'altra scende di un grado. All'orecchio il risultato spesso somiglia a una cadenza perfetta o plagale, ma chiamarlo così è una semplificazione. Qui non approfondiamo: basta sapere che quei nomi, in quella musica, vanno usati con cautela."
+      ]
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Sulla tastiera di allenamento suona nel registro grave sol e poi do, scendendo di quinta e salendo di quarta; poi suona gli accordi della frase: do-mi-sol, fa-la-do, sol-si-re, do-mi-sol. Prova a fermarti sul sol-si-re e senti come la frase resta sospesa.",
+        "Nei brani che studi guarda la fine di ogni frase: finisce chiusa o sospesa? Se canti il basso, cerca il salto dalla dominante alla tonica; se canti un'altra voce, cerca la sensibile che sale alla tonica. E alle cadenze finali preparati alla corona e al respiro comune.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "che-cos-e-cadenza", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è una cadenza?",
+      "opzioni": ["Il modo in cui finisce una frase, con i suoi ultimi accordi", "Un rallentamento alla fine del brano", "Una nota tenuta con la corona", "L'attacco del coro dopo una pausa"],
+      "giusta": 0,
+      "spiegazione": "La cadenza è la chiusura di una frase: la musica «cade» e si posa, chiusa o sospesa."
+    },
+    {
+      "id": "ascolta-chiusa", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta le due frasi, A e poi B. Quale finisce chiusa?",
+      "clip": ["frase-sospesa", "frase-chiusa"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B finisce con dominante e tonica: è chiusa. La A si ferma sulla dominante e resta sospesa."
+    },
+    {
+      "id": "perfetta-accordi", "tipo": "scelta", "livello": 1,
+      "testo": "La cadenza perfetta va da quale accordo a quale?",
+      "opzioni": ["Dalla dominante alla tonica", "Dalla tonica alla dominante", "Dalla sottodominante alla tonica", "Dalla tonica alla sottodominante"],
+      "giusta": 0,
+      "spiegazione": "Dominante, poi tonica: in do maggiore sol-si-re, poi do-mi-sol."
+    },
+    {
+      "id": "dominante-do", "tipo": "scelta", "livello": 1,
+      "testo": "In do maggiore, qual è l'accordo di dominante?",
+      "opzioni": ["Sol, si, re", "Fa, la, do", "Do, mi, sol", "Re, fa, la"],
+      "giusta": 0,
+      "spiegazione": "La dominante è il quinto grado, il sol: l'accordo è sol-si-re."
+    },
+    {
+      "id": "basso-perfetta", "tipo": "scelta", "livello": 2,
+      "testo": "Nella cadenza perfetta in do maggiore, che cosa canta di solito il basso?",
+      "opzioni": ["Sol, poi do", "Do, poi sol", "Si, poi do", "Fa, poi do"],
+      "giusta": 0,
+      "spiegazione": "Il basso canta le fondamentali: sol della dominante, do della tonica."
+    },
+    {
+      "id": "perche-quinta", "tipo": "scelta", "livello": 2,
+      "testo": "Perché nella cadenza perfetta il basso salta di quinta?",
+      "opzioni": ["Canta le fondamentali dei due accordi, sol e do, che sono a una quinta", "Per riprendere fiato", "Perché il basso non può cantare per gradi", "Perché la quinta è l'intervallo più facile"],
+      "giusta": 0,
+      "spiegazione": "Sol è una quinta sopra do: scendendo di quinta, o salendo di quarta, il basso va dalla fondamentale della dominante a quella della tonica."
+    },
+    {
+      "id": "plagale-accordi", "tipo": "scelta", "livello": 2,
+      "testo": "La cadenza plagale va…",
+      "opzioni": ["dalla sottodominante alla tonica", "dalla dominante alla tonica", "dalla tonica alla dominante", "dalla tonica alla sottodominante"],
+      "giusta": 0,
+      "spiegazione": "Sottodominante, poi tonica: in do maggiore fa-la-do, poi do-mi-sol. È la cadenza dell'«Amen»."
+    },
+    {
+      "id": "ascolta-plagale", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta le due cadenze, A e poi B. Quale è la plagale, quella dell'«Amen»?",
+      "clip": ["cadenza-perfetta", "cadenza-plagale"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B: fa-la-do, poi do-mi-sol, con il do fermo al soprano. La A è la cadenza perfetta, sol-si-re e do-mi-sol."
+    },
+    {
+      "id": "semicadenza", "tipo": "scelta", "livello": 2,
+      "testo": "Una frase che si ferma sull'accordo di dominante fa…",
+      "opzioni": ["una semicadenza: resta sospesa", "una cadenza perfetta", "una cadenza plagale", "un errore: le frasi finiscono sempre sulla tonica"],
+      "giusta": 0,
+      "spiegazione": "È la semicadenza, o cadenza sospesa: la frase si ferma, ma la musica chiede di continuare."
+    },
+    {
+      "id": "nota-comune", "tipo": "scelta", "livello": 3,
+      "testo": "Nella cadenza plagale in do, fa-la-do poi do-mi-sol, quale nota può restare ferma?",
+      "opzioni": ["Il do: sta in tutti e due gli accordi", "Il fa", "Il mi", "Il sol"],
+      "giusta": 0,
+      "spiegazione": "Il do è nell'accordo di fa e in quello di do: la voce che lo canta può tenerlo. In We Three Kings succede lo stesso con il sol."
+    },
+    {
+      "id": "sensibile-locus", "tipo": "scelta", "livello": 3,
+      "testo": "Nella cadenza finale di Locus iste (sol maggiore, poi do maggiore) quale voce canta la sensibile che sale alla tonica, si e poi do?",
+      "opzioni": ["Il contralto", "Il soprano", "Il tenore", "Il basso"],
+      "giusta": 0,
+      "spiegazione": "Il contralto, da si a do. Il soprano va da re a mi, il tenore resta sul sol, il basso sale da sol a do."
+    },
+    {
+      "id": "amen-we-three-kings", "tipo": "scelta", "livello": 3,
+      "testo": "We Three Kings chiude in sol maggiore con un «Amen» su do maggiore e poi sol maggiore. Che cadenza è?",
+      "opzioni": ["Plagale: quarto grado, poi tonica", "Perfetta: dominante, poi tonica", "Semicadenza", "Non è una cadenza"],
+      "giusta": 0,
+      "spiegazione": "In sol maggiore il do è il quarto grado, la sottodominante: do maggiore, poi sol maggiore è una cadenza plagale."
+    },
+    {
+      "id": "cinquecento", "tipo": "scelta", "livello": 3,
+      "testo": "Nella polifonia del Cinquecento (Palestrina, Victoria) i nomi «cadenza perfetta» e «plagale»…",
+      "opzioni": ["vanno usati con cautela: allora la chiusura si pensava come un movimento delle voci", "valgono esattamente come in Mozart", "non si possono usare per nessun motivo", "si usano solo per i brani in minore"],
+      "giusta": 0,
+      "spiegazione": "Sono nomi della musica tonale, venuta dopo: per quella musica sono un'approssimazione, utile ma da usare con cautela."
+    }
+  ]
+}

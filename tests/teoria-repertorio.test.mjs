@@ -543,3 +543,69 @@ test("capitolo 14: Lacrymosa bb. 29-30 «A-men»: sol minore (T sib, terza) poi 
   assert.deepEqual(suonanoNelPlayer(slug, 30), { S: [74], A: [66], T: [57], B: [50] });
   assert.match(r.testo, /prima era la quinta dell'accordo, ora è la fondamentale/);
 });
+
+test("capitolo 15: Locus iste bb. 47-48: sol maggiore -> do maggiore, basso sol2 -> do3, contralto si -> do, soprano re -> mi", () => {
+  const slug = "locus-iste-bruckner";
+  const r = capitolo("cadenze").sezioni.find((s) => s.id === "locus-iste").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "A", battuta: 47 });
+  assert.doesNotMatch(leggi(`content/player/${slug}/score.musicxml`), /<fifths>s*-?[1-9]/, "do maggiore: nessuna alterazione in chiave");
+  // le stesse note della figura locus-iste-cadenza (teoria_figure.LOCUS_ISTE_SATB_47_48)
+  // il re del soprano e il si del contralto continuano la b. 46 (legatura di valore / di portamento da «fa-»): la figura parte dalla 47
+  assert.deepEqual(satb(slug, 47), { S: "re4:2 re4:2", A: "si3:2) si3:2", T: "sol3:2 sol3:2", B: "sol2:2 sol2:2" });
+  assert.deepEqual(satb(slug, 46), { S: "re4:1~", A: "(do4:1", T: "sol3:1~", B: "sol2:1~" });
+  assert.deepEqual(satb(slug, 48), { S: "mi4:2. pausa:4", A: "do4:2. pausa:4", T: "sol3:2. pausa:4", B: "do3:2. pausa:4" });
+  assert.equal(triade(Object.values(prime(slug, 47))), "sol maggiore");
+  assert.equal(triade(Object.values(prime(slug, 48))), "do maggiore");
+  assert.deepEqual(scritte(slug, "S", [47, 48]).join(" ").match(/«[^»]*»/g), ["«ctus»", "«est.»"]);
+  // e' la fine del brano, e nel player le stesse altezze
+  const battute = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute.map((b) => b.numero);
+  assert.equal(battute.filter((n) => /^\d+$/.test(n)).map(Number).reduce((a, b) => Math.max(a, b)), 48);
+  assert.deepEqual(suonanoNelPlayer(slug, 47, 300), { S: [62], A: [59], T: [55], B: [43] });
+  assert.deepEqual(suonanoNelPlayer(slug, 48), { S: [64], A: [60], T: [55], B: [48] });
+  assert.match(r.testo, /autentica ma non perfetta/);
+});
+
+test("capitolo 15: Locus iste bb. 11-12: la frase si ferma su sol maggiore (S si3, A sol3, T re3, B sol2), poi il basso da solo", () => {
+  const slug = "locus-iste-bruckner";
+  const r = capitolo("cadenze").sezioni.find((s) => s.id === "locus-iste-semicadenza").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "B", battuta: 11 });
+  // le stesse note della figura locus-iste-semicadenza (teoria_figure.LOCUS_ISTE_SATB_11_12)
+  assert.deepEqual(satb(slug, 11), { S: "re4:2. do4:4", A: "si3:2 sol3:2", T: "fa3:2 mi3:2", B: "sol2:2 sol2:2" });
+  assert.deepEqual(satb(slug, 12), { S: "si3:4 pausa:2.", A: "sol3:4 pausa:2.", T: "re3:4 pausa:2.", B: "sol2:4 sol2:4 sol2:4 la2:4" });
+  assert.equal(triade(Object.values(prime(slug, 12))), "sol maggiore");
+  assert.equal(triade(Object.values(prime(slug, 11))), null, "sol, fa, si, re: dominante con la settima");
+  assert.deepEqual(scritte(slug, "B", [12])[0].match(/«([^»]*)»/g), ["«est»", "«in»", "«ae»", "«sti»"]);
+  assert.deepEqual(scritte(slug, "S", [12])[0].match(/«([^»]*)»/g), ["«est»"]);
+  assert.deepEqual(suonanoNelPlayer(slug, 12), { S: [59], A: [55], T: [50], B: [43] });
+});
+
+test("capitolo 15: We Three Kings bb. 65-66 «A-men»: do maggiore -> sol maggiore (plagale), il soprano tiene il sol, i bassi si dividono", () => {
+  const slug = "we-three-kings-of-orient-are-hopkins";
+  const r = capitolo("cadenze").sezioni.find((s) => s.id === "we-three-kings").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "B", battuta: 65 });
+  assert.equal(armatura(slug), 1);
+  assert.deepEqual([...new Set(metri(slug, "S").map((x) => x[1]))], ["3/8"]);
+  // le stesse note della figura we-three-kings-amen (teoria_figure.WE_THREE_KINGS_SATB_65_66); scritte() esclude gli accordi:
+  // qui il sol3 dei bassi divisi compare come una nota in piu' della battuta
+  assert.deepEqual(satb(slug, 65), { S: "sol4:4.", A: "mi4:4.", T: "do4:4.", B: "do3:4." });
+  // i bassi divisi: sol2 e sol3 sullo stesso gambo (nella figura «sol2+sol3:4.»)
+  assert.deepEqual(satb(slug, 66), { S: "sol4:4.", A: "re4:4.", T: "si3:4.", B: "sol2:4. sol3:4." });
+  assert.ok(leggi(`content/player/${slug}/score.musicxml`).includes("<chord"), "l'accordo dei bassi e' scritto come accordo");
+  assert.equal(triade(Object.values(prime(slug, 65))), "do maggiore");
+  assert.equal(triade(Object.values(prime(slug, 66))), "sol maggiore");
+  assert.deepEqual(scritte(slug, "S", [65, 66]).join(" ").match(/«[^»]*»/g), ["«A»", "«men.»"]);
+  // l'ultima battuta del brano; nel player i bassi cantano sol2 e sol3 insieme
+  assert.deepEqual(suonanoNelPlayer(slug, 65), { S: [67], A: [64], T: [60], B: [48] });
+  assert.deepEqual(suonanoNelPlayer(slug, 66), { S: [67], A: [62], T: [59], B: [43, 55] });
+  const fine = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute.map((b) => Number(b.numero)).filter(Number.isFinite);
+  assert.equal(Math.max(...fine), 66);
+});
+
+test("capitolo 15: l'«Amen» della Lacrymosa citato come plagale: sol minore (quarto grado di re minore) -> re maggiore, basso sol -> re", () => {
+  const slug = "lacrymosa-from-requiem-mozart";
+  assert.match(capitolo("cadenze").sezioni.find((s) => s.id === "plagale").paragrafi.join(" "), /Lacrymosa/);
+  const [a, b] = [prime(slug, 29), prime(slug, 30)];
+  assert.equal(triade(Object.values(a)), "sol minore");
+  assert.equal(triade(Object.values(b)), "re maggiore");
+  assert.equal((pcDi(a.B) - pcDi(b.B) + 12) % 12, 5, "dal sol al re: il basso scende di una quarta");
+});
