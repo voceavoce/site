@@ -1,0 +1,250 @@
+{
+  "id": "accordi-e-triadi",
+  "ordine": 14,
+  "prerequisiti": ["intervalli", "armatura-e-tonalita"],
+  "lingua": "it",
+  "titolo": "Accordi e triadi",
+  "sintesi": "Più note insieme: la triade con fondamentale, terza e quinta, maggiore o minore, e quale nota dell'accordo canta la tua voce.",
+  "descrizione": "Che cos'è un accordo, come è fatta una triade (fondamentale, terza, quinta), la differenza tra accordo maggiore e minore, gli accordi sui gradi della scala e quale nota canta ogni voce del coro: capitolo di teoria musicale per coristi, con ascolti al pianoforte e al coro, figure sul rigo, esempi da The First Nowell e dalla Lacrymosa di Mozart e un quiz.",
+  "durata_lettura_min": 8,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire la differenza tra note una dopo l'altra e note insieme;",
+    "riconoscere in una triade la fondamentale, la terza e la quinta;",
+    "distinguere un accordo maggiore da uno minore, a orecchio e dalle note;",
+    "capire quale nota dell'accordo sta cantando la tua voce."
+  ],
+  "sezioni": [
+    {
+      "id": "suono",
+      "titolo": "Prima il suono: una dopo l'altra, poi insieme",
+      "paragrafi": [
+        "Ascolta tre note, do, mi e sol, prima una dopo l'altra e poi tutte insieme. Nel secondo ascolto non senti più una melodia ma un unico suono pieno, fatto di tre note.",
+        "Quando più note suonano insieme si parla di accordo. In un coro succede sempre: ogni voce canta la sua nota e insieme formano un accordo."
+      ],
+      "clip": [
+        { "id": "do-mi-sol-in-fila", "didascalia": "Do, mi, sol: una dopo l'altra." },
+        { "id": "do-mi-sol-insieme", "didascalia": "Le stesse tre note insieme: un accordo." }
+      ],
+      "figura": {
+        "id": "triade-do",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima tre note in fila che salgono: do sotto il rigo, mi sulla prima riga, sol sulla seconda. Nella seconda le stesse tre note scritte una sopra l'altra, sullo stesso gambo, come una semibreve.",
+        "didascalia": "Do, mi, sol uno dopo l'altro, poi insieme: sul rigo l'accordo si scrive con le note una sopra l'altra."
+      }
+    },
+    {
+      "id": "triade",
+      "titolo": "La triade: fondamentale, terza, quinta",
+      "paragrafi": [
+        "L'accordo più comune ha tre note diverse e si chiama triade. Si costruisce a terze: si parte da una nota, la fondamentale, e si aggiungono la nota una terza sopra e quella una quinta sopra.",
+        "In do, mi, sol la fondamentale è il do, che dà il nome all'accordo; il mi è la terza, il sol è la quinta. Sul rigo una triade così è facile da riconoscere: le tre note stanno tutte sulle righe o tutte negli spazi, una sopra l'altra.",
+        "Il nome delle note dell'accordo non cambia se una nota va un'ottava più su o più giù, o se è cantata da due voci insieme: do, sol e mi in qualunque ottava fanno sempre l'accordo di do."
+      ]
+    },
+    {
+      "id": "maggiore-minore",
+      "titolo": "Maggiore e minore",
+      "paragrafi": [
+        "Nel capitolo sugli intervalli hai incontrato la terza maggiore (quattro semitoni, do–mi) e la terza minore (tre semitoni, do–mi bemolle). È proprio la terza a decidere il carattere dell'accordo.",
+        "Do, mi, sol è un accordo maggiore: dalla fondamentale alla terza ci sono quattro semitoni. Do, mi bemolle, sol è un accordo minore: tre semitoni. La quinta è la stessa, do–sol, sette semitoni. Ascolta: il maggiore suona più luminoso, il minore più scuro."
+      ],
+      "figura": {
+        "id": "maggiore-minore",
+        "alt": "Rigo in chiave di violino con due battute, in ognuna un accordo di tre note bianche una sopra l'altra: do, mi, sol e poi do, mi bemolle, sol. La nota di mezzo è rossa; nella seconda battuta ha un bemolle accanto.",
+        "didascalia": "Do maggiore e do minore: cambia solo la terza, mi o mi bemolle."
+      },
+      "clip": [
+        { "id": "accordo-do-maggiore", "didascalia": "Do maggiore: do, mi, sol.", "nomi": ["Do4", "Mi4", "Sol4"] },
+        { "id": "accordo-do-minore", "didascalia": "Do minore: do, mi bemolle, sol.", "nomi": ["Do4", "Mi♭4", "Sol4"] }
+      ]
+    },
+    {
+      "id": "scala",
+      "titolo": "Gli accordi sulla scala",
+      "paragrafi": [
+        "Su ogni grado della scala di do maggiore si può costruire una triade usando solo i tasti bianchi: do-mi-sol, re-fa-la, mi-sol-si, e così via fino a si-re-fa.",
+        "Tre sono maggiori: quelli sul primo grado (do, la tonica), sul quarto (fa, la sottodominante) e sul quinto (sol, la dominante). Sono gli accordi più importanti del brano e li ritroverai nel capitolo sulle cadenze. Tre sono minori: sul secondo (re), sul terzo (mi) e sul sesto grado (la). La-do-mi è l'accordo di la minore, la relativa minore di do maggiore che hai visto nel capitolo sull'armatura.",
+        "L'accordo sul settimo grado, si-re-fa, è diverso: due terze minori, e tra si e fa c'è un tritono invece della quinta di sette semitoni. Si chiama diminuito; qui basta saperlo riconoscere."
+      ],
+      "figura": {
+        "id": "accordi-scala-do",
+        "alt": "Rigo in chiave di violino con sette accordi di tre note bianche, uno per battuta, che salgono di grado in grado da do-mi-sol a si-re-fa. Il primo, il quarto e il quinto accordo sono rossi.",
+        "didascalia": "Le triadi sui sette gradi di do maggiore: in rosso le tre maggiori, sul primo, quarto e quinto grado."
+      },
+      "clip": [
+        { "id": "accordi-maggiori-do", "didascalia": "Gli accordi maggiori di do maggiore: do, fa, sol, poi di nuovo do." },
+        { "id": "accordi-minori-do", "didascalia": "Gli accordi minori di do maggiore: re, mi, la." }
+      ]
+    },
+    {
+      "id": "coro",
+      "titolo": "Nel coro: quattro voci, tre note",
+      "paragrafi": [
+        "Un coro a quattro voci ha quattro note per ogni accordo, ma la triade ne ha tre: una nota la cantano due voci, a distanza di una o più ottave. Si dice che è raddoppiata, e di solito è la fondamentale.",
+        "Nella figura il basso canta do, il tenore mi, il contralto sol e il soprano di nuovo do, due ottave sopra il basso. Ascolta l'accordo intero, poi lo stesso accordo con una voce alla volta in evidenza: è la domanda da farsi studiando la propria parte, «in questo accordo io canto la fondamentale, la terza o la quinta?»."
+      ],
+      "figura": {
+        "id": "coro-do-maggiore",
+        "alt": "Quattro righi uno sopra l'altro, uno per voce: due in chiave di violino, uno in chiave di violino con un piccolo 8 sotto e uno in chiave di basso. Su ogni rigo una semibreve: do acuto, sol, mi e do grave.",
+        "didascalia": "L'accordo di do maggiore cantato dalle quattro voci: soprano do, contralto sol, tenore mi, basso do."
+      },
+      "clip": [
+        { "id": "coro-do-maggiore", "didascalia": "Do maggiore a quattro voci." },
+        { "id": "coro-voce-soprano", "didascalia": "In evidenza il soprano: il do, la fondamentale." },
+        { "id": "coro-voce-contralto", "didascalia": "In evidenza il contralto: il sol, la quinta." },
+        { "id": "coro-voce-tenore", "didascalia": "In evidenza il tenore: il mi, la terza." },
+        { "id": "coro-voce-basso", "didascalia": "In evidenza il basso: il do, la fondamentale." }
+      ]
+    },
+    {
+      "id": "first-nowell",
+      "titolo": "L'ultimo accordo di The First Nowell",
+      "paragrafi": [
+        "Nella figura le quattro voci all'ultima battuta di The First Nowell: l'ultimo accordo, su «-el», è do maggiore."
+      ],
+      "figura": {
+        "id": "first-nowell-finale",
+        "alt": "Quattro righi con l'indicazione 3/4 e una battuta, una nota nera e una bianca per rigo: in alto fa e mi, poi re e do, poi sol e sol nel rigo con l'8, e in chiave di basso sol grave e do.",
+        "didascalia": "The First Nowell, le quattro voci, battuta 24: «(Is)-ra-el»."
+      },
+      "clip": [
+        { "id": "first-nowell-finale", "didascalia": "The First Nowell, battuta 24: le quattro voci." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di The First Nowell, nella versione di John Stainer, l'accordo finale è do-mi-sol: il basso e il contralto cantano il do, la fondamentale; il tenore il sol, la quinta; il soprano il mi, la terza. La melodia infatti non finisce sulla tonica ma sulla terza dell'accordo.",
+        "brano": "the-first-nowell-stainer",
+        "voce": "S",
+        "battuta": 24
+      }
+    },
+    {
+      "id": "lacrymosa",
+      "titolo": "Un accordo minore: l'«Amen» della Lacrymosa",
+      "paragrafi": [
+        "L'«Amen» finale della Lacrymosa di Mozart è fatto di due accordi lunghi. Il primo è minore, il secondo maggiore: ascolta come cambia la luce."
+      ],
+      "figura": {
+        "id": "lacrymosa-amen",
+        "alt": "Quattro righi con un bemolle in chiave e l'indicazione 12/8, due battute, una semibreve col punto per rigo e per battuta; nella seconda battuta ogni nota ha la corona e quella del secondo rigo ha un diesis accanto.",
+        "didascalia": "Lacrymosa, le quattro voci, battute 29-30: «A-men»."
+      },
+      "clip": [
+        { "id": "lacrymosa-amen", "didascalia": "Lacrymosa, battute 29-30: sol minore, poi re maggiore." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 29 su «A-» il basso e il contralto cantano il sol, la fondamentale; il tenore il si bemolle, la terza minore che rende l'accordo minore; il soprano il re, la quinta: è sol minore. Alla battuta 30, su «-men», l'accordo è re maggiore: il basso re, il tenore la, il contralto fa diesis, la terza maggiore. Il soprano tiene lo stesso re: prima era la quinta dell'accordo, ora è la fondamentale.",
+        "brano": "lacrymosa-from-requiem-mozart",
+        "voce": "T",
+        "battuta": 29
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Sulla tastiera di allenamento premi insieme do, mi e sol, poi sposta il mi sul mi bemolle: senti il maggiore diventare minore. Prova lo stesso partendo da fa e da sol: per un accordo maggiore conta quattro semitoni e poi altri tre.",
+        "Nei brani che studi scegli un accordo lungo, per esempio quello finale, e cerca le note delle altre voci: qual è la fondamentale? La tua nota è la fondamentale, la terza o la quinta? Se canti la terza, è la nota che decide se l'accordo è maggiore o minore: cantala bene intonata.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "che-cos-e-accordo", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è un accordo?",
+      "opzioni": ["Più note che suonano insieme", "Una melodia che sale", "Una nota lunga", "Due note uguali una dopo l'altra"],
+      "giusta": 0,
+      "spiegazione": "Più note insieme formano un accordo; in un coro ogni voce ne canta una."
+    },
+    {
+      "id": "ascolta-insieme", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta A e poi B: in quale do, mi e sol suonano insieme?",
+      "clip": ["do-mi-sol-in-fila", "do-mi-sol-insieme"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Nella B le tre note suonano insieme: è un accordo. Nella A arrivano una dopo l'altra."
+    },
+    {
+      "id": "note-triade", "tipo": "scelta", "livello": 1,
+      "testo": "Come si chiamano le tre note di una triade, dal basso?",
+      "opzioni": ["Fondamentale, terza, quinta", "Prima, seconda, terza", "Tonica, sensibile, ottava", "Basso, tenore, soprano"],
+      "giusta": 0,
+      "spiegazione": "Si parte dalla fondamentale e si aggiungono la nota una terza sopra e quella una quinta sopra."
+    },
+    {
+      "id": "fondamentale-do", "tipo": "scelta", "livello": 1,
+      "testo": "Nell'accordo do, mi, sol qual è la fondamentale?",
+      "opzioni": ["Do", "Mi", "Sol", "Non c'è"],
+      "giusta": 0,
+      "spiegazione": "Il do: è la nota da cui si costruisce l'accordo e che gli dà il nome. Il mi è la terza, il sol la quinta."
+    },
+    {
+      "id": "do-mi-sol-maggiore", "tipo": "scelta", "livello": 2,
+      "testo": "Do, mi, sol è un accordo maggiore o minore?",
+      "opzioni": ["Maggiore: da do a mi ci sono quattro semitoni", "Minore: da do a mi ci sono tre semitoni", "Né maggiore né minore", "Dipende dalla voce che lo canta"],
+      "giusta": 0,
+      "spiegazione": "Do–mi è una terza maggiore, quattro semitoni: l'accordo è maggiore."
+    },
+    {
+      "id": "cosa-cambia", "tipo": "scelta", "livello": 2,
+      "testo": "Che cosa cambia tra do maggiore e do minore?",
+      "opzioni": ["Solo la terza: mi o mi bemolle", "Solo la quinta: sol o sol bemolle", "La fondamentale", "Tutte e tre le note"],
+      "giusta": 0,
+      "spiegazione": "Fondamentale e quinta restano do e sol; la terza scende di un semitono, da mi a mi bemolle."
+    },
+    {
+      "id": "la-do-mi", "tipo": "scelta", "livello": 2,
+      "testo": "La, do, mi: che accordo è?",
+      "opzioni": ["La minore", "La maggiore", "Do maggiore", "Mi minore"],
+      "giusta": 0,
+      "spiegazione": "La fondamentale è il la; da la a do ci sono tre semitoni, una terza minore: la minore."
+    },
+    {
+      "id": "ascolta-accordo-minore", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta i due accordi, A e poi B. Quale è minore?",
+      "clip": ["accordo-do-maggiore", "accordo-do-minore"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Il B, con il mi bemolle: suona più scuro. L'A, con il mi, è maggiore."
+    },
+    {
+      "id": "accordi-maggiori", "tipo": "scelta", "livello": 2,
+      "testo": "In do maggiore, quali accordi della scala sono maggiori?",
+      "opzioni": ["Quelli sul primo, quarto e quinto grado: do, fa, sol", "Quelli sul secondo, terzo e sesto grado: re, mi, la", "Tutti e sette", "Solo quello sul primo grado"],
+      "giusta": 0,
+      "spiegazione": "Tonica, sottodominante e dominante: do-mi-sol, fa-la-do, sol-si-re sono maggiori."
+    },
+    {
+      "id": "raddoppio", "tipo": "scelta", "livello": 2,
+      "testo": "Un coro a quattro voci canta una triade, che ha tre note. Che cosa succede?",
+      "opzioni": ["Una nota la cantano due voci, di solito la fondamentale", "Una voce sta zitta", "Una voce canta una nota fuori dall'accordo", "Le voci cantano a turno"],
+      "giusta": 0,
+      "spiegazione": "Una nota si raddoppia, spesso a un'ottava di distanza: nella figura il do è al basso e al soprano."
+    },
+    {
+      "id": "tenore-lacrymosa", "tipo": "scelta", "livello": 3,
+      "testo": "Nella Lacrymosa, battuta 29, l'accordo è sol, si bemolle, re e il tenore canta il si bemolle. Che nota dell'accordo canta?",
+      "opzioni": ["La terza, quella che lo rende minore", "La fondamentale", "La quinta", "Una nota fuori dall'accordo"],
+      "giusta": 0,
+      "spiegazione": "Da sol a si bemolle ci sono tre semitoni: è la terza minore, ed è lei a fare di sol-si bemolle-re un accordo minore."
+    },
+    {
+      "id": "soprano-nowell", "tipo": "scelta", "livello": 3,
+      "testo": "L'ultimo accordo di The First Nowell è do maggiore e il soprano canta il mi. Che nota dell'accordo è?",
+      "opzioni": ["La terza", "La fondamentale", "La quinta", "La sensibile"],
+      "giusta": 0,
+      "spiegazione": "In do-mi-sol il mi è la terza: la melodia finisce sulla terza, mentre basso e contralto cantano la fondamentale."
+    },
+    {
+      "id": "ascolta-tenore", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta l'accordo di do maggiore (do, mi, sol) con una voce in evidenza. Quale nota dell'accordo canta?",
+      "clip": ["coro-voce-tenore"],
+      "opzioni": ["La terza, il mi", "La fondamentale, il do", "La quinta, il sol"],
+      "giusta": 0,
+      "spiegazione": "È il tenore, che in questo accordo canta il mi, la terza."
+    }
+  ]
+}

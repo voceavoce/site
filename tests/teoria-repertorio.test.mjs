@@ -480,3 +480,66 @@ test("capitolo 13: gli andamenti delle clip hanno il nome che lo strumento di al
   }
   assert.equal(nomeAndamento(66), "Adagio", "il link «Apri il metronomo a 66» apre un Adagio");
 });
+
+// --- Capitoli 14 «Accordi e triadi» e 15 «Cadenze»: gli accordi verificati voce per voce ------------------------------
+const PC = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
+/** Classe di altezza (0-11) di una nota scritta «fa#4», «sib3». */
+const pcDi = (n) => { const m = /^(do|re|mi|fa|sol|la|si)(#|b)?\d$/.exec(n); return (PC[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12) % 12; };
+const NOMI_PC = ["do", "do#", "re", "mib", "mi", "fa", "fa#", "sol", "lab", "la", "sib", "si"];
+/** Che triade formano queste note: "sol minore", "re maggiore"... o null (stessa regola di teoria_figure.triade). */
+function triade(note) {
+  const pc = [...new Set(note.map(pcDi))];
+  if (pc.length !== 3) return null;
+  for (const r of pc) {
+    const forma = pc.map((x) => (x - r + 12) % 12).sort((a, b) => a - b).join(",");
+    const tipo = { "0,4,7": "maggiore", "0,3,7": "minore", "0,3,6": "diminuita" }[forma];
+    if (tipo) return `${NOMI_PC[r]} ${tipo}`;
+  }
+  return null;
+}
+/** Le note scritte di una battuta, voce per voce: {S: "fa4:4 mi4:2", ...} senza sillabe. */
+const satb = (slug, k) => Object.fromEntries(["S", "A", "T", "B"].map((v) => [v, senzaSillabe(scritte(slug, v, [k]))[0]]));
+/** L'ultima nota (nome) di ogni voce in una battuta. */
+const ultime = (slug, k) => Object.fromEntries(Object.entries(satb(slug, k)).map(([v, r]) => [v, r.split(" ").filter((t) => !t.startsWith("pausa")).at(-1).split(":")[0].replace(/[()]/g, "")]));
+/** Le prime note di ogni voce in una battuta. */
+const prime = (slug, k) => Object.fromEntries(Object.entries(satb(slug, k)).map(([v, r]) => [v, r.split(" ")[0].split(":")[0].replace(/[()]/g, "")]));
+/** Note MIDI che suonano nel player (note.json) all'istante della battuta k + `dopo` ms, voce per voce. */
+function suonanoNelPlayer(slug, k, dopo = 50) {
+  const sync = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute;
+  const t = sync.find((b) => b.numero === String(k)).t * 1000 + dopo;
+  const parti = JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.filter((p) => ["S", "A", "T", "B"].includes(p.voce));
+  return Object.fromEntries(parti.map((p) => [p.voce, p.note.filter((n) => n[0] <= t && n[0] + n[1] > t).map((n) => n[2]).sort((a, b) => a - b)]));
+}
+
+test("capitolo 14: The First Nowell b. 24, l'ultimo accordo do maggiore: S mi (terza), A e B do, T sol", () => {
+  const slug = "the-first-nowell-stainer";
+  const r = capitolo("accordi-e-triadi").sezioni.find((s) => s.id === "first-nowell").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 24 });
+  // le stesse note della figura first-nowell-finale (teoria_figure.FIRST_NOWELL_SATB_24)
+  assert.deepEqual(satb(slug, 24), { S: "fa4:4 mi4:2", A: "re4:4 do4:2", T: "sol3:4 sol3:2", B: "sol2:4 do3:2" });
+  assert.deepEqual(scritte(slug, "S", [24])[0].match(/«[^»]*»/g), ["«ra»", "«el.»"]);
+  const fin = ultime(slug, 24);
+  assert.equal(triade(Object.values(fin)), "do maggiore");
+  assert.deepEqual(fin, { S: "mi4", A: "do4", T: "sol3", B: "do3" });
+  assert.equal(triade(Object.values(prime(slug, 24))), null, "sol, re, fa (e sol): dominante con la settima, non una triade");
+  // e nel player: l'ultimo accordo e' do3, sol3, do4, mi4
+  const ultimo = JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.filter((p) => p.tipo === "voce");
+  assert.deepEqual(Object.fromEntries(ultimo.map((p) => [p.voce, p.note.at(-1)[2]])), { S: 64, A: 60, T: 55, B: 48 });
+});
+
+test("capitolo 14: Lacrymosa bb. 29-30 «A-men»: sol minore (T sib, terza) poi re maggiore (A fa#), il soprano tiene il re", () => {
+  const slug = "lacrymosa-from-requiem-mozart";
+  const r = capitolo("accordi-e-triadi").sezioni.find((s) => s.id === "lacrymosa").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "T", battuta: 29 });
+  assert.equal(armatura(slug), -1);
+  // le stesse note della figura lacrymosa-amen (teoria_figure.LACRYMOSA_SATB_29_30)
+  assert.deepEqual(satb(slug, 29), { S: "re5:1.", A: "sol4:1.", T: "sib3:1.", B: "sol3:1." });
+  assert.deepEqual(satb(slug, 30), { S: "re5:1.^", A: "fa#4:1.^", T: "la3:1.^", B: "re3:1.^" });
+  assert.equal(triade(Object.values(prime(slug, 29))), "sol minore");
+  assert.equal(triade(Object.values(prime(slug, 30))), "re maggiore");
+  assert.deepEqual(scritte(slug, "T", [29, 30]).map((x) => x.match(/«([^»]*)»/)[1]), ["A", "men."]);
+  // nel player: le stesse altezze
+  assert.deepEqual(suonanoNelPlayer(slug, 29), { S: [74], A: [67], T: [58], B: [55] });
+  assert.deepEqual(suonanoNelPlayer(slug, 30), { S: [74], A: [66], T: [57], B: [50] });
+  assert.match(r.testo, /prima era la quinta dell'accordo, ora è la fondamentale/);
+});

@@ -1,0 +1,505 @@
+{
+ "schema": 1,
+ "strumento": "pianoforte",
+ "clip": {
+  "do-mi-sol-in-fila": {
+   "note": [
+    [
+     0,
+     552,
+     60,
+     88
+    ],
+    [
+     600,
+     552,
+     64,
+     88
+    ],
+    [
+     1200,
+     1104,
+     67,
+     88
+    ]
+   ],
+   "durata_ms": 2650,
+   "didascalia": "Do, mi, sol: uno dopo l'altro"
+  },
+  "do-mi-sol-insieme": {
+   "note": [
+    [
+     0,
+     2208,
+     60,
+     60
+    ],
+    [
+     0,
+     2208,
+     64,
+     60
+    ],
+    [
+     0,
+     2208,
+     67,
+     60
+    ]
+   ],
+   "durata_ms": 2560,
+   "didascalia": "Do, mi, sol: insieme, un accordo"
+  },
+  "accordo-do-maggiore": {
+   "note": [
+    [
+     0,
+     2208,
+     60,
+     60
+    ],
+    [
+     0,
+     2208,
+     64,
+     60
+    ],
+    [
+     0,
+     2208,
+     67,
+     60
+    ]
+   ],
+   "durata_ms": 2560,
+   "didascalia": "Do maggiore: do, mi, sol"
+  },
+  "accordo-do-minore": {
+   "note": [
+    [
+     0,
+     2208,
+     60,
+     60
+    ],
+    [
+     0,
+     2208,
+     63,
+     60
+    ],
+    [
+     0,
+     2208,
+     67,
+     60
+    ]
+   ],
+   "durata_ms": 2560,
+   "didascalia": "Do minore: do, mi♭, sol"
+  },
+  "accordi-maggiori-do": {
+   "note": [
+    [
+     0,
+     1472,
+     60,
+     60
+    ],
+    [
+     0,
+     1472,
+     64,
+     60
+    ],
+    [
+     0,
+     1472,
+     67,
+     60
+    ],
+    [
+     1600,
+     1472,
+     65,
+     60
+    ],
+    [
+     1600,
+     1472,
+     69,
+     60
+    ],
+    [
+     1600,
+     1472,
+     72,
+     60
+    ],
+    [
+     3200,
+     1472,
+     67,
+     60
+    ],
+    [
+     3200,
+     1472,
+     71,
+     60
+    ],
+    [
+     3200,
+     1472,
+     74,
+     60
+    ],
+    [
+     4800,
+     1472,
+     60,
+     60
+    ],
+    [
+     4800,
+     1472,
+     64,
+     60
+    ],
+    [
+     4800,
+     1472,
+     67,
+     60
+    ]
+   ],
+   "durata_ms": 6620,
+   "didascalia": "Gli accordi maggiori di do maggiore: I, IV, V, poi di nuovo I"
+  },
+  "accordi-minori-do": {
+   "note": [
+    [
+     0,
+     1472,
+     62,
+     60
+    ],
+    [
+     0,
+     1472,
+     65,
+     60
+    ],
+    [
+     0,
+     1472,
+     69,
+     60
+    ],
+    [
+     1600,
+     1472,
+     64,
+     60
+    ],
+    [
+     1600,
+     1472,
+     67,
+     60
+    ],
+    [
+     1600,
+     1472,
+     71,
+     60
+    ],
+    [
+     3200,
+     1472,
+     69,
+     60
+    ],
+    [
+     3200,
+     1472,
+     72,
+     60
+    ],
+    [
+     3200,
+     1472,
+     76,
+     60
+    ]
+   ],
+   "durata_ms": 5020,
+   "didascalia": "Gli accordi minori di do maggiore: II, III, VI"
+  },
+  "coro-do-maggiore": {
+   "note": [
+    [
+     0,
+     2208,
+     48,
+     60
+    ],
+    [
+     0,
+     2208,
+     64,
+     60
+    ],
+    [
+     0,
+     2208,
+     67,
+     60
+    ],
+    [
+     0,
+     2208,
+     72,
+     60
+    ]
+   ],
+   "durata_ms": 2560,
+   "didascalia": "Do maggiore a quattro voci",
+   "strumento": "coro"
+  },
+  "coro-voce-soprano": {
+   "note": [
+    [
+     0,
+     2208,
+     48,
+     40
+    ],
+    [
+     0,
+     2208,
+     64,
+     40
+    ],
+    [
+     0,
+     2208,
+     67,
+     40
+    ],
+    [
+     0,
+     2208,
+     72,
+     100
+    ]
+   ],
+   "durata_ms": 2560,
+   "didascalia": "Lo stesso accordo, con il soprano in evidenza",
+   "strumento": "coro"
+  },
+  "coro-voce-contralto": {
+   "note": [
+    [
+     0,
+     2208,
+     48,
+     40
+    ],
+    [
+     0,
+     2208,
+     64,
+     40
+    ],
+    [
+     0,
+     2208,
+     67,
+     100
+    ],
+    [
+     0,
+     2208,
+     72,
+     40
+    ]
+   ],
+   "durata_ms": 2560,
+   "didascalia": "Lo stesso accordo, con il contralto in evidenza",
+   "strumento": "coro"
+  },
+  "coro-voce-tenore": {
+   "note": [
+    [
+     0,
+     2208,
+     48,
+     40
+    ],
+    [
+     0,
+     2208,
+     64,
+     100
+    ],
+    [
+     0,
+     2208,
+     67,
+     40
+    ],
+    [
+     0,
+     2208,
+     72,
+     40
+    ]
+   ],
+   "durata_ms": 2560,
+   "didascalia": "Lo stesso accordo, con il tenore in evidenza",
+   "strumento": "coro"
+  },
+  "coro-voce-basso": {
+   "note": [
+    [
+     0,
+     2208,
+     48,
+     100
+    ],
+    [
+     0,
+     2208,
+     64,
+     40
+    ],
+    [
+     0,
+     2208,
+     67,
+     40
+    ],
+    [
+     0,
+     2208,
+     72,
+     40
+    ]
+   ],
+   "durata_ms": 2560,
+   "didascalia": "Lo stesso accordo, con il basso in evidenza",
+   "strumento": "coro"
+  },
+  "first-nowell-finale": {
+   "note": [
+    [
+     0,
+     644,
+     43,
+     60
+    ],
+    [
+     0,
+     644,
+     55,
+     60
+    ],
+    [
+     0,
+     644,
+     62,
+     60
+    ],
+    [
+     0,
+     644,
+     65,
+     60
+    ],
+    [
+     700,
+     1288,
+     48,
+     60
+    ],
+    [
+     700,
+     1288,
+     55,
+     60
+    ],
+    [
+     700,
+     1288,
+     60,
+     60
+    ],
+    [
+     700,
+     1288,
+     64,
+     60
+    ]
+   ],
+   "durata_ms": 2340,
+   "didascalia": "The First Nowell, battuta 24: le quattro voci",
+   "strumento": "coro"
+  },
+  "lacrymosa-amen": {
+   "note": [
+    [
+     0,
+     2208,
+     55,
+     60
+    ],
+    [
+     0,
+     2208,
+     58,
+     60
+    ],
+    [
+     0,
+     2208,
+     67,
+     60
+    ],
+    [
+     0,
+     2208,
+     74,
+     60
+    ],
+    [
+     2400,
+     4416,
+     50,
+     60
+    ],
+    [
+     2400,
+     4416,
+     57,
+     60
+    ],
+    [
+     2400,
+     4416,
+     66,
+     60
+    ],
+    [
+     2400,
+     4416,
+     74,
+     60
+    ]
+   ],
+   "durata_ms": 7170,
+   "didascalia": "Lacrymosa, battute 29-30: «A-men», sol minore e re maggiore",
+   "strumento": "coro"
+  }
+ }
+}
