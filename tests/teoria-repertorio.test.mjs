@@ -254,3 +254,52 @@ test("capitolo 9: O little town of Bethlehem (Redner), contralto bb. 15-16: sol,
   assert.match(r.testo, /un tritono/);
 });
 
+test("capitolo 10: Stille Nacht, soprano bb. 3-4: due bemolli (si, mi), si bemolle maggiore; «ein-sam» su due si senza segno; il basso comincia e chiude sul si bemolle", () => {
+  const slug = "stille-nacht-gruber";
+  const r = capitolo("armatura-e-tonalita").sezioni.find((s) => s.id === "stille-nacht").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 3 });
+  assert.equal(armatura(slug), -2);
+  // le stesse note della figura stille-nacht-armatura (pipeline: teoria_figure.STILLE_NACHT_SOPRANO_3_4)
+  assert.deepEqual(scritte(slug, "S", [3, 4]), ["do5:4«Al» do5:8«les» la4:4.«schläft,»", "sib4:4«ein» sib4:8«sam» fa4:4.«wacht»"]);
+  assert.deepEqual(battuta(slug, "S", 4).filter((n) => n.nome === "si♭").map((n) => n.scritto), [null, null], "si bemolle per l'armatura, nessun segno");
+  const basso = JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.find((p) => p.voce === "B").note;
+  assert.deepEqual([basso[0][2] % 12, basso.at(-1)[2] % 12], [10, 10], "il basso comincia e chiude sul si bemolle");
+  assert.deepEqual(battuta(slug, "B", 1).map((n) => n.sillaba)[0], "Stil");
+  assert.match(r.testo, /si bemolle maggiore/);
+});
+
+test("capitolo 10: Lacrymosa (Mozart), un bemolle, re minore: basso da re (b. 3) a re (b. 30), do# scritto in tutte le voci, contralto b. 5 do#-re, accordo finale re maggiore", () => {
+  const slug = "lacrymosa-from-requiem-mozart";
+  const r = capitolo("armatura-e-tonalita").sezioni.find((s) => s.id === "lacrymosa").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "A", battuta: 5 });
+  assert.equal(armatura(slug), -1, "un bemolle: fa maggiore o re minore");
+  // le stesse note della figura lacrymosa-do-diesis (pipeline: teoria_figure.LACRYMOSA_CONTRALTO_5)
+  assert.deepEqual(scritte(slug, "A", [5]), ["la3:8«qua» pausa:8 pausa:8 do#4:8«re» pausa:8 pausa:8 re4:8«sur» pausa:8 pausa:8 mi4:8«get» pausa:8 pausa:8"]);
+  assert.deepEqual(battuta(slug, "A", 5).find((n) => n.nome === "do♯").scritto, "sharp");
+  // il basso: prima nota re alla b. 3 («La-»), ultima re alla b. 30 («-men.»)
+  assert.deepEqual(battuta(slug, "B", 1), []);
+  assert.deepEqual(battuta(slug, "B", 3).map((n) => [`${n.nome}${n.ottava}`, n.sillaba])[0], ["re3", "La"]);
+  assert.deepEqual(battuta(slug, "B", 30).map((n) => [`${n.nome}${n.ottava}`, n.sillaba]), [["re3", "men."]]);
+  // il do# torna in tutte e quattro le voci (dall'audio del player: MIDI % 12 == 1)
+  const parti = JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.filter((p) => p.tipo === "voce");
+  for (const p of parti) assert.ok(p.note.some((n) => n[2] % 12 === 1), `${p.voce}: do#`);
+  // accordo finale: re-fa#-la (re maggiore, terza piccarda), il fa# nel contralto
+  const ultime = Object.fromEntries(parti.map((p) => [p.voce, p.note.at(-1)[2] % 12]));
+  assert.deepEqual(ultime, { S: 2, A: 6, T: 9, B: 2 });
+  assert.deepEqual(battuta(slug, "A", 30).map((n) => [n.nome, n.scritto]), [["fa♯", "sharp"]]);
+  assert.match(r.testo, /terza piccarda/);
+});
+
+test("capitolo 10: l'Ave verum (Mozart) del capitolo 8: due diesis (fa, do), re maggiore, il basso chiude sul re", () => {
+  const slug = "ave-verum-corpus-mozart";
+  const c = capitolo("armatura-e-tonalita").sezioni.find((s) => s.id === "tonica");
+  assert.equal(armatura(slug), 2);
+  const basso = JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.find((p) => p.voce === "B").note;
+  assert.equal(basso.at(-1)[2] % 12, 2, "re");
+  assert.equal(battuta(slug, "T", 32).find((n) => n.nome === "do♯").scritto, null, "il do# del tenore alla b. 32 viene dall'armatura");
+  assert.ok(c.paragrafi.some((p) => /Ave verum/.test(p) && /re maggiore/.test(p)));
+  // il capitolo 8 lo dice allo stesso modo e rimanda al 10
+  const d = capitolo("intervalli").sezioni.find((s) => s.id === "difficili");
+  assert.match(d.repertorio.testo, /re maggiore, la cui armatura ha due diesis \(fa e do\)/);
+  assert.equal(d.link?.href, "/teoria/armatura-e-tonalita/");
+});

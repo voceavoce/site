@@ -1,0 +1,270 @@
+{
+  "id": "armatura-e-tonalita",
+  "ordine": 10,
+  "prerequisiti": ["scala-maggiore"],
+  "lingua": "it",
+  "titolo": "Armatura e tonalità",
+  "sintesi": "Le alterazioni scritte all'inizio del rigo: come si leggono, in che ordine vengono e come dicono qual è la tonica, maggiore o minore.",
+  "descrizione": "Che cos'è l'armatura, l'ordine dei diesis e dei bemolli, come trovare la tonica di un brano e che cos'è la relativa minore: capitolo di teoria musicale per coristi, con ascolti al pianoforte, figure sul rigo, esempi da Stille Nacht e dalla Lacrymosa di Mozart e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "leggere l'armatura e sapere a quali note si applica;",
+    "ricordare l'ordine dei diesis e dei bemolli;",
+    "trovare la tonica maggiore partendo dall'armatura;",
+    "sapere che ogni armatura vale anche per una tonalità minore, la relativa, e come distinguerle."
+  ],
+  "sezioni": [
+    {
+      "id": "suono",
+      "titolo": "Prima il suono: la scala da re",
+      "paragrafi": [
+        "Nel capitolo sulla scala maggiore hai visto la sua forma: tono, tono, semitono, tono, tono, tono, semitono. Partendo dal do bastano i tasti bianchi.",
+        "Se parti dal re e usi ancora solo i tasti bianchi, la forma cambia e la scala non suona più maggiore. Per ritrovarla servono due tasti neri: il fa diesis e il do diesis. Ascolta le due versioni."
+      ],
+      "clip": [
+        { "id": "scala-do-su", "didascalia": "Scala di do maggiore: solo tasti bianchi." },
+        { "id": "scala-re-senza-diesis", "didascalia": "Da re a re sui tasti bianchi: non suona maggiore." },
+        { "id": "scala-re-su", "didascalia": "Da re a re con il fa diesis e il do diesis: re maggiore." }
+      ]
+    },
+    {
+      "id": "senza-armatura",
+      "titolo": "I diesis accanto alle note",
+      "paragrafi": [
+        "Per scrivere la scala di re maggiore si può mettere il diesis accanto a ogni fa e a ogni do, come nella figura. In un brano intero, però, vorrebbe dire scriverlo decine di volte."
+      ],
+      "figura": {
+        "id": "scala-re-alterazioni",
+        "alt": "Rigo in chiave di violino senza alterazioni in chiave, con l'indicazione 4/4 e due battute di quattro note nere che salgono per gradi dal re sotto il rigo al re sulla quarta riga. La terza nota di ogni battuta è rossa e ha un diesis accanto.",
+        "didascalia": "Scala di re maggiore con i diesis scritti accanto al fa e al do."
+      }
+    },
+    {
+      "id": "armatura",
+      "titolo": "L'armatura",
+      "paragrafi": [
+        "Per questo le alterazioni che servono sempre si scrivono una volta sola, all'inizio del rigo, subito dopo la chiave: è l'armatura, detta anche «alterazioni in chiave». Si ripete all'inizio di ogni rigo.",
+        "L'armatura vale per tutto il brano, finché non ne compare un'altra, e per quella nota in ogni ottava: due diesis sul fa e sul do vogliono dire che ogni fa e ogni do, acuto o grave, si canta diesis. Un'alterazione scritta accanto a una nota, invece, vale solo fino alla fine della battuta.",
+        "Nella figura la stessa scala con l'armatura: le note rosse sono ancora fa diesis e do diesis, anche se accanto non hanno più il segno."
+      ],
+      "figura": {
+        "id": "scala-re-armatura",
+        "alt": "Lo stesso rigo in chiave di violino, ma con due diesis subito dopo la chiave, sulla quinta riga e nel terzo spazio, e poi l'indicazione 4/4: le stesse otto note che salgono da re a re, la terza di ogni battuta rossa e senza segni accanto.",
+        "didascalia": "La stessa scala con due diesis in chiave: il fa e il do sono diesis senza scriverlo ogni volta."
+      }
+    },
+    {
+      "id": "ordine-diesis",
+      "titolo": "L'ordine dei diesis",
+      "paragrafi": [
+        "I diesis in chiave non sono messi a caso: arrivano sempre nello stesso ordine, fa, do, sol, re, la, mi, si. Un diesis solo è sempre il fa; due sono fa e do; tre sono fa, do e sol. Non si salta mai nessuno.",
+        "Per ricordarlo basta una frase qualunque con quelle iniziali, oppure la regola: ogni diesis sta una quinta sopra il precedente (fa, do, sol...).",
+        "La figura mostra le prime quattro armature con diesis, ognuna con la sua tonica maggiore: sol, re, la, mi."
+      ],
+      "figura": {
+        "id": "armature-diesis",
+        "alt": "Rigo in chiave di violino con quattro battute, una nota bianca senza gambo per battuta. All'inizio di ogni battuta l'armatura cresce di un diesis: uno, poi due, tre e quattro diesis, aggiunti sempre a destra degli altri.",
+        "didascalia": "Uno, due, tre, quattro diesis: sol maggiore, re maggiore, la maggiore, mi maggiore."
+      }
+    },
+    {
+      "id": "ordine-bemolli",
+      "titolo": "L'ordine dei bemolli",
+      "paragrafi": [
+        "I bemolli seguono l'ordine contrario: si, mi, la, re, sol, do, fa. Un bemolle solo è sempre il si; due sono si e mi; tre sono si, mi e la.",
+        "Ecco le prime quattro armature con bemolli e le loro toniche maggiori: fa, si bemolle, mi bemolle, la bemolle."
+      ],
+      "figura": {
+        "id": "armature-bemolli",
+        "alt": "Rigo in chiave di violino con quattro battute, una nota bianca senza gambo per battuta. All'inizio di ogni battuta l'armatura cresce di un bemolle: uno, poi due, tre e quattro bemolli, aggiunti sempre a destra degli altri.",
+        "didascalia": "Uno, due, tre, quattro bemolli: fa maggiore, si bemolle maggiore, mi bemolle maggiore, la bemolle maggiore."
+      }
+    },
+    {
+      "id": "tonica",
+      "titolo": "Trovare la tonica",
+      "paragrafi": [
+        "L'armatura dice in quale tonalità maggiore è scritto il brano, cioè qual è la sua tonica, la nota «casa». Due regole bastano.",
+        "Con i diesis: prendi l'ultimo diesis a destra e sali di un semitono. Un diesis, fa diesis: la tonica è sol. Due diesis, l'ultimo è do diesis: la tonica è re.",
+        "Con i bemolli: la tonica è il penultimo bemolle. Due bemolli, si e mi: si bemolle maggiore. Tre bemolli, si, mi e la: mi bemolle maggiore. Con un bemolle solo non c'è un penultimo: la tonica è fa, e va ricordata. Senza alterazioni in chiave, la tonica maggiore è do.",
+        "È la regola che hai già usato nel capitolo sugli intervalli: l'Ave verum di Mozart ha due diesis, fa e do, quindi è in re maggiore, e il do del tenore alla battuta 32 è diesis per l'armatura."
+      ],
+      "link": { "testo": "Rivedi l'esempio dell'Ave verum nel capitolo 8", "href": "/teoria/intervalli/" }
+    },
+    {
+      "id": "stille-nacht",
+      "titolo": "L'armatura in Stille Nacht",
+      "paragrafi": [
+        "Stille Nacht di Gruber ha due bemolli in chiave. Nella figura, su «einsam», il si non ha nessun segno accanto: è si bemolle per l'armatura."
+      ],
+      "figura": {
+        "id": "stille-nacht-armatura",
+        "alt": "Rigo in chiave di violino con due bemolli in chiave e l'indicazione 6/8, due battute. Nella prima una nota nera nel terzo spazio, una nota con la codetta alla stessa altezza e una nota nera col punto. Nella seconda due note rosse sulla terza riga, una nera e una con la codetta, senza segni accanto, poi una nota nera col punto.",
+        "didascalia": "Stille Nacht, soprano, battute 3-4: «Al-les schläft, ein-sam wacht»."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio Stille Nacht ha due bemolli in chiave, si e mi: il penultimo è il si bemolle, quindi il brano è in si bemolle maggiore. Il basso infatti comincia su un si bemolle, «Stil-», e chiude sul si bemolle. Alla battuta 4 il soprano canta «ein-sam» su due si: nessun segno accanto alle note, sono si bemolle per l'armatura.",
+        "brano": "stille-nacht-gruber",
+        "voce": "S",
+        "battuta": 3
+      }
+    },
+    {
+      "id": "relativa",
+      "titolo": "Maggiore e relativa minore",
+      "paragrafi": [
+        "Ogni armatura vale per due tonalità: una maggiore e una minore, che usano le stesse note. La minore si chiama «relativa» della maggiore. La sua tonica sta una terza minore sotto quella maggiore: con un bemolle, fa maggiore e re minore; senza alterazioni, do maggiore e la minore; con un diesis, sol maggiore e mi minore; con due diesis, re maggiore e si minore.",
+        "Ascolta le due scale con lo stesso si bemolle: da fa suona maggiore, da re suona minore, più scura. Cambia solo la nota da cui si parte."
+      ],
+      "figura": {
+        "id": "relativa-fa-re",
+        "alt": "Rigo in chiave di violino con un bemolle in chiave e l'indicazione 4/4, quattro battute di note nere. Nelle prime due una scala che sale da fa a fa, nelle altre due una scala che sale da re a re; la prima e l'ultima nota di ogni scala sono rosse.",
+        "didascalia": "Con un bemolle in chiave: la scala di fa maggiore, poi quella di re minore."
+      },
+      "clip": [
+        { "id": "scala-fa-su", "didascalia": "Scala di fa maggiore.", "nomi": ["Fa4", "Sol4", "La4", "Si♭4", "Do5", "Re5", "Mi5", "Fa5"] },
+        { "id": "scala-re-minore", "didascalia": "Scala di re minore, con le stesse note.", "nomi": ["Re4", "Mi4", "Fa4", "Sol4", "La4", "Si♭4", "Do5", "Re5"] }
+      ]
+    },
+    {
+      "id": "minore",
+      "titolo": "Il minore ha più forme",
+      "paragrafi": [
+        "La scala di re minore che hai appena sentito usa solo le note dell'armatura: si chiama minore naturale. Il minore però ha più forme (si parla anche di minore armonico e melodico), che qui non serve approfondire.",
+        "Una cosa sola conviene sapere subito: nei brani in minore il settimo grado viene spesso alzato di un semitono, con un'alterazione scritta accanto alla nota. In re minore il do diventa do diesis, a un semitono dal re, e spinge verso di lui. Ascolta la differenza."
+      ],
+      "clip": [
+        { "id": "do-re-tono", "didascalia": "Do e re: un tono." },
+        { "id": "dodiesis-re-semitono", "didascalia": "Do diesis e re: un semitono, il do diesis spinge verso il re." }
+      ]
+    },
+    {
+      "id": "lacrymosa",
+      "titolo": "Maggiore o minore?",
+      "paragrafi": [
+        "Davanti a un'armatura, come capire se il brano è nella tonalità maggiore o nella relativa minore? Due indizi: la nota su cui chiude il basso, che di solito è la tonica, e le alterazioni che tornano spesso, come il settimo grado alzato del minore.",
+        "La Lacrymosa del Requiem di Mozart ha un bemolle in chiave: fa maggiore o re minore. Nella figura il contralto canta «quare surget» su la, do diesis, re e mi."
+      ],
+      "figura": {
+        "id": "lacrymosa-do-diesis",
+        "alt": "Rigo in chiave di violino con un bemolle in chiave e l'indicazione 12/8, una battuta: quattro note con la codetta che salgono, ognuna seguita da due pause di croma; la seconda nota è rossa e ha un diesis accanto.",
+        "didascalia": "Lacrymosa, contralto, battuta 5: «qua-re sur-get», con il do diesis scritto accanto alla nota."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio il basso entra alla battuta 3 su un re e chiude sul re, alla battuta 30; il do diesis, scritto accanto alle note perché l'armatura non ce l'ha, torna in tutte e quattro le voci. Alla battuta 5 il contralto canta «-re» su do diesis e «sur-» sul re, un semitono sopra: il brano è in re minore. L'ultimo accordo, sull'«Amen», ha però il fa diesis nel contralto ed è re maggiore: chiudere in maggiore un brano minore è un'abitudine antica, chiamata «terza piccarda».",
+        "brano": "lacrymosa-from-requiem-mozart",
+        "voce": "A",
+        "battuta": 5
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Sulla tastiera di allenamento suona la scala maggiore partendo da sol, da re e da fa: ogni volta cerca quali tasti neri servono per tenere la forma tono, tono, semitono, tono, tono, tono, semitono. Sono proprio le alterazioni dell'armatura.",
+        "Prendi i brani che stai studiando e guarda l'inizio del rigo: conta i diesis o i bemolli, trova la tonica maggiore con le due regole, poi guarda l'ultima nota del basso. Se è la tonica maggiore, il brano è maggiore; se è una terza minore sotto, è probabilmente la relativa minore.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "dove-armatura", "tipo": "scelta", "livello": 1,
+      "testo": "Dove si scrive l'armatura?",
+      "opzioni": ["All'inizio di ogni rigo, subito dopo la chiave", "Solo alla prima battuta del brano", "Accanto a ogni nota alterata", "Alla fine del brano"],
+      "giusta": 0,
+      "spiegazione": "Subito dopo la chiave, e si ripete all'inizio di ogni rigo."
+    },
+    {
+      "id": "quanto-vale", "tipo": "scelta", "livello": 1,
+      "testo": "Con un fa diesis in chiave, un fa scritto un'ottava sopra senza segni è…",
+      "opzioni": ["fa diesis: l'armatura vale in ogni ottava", "fa naturale: l'armatura vale solo per un'ottava", "fa bemolle", "dipende dalla battuta"],
+      "giusta": 0,
+      "spiegazione": "L'armatura vale per quella nota in tutte le ottave e per tutto il brano, finché non cambia."
+    },
+    {
+      "id": "un-diesis", "tipo": "scelta", "livello": 1,
+      "testo": "Un'armatura con un diesis solo: quale nota è diesis?",
+      "opzioni": ["Il fa", "Il do", "Il sol", "Il si"],
+      "giusta": 0,
+      "spiegazione": "L'ordine dei diesis comincia dal fa: fa, do, sol, re, la, mi, si."
+    },
+    {
+      "id": "ascolta-re-maggiore", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta le due scale da re, A e poi B. Quale suona maggiore?",
+      "clip": ["scala-re-senza-diesis", "scala-re-su"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B, con il fa diesis e il do diesis: sono le due alterazioni dell'armatura di re maggiore."
+    },
+    {
+      "id": "ordine-bemolli", "tipo": "scelta", "livello": 2,
+      "testo": "Qual è l'ordine dei bemolli in chiave?",
+      "opzioni": ["Si, mi, la, re, sol, do, fa", "Fa, do, sol, re, la, mi, si", "Do, re, mi, fa, sol, la, si", "Si, la, sol, fa, mi, re, do"],
+      "giusta": 0,
+      "spiegazione": "I bemolli seguono l'ordine contrario dei diesis: si, mi, la, re, sol, do, fa."
+    },
+    {
+      "id": "tonica-due-diesis", "tipo": "scelta", "livello": 2,
+      "testo": "Due diesis in chiave: qual è la tonica maggiore?",
+      "opzioni": ["Re", "Do", "Sol", "La"],
+      "giusta": 0,
+      "spiegazione": "L'ultimo diesis è il do diesis; un semitono sopra c'è il re: re maggiore."
+    },
+    {
+      "id": "tonica-tre-bemolli", "tipo": "scelta", "livello": 2,
+      "testo": "Tre bemolli in chiave (si, mi, la): qual è la tonica maggiore?",
+      "opzioni": ["Mi bemolle", "La bemolle", "Si bemolle", "Fa"],
+      "giusta": 0,
+      "spiegazione": "La tonica è il penultimo bemolle: il mi bemolle."
+    },
+    {
+      "id": "tonica-un-bemolle", "tipo": "scelta", "livello": 2,
+      "testo": "E con un bemolle solo?",
+      "opzioni": ["Fa maggiore", "Si bemolle maggiore", "Do maggiore", "Mi bemolle maggiore"],
+      "giusta": 0,
+      "spiegazione": "Con un bemolle non c'è un penultimo: la tonica maggiore è fa, e va ricordata."
+    },
+    {
+      "id": "relativa-fa", "tipo": "scelta", "livello": 2,
+      "testo": "Qual è la relativa minore di fa maggiore?",
+      "opzioni": ["Re minore", "Fa minore", "La minore", "Do minore"],
+      "giusta": 0,
+      "spiegazione": "La relativa minore sta una terza minore sotto: da fa si scende a re. Stessa armatura, un bemolle."
+    },
+    {
+      "id": "ascolta-minore", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta le due scale, A e poi B: hanno le stesse note. Quale è minore?",
+      "clip": ["scala-fa-su", "scala-re-minore"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B, da re a re: re minore. La A parte dal fa: fa maggiore. Stesse note, tonica diversa."
+    },
+    {
+      "id": "stille-nacht", "tipo": "scelta", "livello": 3,
+      "testo": "Stille Nacht ha due bemolli in chiave e il basso chiude sul si bemolle. In che tonalità è?",
+      "opzioni": ["Si bemolle maggiore", "Mi bemolle maggiore", "Sol minore", "Fa maggiore"],
+      "giusta": 0,
+      "spiegazione": "Due bemolli, si e mi: il penultimo è il si bemolle. Il basso conferma: chiude sulla tonica."
+    },
+    {
+      "id": "lacrymosa", "tipo": "scelta", "livello": 3,
+      "testo": "La Lacrymosa di Mozart ha un bemolle in chiave, il basso chiude sul re e il do diesis torna spesso. In che tonalità è?",
+      "opzioni": ["Re minore", "Fa maggiore", "Re maggiore", "Si bemolle maggiore"],
+      "giusta": 0,
+      "spiegazione": "Un bemolle vale per fa maggiore e per re minore; il re al basso e il do diesis, settimo grado alzato, dicono re minore."
+    },
+    {
+      "id": "semitono-spinge", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta A e poi B: in quale la prima nota è più vicina al re e «spinge» verso di lui?",
+      "clip": ["do-re-tono", "dodiesis-re-semitono"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B: do diesis e re sono a un semitono. Nella A, do e re sono a un tono."
+    }
+  ]
+}

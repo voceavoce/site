@@ -117,7 +117,8 @@
         "brano": "ave-verum-corpus-mozart",
         "voce": "T",
         "battuta": 32
-      }
+      },
+      "link": { "testo": "Da dove vengono i diesis in chiave: Armatura e tonalità", "href": "/teoria/armatura-e-tonalita/" }
     },
     {
       "id": "allenarsi",
