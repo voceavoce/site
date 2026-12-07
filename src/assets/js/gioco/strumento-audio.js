@@ -5,7 +5,7 @@ import { caricaCatalogo, Campioni } from "../study/strumenti.js";
 import { eAccento } from "./strumento-lib.js";
 
 const LEVEL = 1.5;        // come il Synth del player: i campioni sono equalizzati a RMS 0,07
-const MASTER = 0.5;       // margine per gli accordi (piu' tasti insieme)
+const MASTER = 1.0;       // il catalogo abbassa il pianoforte (guadagno 0,5): qui si recupera, cosi' la tastiera suona come prima e l'organo ne uguaglia il livello; il compressore tiene gli accordi
 const FADE_IN = 0.004;
 const REL_PIANO = 0.3;    // il «smorzatore» quando si lascia il tasto
 const REL_TENUTO = 0.09;
