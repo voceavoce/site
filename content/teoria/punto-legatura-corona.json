@@ -1,0 +1,254 @@
+{
+  "id": "punto-legatura-corona",
+  "ordine": 5,
+  "prerequisiti": ["figure-e-pause"],
+  "lingua": "it",
+  "titolo": "Punto, legatura, corona",
+  "sintesi": "Come si allunga una nota: il punto di valore, la legatura di valore e quella di portamento, e la corona che ferma il tempo.",
+  "descrizione": "Il punto di valore, la legatura di valore e quella di portamento, la corona e che cosa fa il coro quando la incontra: capitolo di teoria musicale per coristi, con ascolti al pianoforte, figure sul rigo, esempi da Handel, Mozart e Bruckner e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "calcolare la durata di una nota col punto;",
+    "distinguere la legatura di valore da quella di portamento;",
+    "sapere che cosa fare, in coro, quando arriva una corona;",
+    "riconoscere questi tre segni nella propria parte."
+  ],
+  "sezioni": [
+    {
+      "id": "punto",
+      "titolo": "Il punto di valore",
+      "paragrafi": [
+        "Un punto scritto subito dopo una nota la allunga della metà del suo valore. Una minima vale due battiti: con il punto ne vale tre. Una semiminima vale un battito: con il punto, uno e mezzo.",
+        "Ascolta le due clip. Nella prima la minima col punto riempie tre battiti e lascia il quarto a una semiminima. Nella seconda il ritmo è lungo-corto: semiminima col punto e croma, cioè un battito e mezzo più mezzo, due volte.",
+        "Il punto vale anche per le pause: una pausa col punto dura una volta e mezza."
+      ],
+      "figura": {
+        "id": "punto",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima una nota bianca con il gambo e un punto accanto, poi una nota nera; nella seconda due volte una nota nera con il punto seguita da una nota nera con una codetta.",
+        "didascalia": "Minima col punto (3) e semiminima (1); due volte semiminima col punto (1 e mezzo) e croma (mezzo)."
+      },
+      "clip": [
+        { "id": "punto-minima", "didascalia": "Minima col punto, tre battiti, poi una semiminima.", "tastiera": false },
+        { "id": "punto-semiminima", "didascalia": "Semiminima col punto e croma, due volte: lungo, corto.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "punto-hallelujah",
+      "titolo": "Il punto nell'Hallelujah",
+      "paragrafi": [
+        "Il punto è dappertutto. L'Hallelujah di Handel, che hai già incontrato nel capitolo sulle figure, comincia proprio così: «Hal-» dura una semiminima col punto, poi «le-lu-jah» va su tre crome."
+      ],
+      "figura": {
+        "id": "hallelujah-punto",
+        "alt": "Rigo in chiave di violino con due diesis in chiave e l'indicazione 4/4, una battuta: una nota nera con il punto, tre note nere con una codetta e un segno a saetta.",
+        "didascalia": "Hallelujah, soprano, battuta 4: «Hal-le-lu-jah,»."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio il soprano entra alla battuta 4 con «Hal-» su una semiminima col punto, un battito e mezzo; poi «le-lu-jah» su tre crome e una pausa di semiminima. Il conto torna: 1 e mezzo, più tre mezzi, più 1, fa 4.",
+        "brano": "hallelujah-handel",
+        "voce": "S",
+        "battuta": 4
+      }
+    },
+    {
+      "id": "legatura-valore",
+      "titolo": "La legatura di valore",
+      "paragrafi": [
+        "Una linea curva che unisce due note della stessa altezza è una legatura di valore: le due note diventano un suono solo, lungo quanto la somma. La seconda nota non si canta di nuovo: si tiene.",
+        "Serve soprattutto per far durare una nota oltre la stanghetta, dove una figura sola non basterebbe. Nella figura il la dura due battiti nella prima battuta e uno nella seconda: tre in tutto.",
+        "Ascolta la differenza: con la legatura il la si sente una volta sola, senza legatura si ribatte."
+      ],
+      "figura": {
+        "id": "legatura-valore",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima due note nere e una nota bianca; una linea curva unisce la nota bianca alla prima nota della seconda battuta, che sta alla stessa altezza; seguono una nota nera e una bianca.",
+        "didascalia": "Il la della prima battuta è legato al la della seconda: un solo suono di tre battiti."
+      },
+      "clip": [
+        { "id": "legatura-valore", "didascalia": "Con la legatura: il la suona una volta sola.", "tastiera": false },
+        { "id": "senza-legatura", "didascalia": "Senza la legatura: il la si ribatte.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "legatura-portamento",
+      "titolo": "La legatura di portamento",
+      "paragrafi": [
+        "Una linea curva sopra o sotto note di altezza diversa è un'altra cosa: una legatura di portamento. Le note si cantano tutte, ma legate, senza staccare il suono tra l'una e l'altra.",
+        "Nelle parti del coro la trovi soprattutto quando una sillaba si canta su più note: la legatura mostra quali note vanno sulla stessa sillaba.",
+        "Per distinguerle basta guardare le altezze: stessa nota, legatura di valore, e si tiene; note diverse, legatura di portamento, e si lega."
+      ],
+      "figura": {
+        "id": "legatura-portamento",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima quattro note nere che salgono, unite da una lunga linea curva; nella seconda una nota bianca senza gambo.",
+        "didascalia": "Quattro note diverse sotto una legatura di portamento: si cantano legate."
+      },
+      "clip": [
+        { "id": "legatura-portamento", "didascalia": "Quattro note diverse, legate una all'altra.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "ave-verum",
+      "titolo": "Le due legature in Mozart",
+      "paragrafi": [
+        "Nell'Ave verum corpus di Mozart, sulla parola «cruce», il soprano trova le due legature una dopo l'altra. Guarda la figura: prima una legatura di valore tra due re, poi una di portamento dal re al do diesis."
+      ],
+      "figura": {
+        "id": "ave-verum-cruce",
+        "alt": "Rigo in chiave di violino con due diesis in chiave e l'indicazione 4/4, due battute. Nella prima una nota bianca senza gambo, unita da una linea curva alla prima nota della seconda battuta, alla stessa altezza; da questa parte una seconda linea curva verso la nota seguente, un gradino più in basso; poi altre due note nere.",
+        "didascalia": "Ave verum corpus, soprano, battute 15-16: «cru-» sul re legato e sul do diesis, poi «-ce», «pro»."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 15 il soprano attacca «cru-» su un re semibreve, legato al re della battuta 16: un suono solo di cinque battiti. Poi, sempre su «cru-», scende al do diesis sotto una legatura di portamento, e solo dopo arriva «-ce». Sul secondo re non si ripete niente: si tiene.",
+        "brano": "ave-verum-corpus-mozart",
+        "voce": "S",
+        "battuta": 15
+      }
+    },
+    {
+      "id": "corona",
+      "titolo": "La corona",
+      "paragrafi": [
+        "La corona è un piccolo semicerchio con un punto al centro, scritto sopra una nota. Dice: qui il tempo si ferma. La nota dura più di quanto è scritto, e quanto di più lo decide il direttore: non c'è un numero di battiti da contare.",
+        "Per il coro la regola è una sola: sulla corona si guarda il direttore. Si tiene il suono finché la sua mano lo tiene, si chiude tutti insieme al suo gesto di chiusura e si riparte insieme al gesto successivo, spesso dopo un respiro.",
+        "Nella clip la nota con la corona dura il doppio, e intanto la nota grave si ferma: il battito aspetta. In un brano vero il doppio non è una regola."
+      ],
+      "figura": {
+        "id": "corona",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima quattro note nere che salgono; nella seconda una nota bianca con sopra un semicerchio con un punto, poi un'altra nota bianca.",
+        "didascalia": "La corona sulla minima: il re si tiene più a lungo, il tempo aspetta."
+      },
+      "clip": [
+        { "id": "con-corona", "didascalia": "Con la corona: il re si ferma, il battito aspetta.", "tastiera": false },
+        { "id": "senza-corona", "didascalia": "Senza la corona: il battito non si ferma.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "corona-pausa",
+      "titolo": "Una corona sul silenzio",
+      "paragrafi": [
+        "La corona si trova anche su una pausa: allora è il silenzio ad allungarsi. Il coro resta immobile e zitto, con gli occhi sul direttore, finché lui non fa ripartire."
+      ],
+      "figura": {
+        "id": "locus-iste-corona",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4, due battute. Nella prima una nota nera con il punto, una nota con una codetta e una nota bianca; nella seconda due note nere e un rettangolino appoggiato su una riga, con sopra un semicerchio con un punto.",
+        "didascalia": "Locus iste, soprano, battute 28-29: «-si-bi-lis est.», poi la pausa con la corona."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nel Locus iste di Bruckner, alla battuta 29, dopo «irreprehensibilis est» tutte e quattro le voci hanno una pausa di minima con la corona. Nella nostra edizione di studio quel silenzio dura il doppio di quanto è scritto; poi il coro riparte insieme con «Locus iste», come all'inizio.",
+        "brano": "locus-iste-bruckner",
+        "voce": "S",
+        "battuta": 29
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Accendi il metronomo della tastiera di allenamento in 4 e canta su una nota sola il ritmo lungo-corto, semiminima col punto e croma. Conta le crome ad alta voce, «uno e due e»: la semiminima col punto dura «uno e due», la croma è l'ultimo «e».",
+        "Nella tua parte cerca le linee curve e guarda le altezze: se la nota è la stessa, tieni il suono e conta i battiti delle due note insieme; se le note sono diverse, legale sulla stessa sillaba.",
+        "Per la corona serve un direttore, anche improvvisato: a turno, uno tiene la mano ferma sulla corona e decide quando chiudere, gli altri cantano e guardano solo lui.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera con il metronomo", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "minima-col-punto", "tipo": "scelta", "livello": 1,
+      "testo": "Quanti battiti vale una minima col punto in 4/4?",
+      "opzioni": ["Due", "Due e mezzo", "Tre", "Quattro"],
+      "giusta": 2, "fisse": true,
+      "spiegazione": "Tre: il punto aggiunge la metà del valore, 2 + 1."
+    },
+    {
+      "id": "legatura-stessa-nota", "tipo": "scelta", "livello": 1,
+      "testo": "Due note della stessa altezza unite da una linea curva: come si cantano?",
+      "opzioni": ["Un solo suono, lungo quanto le due insieme", "Due suoni, ripetendo la sillaba", "Solo la prima: sulla seconda si tace", "La seconda più forte"],
+      "giusta": 0,
+      "spiegazione": "È una legatura di valore: le due durate si sommano in un solo suono."
+    },
+    {
+      "id": "corona-quanto", "tipo": "scelta", "livello": 1,
+      "testo": "Quanto dura una nota con la corona?",
+      "opzioni": ["Più del normale: lo decide il direttore", "Sempre il doppio", "Esattamente un battito in più", "Meno del normale"],
+      "giusta": 0,
+      "spiegazione": "Più del normale, quanto lo decide il direttore: non c'è un numero fisso di battiti."
+    },
+    {
+      "id": "ascolto-legatura", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: il la, la terza nota, si sente una volta sola o due?",
+      "clip": ["legatura-valore"],
+      "opzioni": ["Una volta sola", "Due volte"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Una volta sola: è legato al la seguente con una legatura di valore, e il suono si tiene."
+    },
+    {
+      "id": "semiminima-col-punto", "tipo": "scelta", "livello": 2,
+      "testo": "Quanto vale una semiminima col punto in 4/4?",
+      "opzioni": ["Un battito e mezzo", "Due battiti", "Un battito", "Tre battiti"],
+      "giusta": 0,
+      "spiegazione": "Un battito e mezzo: 1 più la metà di 1."
+    },
+    {
+      "id": "legatura-note-diverse", "tipo": "scelta", "livello": 2,
+      "testo": "Una linea curva sopra note di altezza diversa è…",
+      "opzioni": ["una legatura di portamento: si cantano legate", "una legatura di valore: si tiene la prima", "una corona", "un segno di respiro"],
+      "giusta": 0,
+      "spiegazione": "Una legatura di portamento: le note si cantano tutte, senza staccarle; spesso sono sulla stessa sillaba."
+    },
+    {
+      "id": "ascolto-senza-legatura", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta: in questa clip il la si ribatte?",
+      "clip": ["senza-legatura"],
+      "opzioni": ["Sì, si sente due volte", "No, si sente una volta sola"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Sì: senza la legatura di valore sono due note, e la seconda si canta di nuovo."
+    },
+    {
+      "id": "corona-chi-guarda", "tipo": "scelta", "livello": 2,
+      "testo": "Arriva una corona: che cosa fa il coro?",
+      "opzioni": ["Guarda il direttore e chiude quando lui chiude", "Conta due battiti e chiude", "Chiude quando finisce il fiato", "Ognuno chiude quando vuole"],
+      "giusta": 0,
+      "spiegazione": "Si guarda il direttore: si tiene il suono finché la sua mano lo tiene e si chiude tutti insieme."
+    },
+    {
+      "id": "punto-pausa", "tipo": "scelta", "livello": 2,
+      "testo": "Una pausa di minima col punto, in 4/4: quanto dura il silenzio?",
+      "opzioni": ["Tre battiti", "Due battiti", "Due battiti e mezzo", "Un battito"],
+      "giusta": 0,
+      "spiegazione": "Tre battiti: il punto allunga della metà anche le pause."
+    },
+    {
+      "id": "croma-col-punto", "tipo": "scelta", "livello": 3,
+      "testo": "Quanto vale una croma col punto, contata in semicrome?",
+      "opzioni": ["Tre semicrome", "Due semicrome", "Quattro semicrome", "Una semicroma e mezza"],
+      "giusta": 0,
+      "spiegazione": "Tre semicrome: la croma ne vale due, il punto ne aggiunge una."
+    },
+    {
+      "id": "perche-legatura", "tipo": "scelta", "livello": 3,
+      "testo": "Perché si usa una legatura di valore attraverso la stanghetta?",
+      "opzioni": ["Per far durare una nota oltre la fine della battuta", "Per cantare più forte", "Per cambiare sillaba", "Per prendere fiato"],
+      "giusta": 0,
+      "spiegazione": "Una figura non può scavalcare la stanghetta: per prolungare la nota se ne scrive un'altra nella battuta dopo e le si lega."
+    },
+    {
+      "id": "corona-su-pausa", "tipo": "scelta", "livello": 3,
+      "testo": "Nel Locus iste di Bruckner la corona della battuta 29 sta su una pausa. Che cosa si allunga?",
+      "opzioni": ["Il silenzio", "L'ultima nota prima della pausa", "La prima nota dopo la pausa", "Niente: su una pausa non conta"],
+      "giusta": 0,
+      "spiegazione": "Il silenzio: il coro resta fermo e zitto finché il direttore non fa ripartire."
+    },
+    {
+      "id": "ascolto-punto", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta: il ritmo è lungo-corto, o fatto di note tutte uguali?",
+      "clip": ["punto-semiminima"],
+      "opzioni": ["Lungo-corto", "Note tutte uguali"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Lungo-corto: semiminima col punto e croma, due volte."
+    }
+  ]
+}

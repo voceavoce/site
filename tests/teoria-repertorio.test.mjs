@@ -175,3 +175,45 @@ test("capitolo 4: Hallelujah (Handel), soprano bb. 19-20: tre pause (minima, sem
   assert.deepEqual(n.map((x) => Math.round((x[1] / q) * 4)), [1, 1, 2, 2, 1, 1, 2, 2, 1, 1], "semicrome (1/4) e crome (2/4) in quarti di battito");
   assert.ok(n.every((x) => x[2] === 74), "tutto sul re5");
 });
+
+test("capitolo 5: Hallelujah, soprano b. 4: «Hal-» su una semiminima col punto, poi tre crome e una pausa", () => {
+  const slug = "hallelujah-handel";
+  const r = capitolo("punto-legatura-corona").sezioni.find((s) => s.id === "punto-hallelujah").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 4 });
+  assert.deepEqual(scritte(slug, "S", [4]), ["re5:4.«Hal» la4:8«le» si4:8«lu» la4:8«jah,» pausa:4"]);
+  const n = noteTra(slug, "S", 4, 5);
+  assert.ok(n.slice(1).every((x) => Math.abs(n[0][1] - 3 * x[1]) < 5), "la nota col punto dura tre crome");
+});
+
+test("capitolo 5: Ave verum corpus (Mozart), soprano bb. 15-16: re legato (di valore) per cinque battiti, poi re-do# sotto la legatura di portamento", () => {
+  const slug = "ave-verum-corpus-mozart";
+  const r = capitolo("punto-legatura-corona").sezioni.find((s) => s.id === "ave-verum").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 15 });
+  assert.equal(armatura(slug), 2);
+  // le stesse note della figura ave-verum-cruce (pipeline: teoria_figure.AVE_VERUM_SOPRANO_15_16), sillabe comprese
+  assert.deepEqual(scritte(slug, "S", [15, 16]), ["re5:1~«cru»", "(re5:4 do#5:4) si4:4«ce» la4:4«pro»"]);
+  // nell'audio: UN solo re (la legatura di valore non ribatte) lungo cinque battiti, poi il do#
+  const q = battito(slug, 16);
+  const n = noteTra(slug, "S", 15, 17);
+  assert.deepEqual(n.map((x) => x[2]), [74, 73, 71, 69]);
+  assert.ok(Math.abs(n[0][1] - 5 * q) < 5, `re di cinque battiti (${n[0][1]} ms)`);
+});
+
+test("capitolo 5: Locus iste (Bruckner), b. 29: pausa di minima con la corona in tutte e quattro le voci; nel player il silenzio dura il doppio", () => {
+  const slug = "locus-iste-bruckner";
+  const r = capitolo("punto-legatura-corona").sezioni.find((s) => s.id === "corona-pausa").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 29 });
+  // le stesse note della figura locus-iste-corona (pipeline: teoria_figure.LOCUS_ISTE_SOPRANO_28_29)
+  assert.deepEqual(scritte(slug, "S", [28, 29]), ["fa4:4.«si» fa4:8«bi» mi4:2«lis»", "mi4:4«est.» re4:4 pausa:2^"]);
+  for (const v of ["S", "A", "T", "B"]) assert.match(scritte(slug, v, [29])[0], /pausa:2\^$/, `${v}: l'ultima cosa della b. 29 e' la pausa coronata`);
+  assert.match(scritte(slug, "S", [30])[0], /^do5:2\.«Lo» si4:4«cus»$/, "la ripresa: come la b. 1");
+  assert.equal(scritte(slug, "S", [30])[0], scritte(slug, "S", [1])[0]);
+  // nel player: dall'ultima nota della b. 29 alla b. 30 nessuna voce canta, per il doppio di una minima
+  const sync = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute;
+  const t30 = sync.find((b) => b.numero === "30").t * 1000;
+  const fine = Math.max(...["S", "A", "T", "B"].flatMap((v) => noteTra(slug, v, 28, 30).map((x) => x[0] + x[1])));
+  const minima = 2 * battito(slug, 30);
+  const rapporto = (t30 - fine) / minima;
+  assert.ok(rapporto > 1.8 && rapporto < 2.2, `silenzio ${Math.round(t30 - fine)} ms, minima ${Math.round(minima)} ms`);
+  assert.match(r.testo, /dura il doppio/);
+});
