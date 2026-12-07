@@ -28,6 +28,16 @@ export function scegliStrumenti(tracce, linea, ids, salvate = {}) {
   return out;
 }
 
+/**
+ * Guadagno del RUOLO della traccia nel player: l'accompagnamento raddoppia le voci (stesse altezze, suono pieno) e a pari
+ * livello le copre; il catalogo lo abbassa con `guadagno_accompagnamento` (misure del 07/12/2026: -8 dB tiene le voci sopra l'accompagnamento). Le voci: 1.
+ */
+export function guadagnoRuolo(catalogo, tipo) {
+  if (tipo !== "accompagnamento") return 1;
+  const g = Number(catalogo?.guadagno_accompagnamento);
+  return Number.isFinite(g) && g > 0 ? g : 1;
+}
+
 export function leggiPreferenze() {
   try { return JSON.parse(localStorage.getItem(PREF_KEY) || "{}") || {}; } catch { return {}; }
 }

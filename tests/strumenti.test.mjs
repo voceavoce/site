@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, statSync } from "node:fs";
-import { scegliStrumenti } from "../src/assets/js/study/strumenti.js";
+import { scegliStrumenti, guadagnoRuolo } from "../src/assets/js/study/strumenti.js";
+import { LEVEL } from "../src/assets/js/study/synth.js";
 import { checkNote, checkManifest } from "../src/_lib/studio.js";
 
 const IDS = ["pianoforte", "organo", "coro", "voce", "flauto", "archi"];
@@ -67,4 +68,21 @@ test("manifest senza_audio: le tracce non hanno file; altrimenti il file e' obbl
   assert.doesNotThrow(() => checkManifest("x", { ...base, senza_audio: true, tracce }, sync));
   assert.throws(() => checkManifest("x", { ...base, tracce }, sync), /senza "file"/);
   assert.doesNotThrow(() => checkManifest("x", { ...base, tracce: [{ ...tracce[0], file: "x/v1/soprano.opus" }] }, sync));
+});
+
+// Equilibrio deciso il 07/12/2026 sulle misure nel browser (Ave verum Mozart, 4 voci + organo, finestra di 25 s):
+// prima voci pianoforte -9,7 dBFS RMS con picchi a +7,7 (saturazione), accompagnamento organo solo 6 dB sotto; il pianoforte a
+// pari note era 6,5 dB piu' forte dell'organo e degli altri strumenti. Questo test legge il FILE SPEDITO: un default cambiato
+// nel catalogo o nel codice senza rifare le misure deve fallire qui.
+test("strumenti: equilibrio dei livelli nel catalogo spedito (pianoforte, ruolo accompagnamento, livello)", () => {
+  const cat = JSON.parse(readFileSync(new URL("../src/assets/strumenti/strumenti.json", import.meta.url), "utf8"));
+  const g = Object.fromEntries(cat.strumenti.map((s) => [s.id, s.guadagno]));
+  assert.equal(g.pianoforte, 0.5); // -6 dB: a pari note torna al livello degli strumenti tenuti
+  for (const id of ["organo", "coro", "voce", "flauto", "archi"]) assert.equal(g[id], 1.0, id);
+  assert.equal(cat.guadagno_accompagnamento, 0.4); // -8 dB: l'accompagnamento raddoppia le voci, deve stare sotto
+  assert.equal(guadagnoRuolo(cat, "accompagnamento"), 0.4);
+  assert.equal(guadagnoRuolo(cat, "voce"), 1);
+  assert.equal(guadagnoRuolo({}, "accompagnamento"), 1); // catalogo senza il campo: nessuna attenuazione
+  assert.equal(guadagnoRuolo(undefined, "accompagnamento"), 1);
+  assert.equal(LEVEL, 0.8); // era 1,5: picco del mix ai predefiniti da +7,8 a -3,8 dBFS
 });

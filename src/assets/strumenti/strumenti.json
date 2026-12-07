@@ -1,6 +1,7 @@
 {
  "schema": 1,
  "campioni_per_slot": 1,
+ "guadagno_accompagnamento": 0.4,
  "strumenti": [
   {
    "id": "pianoforte",
@@ -45,7 +46,7 @@
    "slot": 3.75,
    "pad": 0.1,
    "durata": 3.6,
-   "guadagno": 1.0
+   "guadagno": 0.5
   },
   {
    "id": "organo",

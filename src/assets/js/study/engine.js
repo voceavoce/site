@@ -143,7 +143,9 @@ export class StudyEngine extends EventTarget {
       gain.connect(this.midiBus);
       this.tracks.set(tr.chiave, { buffer: null, gain, source: null, mode: "midi" });
     }
-    this.midiParti = noteData.parti.filter((p) => this.tracks.has(p.chiave)).map((p) => ({ chiave: p.chiave, notes: p.note }));
+    const tipi = new Map(tracce.map((t) => [t.chiave, t.tipo]));
+    this.midiParti = noteData.parti.filter((p) => this.tracks.has(p.chiave))
+      .map((p) => ({ chiave: p.chiave, tipo: tipi.get(p.chiave) || p.tipo || "voce", notes: p.note }));
     if (!this.duration) this.duration = noteData.fine;
     this.synth = new Synth(this.ctx, campioni, Object.fromEntries([...this.tracks].map(([k, t]) => [k, t.gain])));
     this.synth.setParti(this.midiParti, this.duration);

@@ -2,11 +2,14 @@
 // Scheduler con anticipo: ogni tick programma sul clock di Web Audio (AudioContext.currentTime) le note che cadono
 // entro l'orizzonte; la logica del tempo e' in schedule.js (pura, testata). Le note non partono mai da setTimeout.
 import { begin, advance, campioneVicino, guadagnoVelocita, durataMassimaCampione } from "./schedule.js";
+import { guadagnoRuolo } from "./strumenti.js";
 
 const TICK_MS = 50;
 const HORIZON = 0.4; // s di anticipo con la pagina visibile
 const HORIZON_HIDDEN = 1.6; // scheda in secondo piano: i timer rallentano a ~1 s
-const LEVEL = 1.5; // livello di una nota (i campioni sono equalizzati a RMS 0,07)
+// Livello di una nota (i campioni sono equalizzati a RMS 0,07). Era 1,5: con 4 voci + accompagnamento il mix arrivava a
+// +8 dBFS di picco (saturazione); 0,8 lascia il picco sotto -1 dBFS ai predefiniti (misure del 07/12/2026).
+export const LEVEL = 0.8;
 const REL_TENUTO = 0.09; // rilascio (s) degli strumenti a suono tenuto
 const REL_PIANO = 0.3;
 const FADE_IN = 0.004;
@@ -29,7 +32,7 @@ export class Synth {
     this.timer = 0;
   }
 
-  setParti(parti, duration) { this.tutte = parti; this.parti = parti; this.duration = duration; }
+  setParti(parti, duration) { this.tutte = parti; this.parti = parti; this.duration = duration; this.tipi = new Map(parti.map((p) => [p.chiave, p.tipo])); }
   /** Le parti che questa sorgente suona (le altre tracce suonano da stem cantato). */
   setTracce(chiavi) { this.parti = this.tutte.filter((p) => chiavi.has(p.chiave)); }
   setStrumento(chiave, id) { this.strum.set(chiave, id); }
@@ -100,7 +103,7 @@ export class Synth {
       src.loopEnd = base + def.loop[indice][1];
     }
     const g = ctx.createGain();
-    const level = LEVEL * (def.guadagno || 1) * guadagnoVelocita(ev.vel);
+    const level = LEVEL * (def.guadagno || 1) * guadagnoRuolo(this.campioni.catalogo, this.tipi?.get(ev.parte)) * guadagnoVelocita(ev.vel);
     g.gain.setValueAtTime(0, t0);
     g.gain.linearRampToValueAtTime(level, t0 + FADE_IN);
     g.gain.setValueAtTime(level, tEnd);
