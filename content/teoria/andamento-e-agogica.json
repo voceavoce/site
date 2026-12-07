@@ -56,7 +56,7 @@
       ],
       "repertorio": {
         "titolo": "Nel repertorio",
-        "testo": "Nella nostra edizione di studio di Surrexit pastor bonus di Orlando di Lasso il primo soprano trova «meno vivo» alla battuta 32, «a tempo» alla 39 e «rit.» alla 64. Lasso non le ha scritte: nel Cinquecento non si mettevano parole d'andamento, sono suggerimenti di chi ha curato l'edizione. Il player del brano tiene il tempo regolare: i cambi li decide il direttore.",
+        "testo": "Nella nostra edizione di studio di Surrexit pastor bonus di Orlando di Lasso il primo soprano trova «meno vivo» alla battuta 32, «a tempo» alla 39 e «rit.» alla 64. Sono indicazioni dell'edizione moderna: nelle fonti del Cinquecento parole d'andamento come queste di norma non si trovano, e sono suggerimenti di chi ha curato l'edizione. Il player del brano tiene il tempo regolare: i cambi li decide il direttore.",
         "brano": "surrexit-pastor-bonus-lasso",
         "voce": "S1",
         "battuta": 32
@@ -222,7 +222,7 @@
       "testo": "In un'edizione di un mottetto del Cinquecento trovi «meno vivo» e «rit.». Chi le ha scritte, di solito?",
       "opzioni": ["Chi ha curato l'edizione moderna", "Il compositore", "Il copista del Cinquecento", "Nessuno: fanno parte del testo"],
       "giusta": 0,
-      "spiegazione": "Chi ha curato l'edizione: nel Cinquecento non si scrivevano parole d'andamento. Sono suggerimenti, da concordare con il direttore."
+      "spiegazione": "Chi ha curato l'edizione: nelle fonti del Cinquecento parole d'andamento come queste di norma non si trovano. Sono suggerimenti, da concordare con il direttore."
     },
     {
       "id": "ascolto-a-tempo", "tipo": "ascolto", "livello": 3,
