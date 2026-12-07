@@ -72,9 +72,13 @@ for (const cap of CAPITOLI) {
       const fig = page.locator(`li:has(.ascolto-wrap[data-clip="${t.id}"]) figure.tastiera`).first();
       await wrap.locator("button").click();
       await expect(wrap.locator("button")).toHaveAttribute("aria-pressed", "true");
-      await page.clock.runFor(200);
-      await expect(fig.locator(`rect[data-midi="${t.prima}"]`)).toHaveClass(/tasto--suona/);
-      await page.clock.runFor(t.inizio - 200 + 100);
+      // i campioni si caricano in tempo VERO e solo dopo partono i timer dei tasti: l'orologio finto avanza a passi finche'
+      // il primo tasto si accende (un solo salto in avanti poteva finire prima del caricamento)
+      await expect.poll(async () => {
+        await page.clock.runFor(50);
+        return fig.locator(`rect[data-midi="${t.prima}"].tasto--suona`).count();
+      }, { timeout: 15000 }).toBe(1);
+      await page.clock.runFor(t.inizio - 50 + 100);
       await expect(fig.locator(`rect[data-midi="${t.dopo}"]`)).toHaveClass(/tasto--suona/);
       await page.clock.runFor(9000);
       await expect(page.locator(".tasto--suona")).toHaveCount(0);
