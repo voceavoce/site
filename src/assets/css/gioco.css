@@ -41,6 +41,13 @@
   .clip li { display: grid; gap: var(--space-1); }
   .clip audio, .gioco__ascolto audio { width: 100%; max-width: 28rem; }
 
+  /* figure di notazione (SVG verovio): sempre su carta bianca, in ogni tema. Nero su bianco 21:1; la nota evidenziata
+     #b3261e su bianco 6,5:1 (oggetto grafico: serve 3:1). Il bordo separa la carta dalla pagina nel tema scuro. */
+  .figura { margin: var(--space-3) 0; }
+  .figura img { display: block; width: auto; max-width: 100%; height: auto; max-height: 16rem; background: #fff; border: 1px solid var(--border, #c9ced8); border-radius: var(--radius-sm); }
+  .figura figcaption { margin-top: var(--space-1); color: var(--muted); font-size: var(--step--1); }
+  .teoria__mancanti { color: var(--muted); }
+
   /* pulsante degli ascolti (strumenti del sito; l'MP3 e' solo il ripiego) */
   .ascolto { display: inline-flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
   .ascolto__btn { min-width: 11rem; }

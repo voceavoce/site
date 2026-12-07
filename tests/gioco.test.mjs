@@ -504,14 +504,133 @@ test("tastiera: i nomi scritti nel capitolo sostituiscono quelli del tasto (Re�
   assert.match(problemiNomiClip(cap(["Re4"]), clip)[0], /un nome breve per ogni nota \(2\)/);
   assert.equal(problemiNomiClip(cap("Re4"), clip).length, 1);
 });
-test("capitoli: 6, 7 e 8 in fila; il 7 rimanda al 6 e l'8 al 7; il 6 non rimanda a capitoli che non esistono", () => {
+test("capitoli: 1-3 e 6-8 in fila; prerequisiti come nel piano (2 e 3 dopo l'1, il 6 dopo il 2, il 7 dopo il 6, l'8 dopo il 7)", () => {
   const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
   const per = Object.fromEntries(t.capitoli.map((c) => [c.id, c]));
-  assert.deepEqual(["toni-semitoni-alterazioni", "scala-maggiore", "intervalli"].map((id) => per[id].ordine), [6, 7, 8]);
-  assert.deepEqual(per["toni-semitoni-alterazioni"].prima, []);
+  assert.deepEqual(["alto-basso-lungo-corto", "rigo-e-chiavi", "pulsazione-e-metro", "toni-semitoni-alterazioni", "scala-maggiore", "intervalli"].map((id) => per[id].ordine), [1, 2, 3, 6, 7, 8]);
+  assert.deepEqual(per["alto-basso-lungo-corto"].prima, []);
+  assert.deepEqual(per["rigo-e-chiavi"].prima.map((p) => p.id), ["alto-basso-lungo-corto"]);
+  assert.deepEqual(per["pulsazione-e-metro"].prima.map((p) => p.id), ["alto-basso-lungo-corto"]);
+  assert.deepEqual(per["toni-semitoni-alterazioni"].prima.map((p) => p.id), ["rigo-e-chiavi"]);
+  // i capitoli 4 e 5 non ci sono ancora: dal 3 si passa al 6 (nessun link a pagine inesistenti) e l'indice lo dice
+  assert.equal(per["pulsazione-e-metro"].successivo.url, "/teoria/toni-semitoni-alterazioni/");
+  assert.equal(per["toni-semitoni-alterazioni"].precedente.url, "/teoria/pulsazione-e-metro/");
+  assert.deepEqual(t.mancanti, [4, 5]);
   assert.deepEqual(per["scala-maggiore"].prima.map((p) => p.id), ["toni-semitoni-alterazioni"]);
   assert.deepEqual(per.intervalli.prima.map((p) => p.id), ["scala-maggiore"]);
   assert.equal(per["scala-maggiore"].precedente.url, "/teoria/toni-semitoni-alterazioni/");
   assert.equal(per["scala-maggiore"].successivo.url, "/teoria/intervalli/");
   for (const c of t.capitoli) assert.ok(c.domande.length >= 8 && [1, 2, 3].every((l) => c.domande.some((d) => d.livello === l)), c.id);
+});
+
+// --- capitoli 1-3: figure, strumenti, velocita', guardie sul contenuto (07/12/2026) -------------------------------------
+import { problemiFigura, percorsoFigura, misuraSvg, capitoliMancanti, stringhe, SEGNAPOSTO } from "../src/_lib/teoria.js";
+import { strumentoDi } from "../src/assets/js/gioco/audio.js";
+import { readdirSync, statSync } from "node:fs";
+const TEORIA = () => caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
+const capitoloSpedito = (id) => JSON.parse(readFileSync(new URL(`../content/teoria/${id}.json`, import.meta.url), "utf8"));
+const idCapitoli = () => readdirSync(new URL("../content/teoria/", import.meta.url)).filter((n) => n.endsWith(".json")).map((n) => n.slice(0, -5));
+
+test("capitoli spediti: ognuno valido da solo, con le figure sul disco (SVG con rigo e note, senza testo) e alt descrittivi", () => {
+  const t = TEORIA();
+  assert.deepEqual(t.capitoli.map((c) => c.id).sort(), idCapitoli().sort(), "ogni file di content/teoria e' un capitolo");
+  for (const c of t.capitoli) {
+    for (const s of c.sezioni.filter((x) => x.figura)) {
+      const f = s.figura;
+      assert.equal(f.src, percorsoFigura(c.id, f.id));
+      const svg = readFileSync(`${radice}src/static${f.src}`, "utf8");
+      assert.deepEqual(misuraSvg(svg), { larghezza: f.larghezza, altezza: f.altezza }, `${c.id}/${f.id}`);
+      assert.ok(f.alt.length >= 40 && f.didascalia.length >= 20 && f.alt !== f.didascalia, `${c.id}/${f.id}: alt e didascalia`);
+    }
+  }
+  // le figure arrivano dove servono: capitolo 2 (rigo e chiavi) e 3 (battuta e tempi); il capitolo 1 parte dal suono
+  const n = (id) => t.capitoli.find((c) => c.id === id).sezioni.filter((s) => s.figura).length;
+  assert.deepEqual([n("alto-basso-lungo-corto"), n("rigo-e-chiavi") >= 5, n("pulsazione-e-metro") >= 3], [0, true, true]);
+});
+
+test("capitoli spediti: ogni MP3 citato esiste e non e' vuoto; ogni figura sul disco e' citata da un capitolo", () => {
+  const t = TEORIA();
+  for (const c of t.capitoli) {
+    for (const id of [...c.sezioni.flatMap((s) => (s.clip || []).map((k) => k.id)), ...c.domande.flatMap((d) => d.clip || [])]) {
+      assert.ok(statSync(`${radice}src/static${t.clip.clip[id].mp3}`).size > 1000, `${c.id}: MP3 di ${id}`);
+    }
+  }
+  const citate = new Set(t.capitoli.flatMap((c) => c.sezioni.filter((s) => s.figura).map((s) => s.figura.src)));
+  for (const cap of readdirSync(`${radice}src/static/teoria/figure`)) {
+    for (const f of readdirSync(`${radice}src/static/teoria/figure/${cap}`)) assert.ok(citate.has(`/teoria/figure/${cap}/${f}`), `figura orfana: ${cap}/${f}`);
+  }
+});
+
+test("capitoli spediti: nessun segnaposto, nessun testo vuoto, ascolti al pianoforte dichiarati solo se veri", () => {
+  const t = TEORIA();
+  for (const c of t.capitoli) {
+    for (const [via, testo] of stringhe(capitoloSpedito(c.id))) assert.doesNotMatch(testo, SEGNAPOSTO, `${c.id}: ${via}`);
+    const usate = [...c.sezioni.flatMap((s) => (s.clip || []).map((k) => k.id)), ...c.domande.flatMap((d) => d.clip || [])];
+    assert.equal(c.soloPianoforte, usate.every((id) => strumentoDi(t.clip.clip[id]) === "pianoforte"), c.id);
+  }
+  assert.equal(t.capitoli.find((c) => c.id === "alto-basso-lungo-corto").soloPianoforte, false, "il capitolo 1 usa flauto, archi, voce e organo");
+});
+
+test("clip: strumento e velocita' passano al sito; la validazione rifiuta strumenti sconosciuti e velocita' fuori gamma", () => {
+  const t = TEORIA();
+  assert.equal(strumentoDi(t.clip.clip["timbro-flauto"]), "flauto");
+  assert.equal(strumentoDi(t.clip.clip["durata-corta-lunga"]), "organo");
+  assert.equal(strumentoDi(t.clip.clip["mel-su-quinta"]), "pianoforte");
+  assert.equal(strumentoDi(undefined), "pianoforte");
+  assert.deepEqual(t.clip.clip["intensita-piano-forte"].note.map((n) => n[3]), [32, 118], "prima piano, poi forte");
+  const ok = (clip, strumenti = ["pianoforte", "flauto"]) => problemiClip({ schema: 1, clip: { a: clip } }, "p", strumenti);
+  assert.deepEqual(ok({ note: [[0, 500, 60, 100]], durata_ms: 900, strumento: "flauto" }), []);
+  assert.match(ok({ note: [[0, 500, 60]], durata_ms: 900, strumento: "kazoo" })[0], /strumento kazoo sconosciuto/);
+  assert.match(ok({ note: [[0, 500, 60, 0]], durata_ms: 900 })[0], /nota non valida/);
+  assert.match(ok({ note: [[0, 500, 60, 200]], durata_ms: 900 })[0], /nota non valida/);
+  assert.match(ok({ note: [[0, 500, 60, 80, 1]], durata_ms: 900 })[0], /nota non valida/);
+  // il pacchetto dichiara uno strumento: le sue clip lo ereditano
+  const { clip } = unisciClip([{ nome: "x.json", dati: { schema: 1, strumento: "organo", clip: { a: { note: [[0, 100, 60]], durata_ms: 200 } } } }]);
+  assert.equal(clip.a.strumento, "organo");
+});
+
+test("guardie del contenuto: un capitolo rotto viene RIFIUTATO con un messaggio che dice dove", () => {
+  const base = capitoloSpedito("rigo-e-chiavi");
+  assert.deepEqual(problemiCapitolo(base), []);
+  const rompi = (f) => { const c = structuredClone(base); f(c); return problemiCapitolo(c, () => true, () => true, null, (cap, id) => id !== "manca", (h) => h !== "/teoria/non-esiste/"); };
+  const casi = [
+    [(c) => { c.sezioni[0].figura.id = "manca"; }, /figura manca: manca src\/static\/teoria\/figure\/rigo-e-chiavi\/manca\.svg/],
+    [(c) => { c.sezioni[0].figura.alt = "rigo"; }, /«alt» mancante o troppo corto/],
+    [(c) => { c.sezioni[0].figura.didascalia = ""; }, /didascalia mancante/],
+    [(c) => { c.sezioni[0].figura.didascalia = c.sezioni[0].figura.alt; }, /alt e didascalia identici/],
+    [(c) => { c.sezioni[1].paragrafi[0] = "Il sol è {{ nota }}."; }, /segnaposto .* sezioni\[1\]\.paragrafi\[0\]/],
+    [(c) => { c.domande[0].spiegazione = "undefined"; }, /segnaposto/],
+    [(c) => { c.sintesi = "Il rigo  e le chiavi"; }, /spazi in piu' in sintesi/],
+    [(c) => { c.sezioni.at(-1).link.href = "/teoria/non-esiste/"; }, /link \/teoria\/non-esiste\/ non porta a nessuna pagina/],
+    [(c) => { c.sezioni[1].clip.push(structuredClone(c.sezioni[1].clip[0])); }, /clip chiave-violino-sol4 ripetuta/],
+    [(c) => { c.sezioni[1].clip[0].tastiera = "no"; }, /«tastiera» deve essere true o false/],
+    [(c) => { c.sezioni[1].clip[0].didascalia = ""; }, /senza didascalia/],
+    [(c) => { c.sezioni[2].id = c.sezioni[1].id; }, /id non valido o doppio/],
+    [(c) => { c.domande[1].testo = c.domande[0].testo; }, /stesso testo di un'altra domanda/],
+    [(c) => { c.domande[0].opzioni[1] = " "; }, /opzione vuota/],
+    [(c) => { c.domande[0].clip = ["sol-tenore"]; }, /solo alle domande d'ascolto/],
+    [(c) => { c.domande[0].giusta = 7; }, /fuori dalle opzioni/],
+    [(c) => { delete c.descrizione; }, /«descrizione» mancante/],
+    [(c) => { c.durata_lettura_min = 0; }, /durata_lettura_min/],
+  ];
+  for (const [f, atteso] of casi) assert.ok(rompi(f).some((m) => atteso.test(m)), `${atteso}: ${rompi(f).join(" | ")}`);
+  const p = []; problemiFigura(undefined, "x", (m) => p.push(m)); assert.deepEqual(p, ["figura non valida"]);
+});
+
+test("guardie dell'insieme: file col nome sbagliato, prerequisito che viene dopo, figura che non e' un SVG di notazione", () => {
+  assert.equal(misuraSvg('<svg viewBox="0 0 10 5"><g class="staff"><g class="note"/></g></svg>').larghezza, 10);
+  assert.equal(misuraSvg("<svg/>"), null);
+  assert.equal(misuraSvg('<svg viewBox="0 0 10 5"><g class="staff"><g class="note"/><text>Do</text></g></svg>'), null, "niente testo nell'immagine");
+  assert.equal(misuraSvg('<svg viewBox="0 0 10 5"><g class="staff"/></svg>'), null, "senza note");
+  assert.equal(misuraSvg('<svg viewBox="0 0 0 5"><g class="staff"><g class="note"/></g></svg>'), null);
+  assert.deepEqual(capitoliMancanti([{ ordine: 1 }, { ordine: 2 }, { ordine: 3 }, { ordine: 6 }]), [4, 5]);
+  assert.deepEqual(capitoliMancanti([{ ordine: 1 }, { ordine: 2 }]), []);
+  assert.ok(problemiIndice([{ id: "a", ordine: 2 }, { id: "b", ordine: 1, prerequisiti: ["a"] }]).some((x) => x.includes("deve venire prima")));
+});
+
+test("indice: dice quali capitoli mancano, in parole (4 e 5), senza link a pagine che non esistono", () => {
+  const t = TEORIA();
+  const nj = readFileSync(new URL("../src/pages/teoria.njk", import.meta.url), "utf8");
+  assert.match(nj, /data-teoria-mancanti/);
+  for (const c of t.capitoli) for (const r of [c.precedente, c.successivo, ...c.prima].filter(Boolean)) assert.ok(t.capitoli.some((x) => x.url === r.url), `${c.id} -> ${r.url}`);
 });

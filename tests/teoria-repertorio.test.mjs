@@ -64,3 +64,74 @@ test("capitolo 7: The First Nowell (Stainer), soprano, battute 1-3: la scala di 
   const sop = JSON.parse(leggi("content/player/the-first-nowell-stainer/note.json")).parti.find((p) => p.voce === "S").note;
   assert.deepEqual(sop.slice(2, 10).map((n) => n[2]), [60, 62, 64, 65, 67, 69, 71, 72]);
 });
+
+/** Note (MIDI) di una voce del player tra due battute (estremi inclusi l'inizio, escluso la fine), dal note.json: audio vero. */
+function noteTra(slug, voce, da, a) {
+  const sync = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute;
+  const t = (k) => (sync.find((b) => b.numero === String(k))?.t ?? Infinity) * 1000;
+  const p = JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.find((x) => x.voce === voce);
+  return p.note.filter((n) => n[0] >= t(da) - 5 && n[0] < t(a) - 5);
+}
+const chiave = (slug, voce) => {
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
+  const c = doc.querySelector(`part[id="${sp.getAttribute("id")}"] clef`);
+  return `${c.querySelector("sign").textContent}${c.querySelector("line").textContent}${c.querySelector("clef-octave-change")?.textContent ?? ""}`;
+};
+
+test("capitolo 1: Musica est Dei donum (Lasso) e' un canone: S b. 1, A b. 3 stesse note, T b. 5 un'ottava sotto, B b. 7 come il tenore", () => {
+  const r = capitolo("alto-basso-lungo-corto").sezioni.find((s) => s.id === "ottava").repertorio;
+  const slug = "musica-est-dei-donum-optimi-lasso";
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 1 });
+  const parti = Object.fromEntries(JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.filter((p) => p.tipo === "voce").map((p) => [p.voce, p.note]));
+  const sync = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute;
+  const battutaDi = (ms) => sync.filter((b) => b.t * 1000 <= ms + 5).at(-1).numero;
+  assert.deepEqual(["S", "A", "T", "B"].map((v) => battutaDi(parti[v][0][0])), ["1", "3", "5", "7"], "le entrate");
+  const sop = parti.S.map((n) => n[2]);
+  const uguali = (v, ottava) => { let k = 0; while (k < parti[v].length && parti[v][k][2] + ottava === sop[k]) k++; return k; };
+  // il canone regge fino alla fine (al piu' l'ultima nota cambia): chi e' entrato dopo si ferma prima, sulla nota finale
+  assert.ok(uguali("A", 0) >= parti.A.length - 1, "contralto: stesse note del soprano");
+  assert.ok(uguali("T", 12) >= parti.T.length - 1, "tenore: un'ottava sotto");
+  assert.ok(uguali("B", 12) >= parti.B.length - 1, "basso: come il tenore");
+  // «chiudono insieme su una nota lunga»: l'ultima nota di ogni voce finisce nello stesso istante e dura uguale (1,7 s)
+  const ultime = ["S", "A", "T", "B"].map((v) => parti[v].at(-1));
+  assert.equal(new Set(ultime.map((n) => n[0] + n[1])).size, 1);
+  assert.equal(new Set(ultime.map((n) => n[1])).size, 1);
+  assert.ok(ultime[0][1] >= 1500, "nota lunga");
+  assert.match(r.testo, /chiudono insieme su una nota lunga/);
+  assert.match(r.testo, /alla battuta 3 entra il contralto|Alla battuta 3 entra il contralto/);
+});
+
+test("capitolo 2: Sicut cervus (Palestrina): tenore sol3 da solo a b. 1 in chiave di violino con l'8, soprano sol4 a b. 4, basso sol3 a b. 6 in chiave di basso", () => {
+  const slug = "sicut-cervus-palestrina";
+  const r = capitolo("rigo-e-chiavi").sezioni.find((s) => s.id === "tre-chiavi").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "T", battuta: 1 });
+  assert.deepEqual(["S", "A", "T", "B"].map((v) => chiave(slug, v)), ["G2", "G2", "G2-1", "F4"]);
+  const t1 = battuta(slug, "T", 1);
+  assert.deepEqual(t1.map((n) => [`${n.nome}${n.ottava}`, n.sillaba]), [["sol3", "Si"]]);
+  for (const v of ["S", "A", "B"]) assert.deepEqual(noteTra(slug, v, 1, 3), [], `${v} tace nelle battute 1-2`);
+  assert.deepEqual(battuta(slug, "S", 4).map((n) => [`${n.nome}${n.ottava}`, n.sillaba]), [["sol4", "Si"]]);
+  assert.deepEqual(battuta(slug, "B", 6).map((n) => [`${n.nome}${n.ottava}`, n.sillaba]), [["sol3", "Si"]]);
+  // «lo stesso inizio di melodia»: le prime 6 note del soprano sono quelle del tenore un'ottava sopra
+  const n = (v) => JSON.parse(leggi(`content/player/${slug}/note.json`)).parti.find((p) => p.voce === v).note.slice(0, 6).map((x) => x[2]);
+  assert.deepEqual(n("S"), n("T").map((m) => m + 12));
+  assert.deepEqual(n("B"), n("T"), "il basso comincia con le stesse note del tenore");
+});
+
+test("capitolo 3: Resonet in laudibus (Gallus), soprano bb. 1-4 in 3/4: lunga-corta per tre battute, poi una nota di tre battiti", () => {
+  const slug = "resonet-in-laudibus-gallus";
+  const r = capitolo("pulsazione-e-metro").sezioni.find((s) => s.id === "brano-in-3").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 1 });
+  const xml = leggi(`content/player/${slug}/score.musicxml`);
+  assert.deepEqual([...xml.matchAll(/<time[^>]*>\s*<beats>(\d+)<\/beats>\s*<beat-type>(\d+)<\/beat-type>/g)].map((m) => `${m[1]}/${m[2]}`).filter((x, i, a) => a.indexOf(x) === i), ["3/4"]);
+  assert.equal(armatura(slug), -1, "un bemolle in chiave, come nella figura");
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(xml, "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === "S");
+  const misure = [...doc.querySelectorAll(`part[id="${sp.getAttribute("id")}"] > measure`)].slice(0, 4);
+  const scritte = misure.map((m) => [...m.querySelectorAll(":scope > note")].map((n) => `${n.querySelector("step").textContent}${n.querySelector("octave").textContent}:${n.querySelector("type").textContent}${n.querySelector("dot") ? "." : ""}:${n.querySelector("lyric text")?.textContent ?? ""}`));
+  // le stesse note della figura resonet-soprano (pipeline: teoria_figure.RESONET_SOPRANO_1_4)
+  assert.deepEqual(scritte, [["C5:half:Re", "A4:quarter:so"], ["F4:half:net", "A4:quarter:in"], ["C5:half:lau", "D5:quarter:di"], ["C5:half.:bus"]]);
+  // e nell'audio del player: in ogni battuta la prima nota dura il doppio della seconda; la quarta riempie la battuta
+  for (const b of [1, 2, 3]) { const n = noteTra(slug, "S", b, b + 1); assert.equal(n.length, 2); assert.ok(Math.abs(n[0][1] - 2 * n[1][1]) < 5, `b. ${b}`); }
+  assert.equal(noteTra(slug, "S", 4, 5).length, 1);
+});

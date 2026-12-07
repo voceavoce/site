@@ -1,6 +1,6 @@
 // Capitoli di teoria (content/teoria/*.json): caricamento e VALIDAZIONE a build. Un capitolo sbagliato ferma la
 // build: meglio un errore chiaro adesso che un quiz con la risposta giusta fuori dalle opzioni sul sito.
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 
 const ID = /^[a-z0-9-]{1,40}$/;
@@ -8,17 +8,22 @@ const TIPI = new Set(["scelta", "ascolto"]);
 
 /**
  * Problemi del pacchetto delle note delle clip (content/teoria/clip/<set>.json, scritto da `job_teoria_audio --note-json`):
- * [inizio_ms, durata_ms, midi] interi, in ordine, e una durata che chiude dopo l'ultimo inizio. Pura.
+ * [inizio_ms, durata_ms, midi, velocita'?] interi, in ordine, e una durata che chiude dopo l'ultimo inizio. La velocita'
+ * (1-127, capp. 1 e 3: intensita' e accenti) e' facoltativa. `strumento` (del pacchetto o della clip) deve essere uno
+ * strumento del sito: `strumenti` = elenco degli id noti (null = non si controlla). Pura.
  */
-export function problemiClip(pacchetto, nome = "clip") {
+export function problemiClip(pacchetto, nome = "clip", strumenti = null) {
   const p = [];
   if (!pacchetto || pacchetto.schema !== 1 || typeof pacchetto.clip !== "object" || !pacchetto.clip) return [`${nome}: pacchetto non valido (schema 1)`];
+  const noto = (x) => x === undefined || (typeof x === "string" && (!strumenti || strumenti.includes(x)));
+  if (!noto(pacchetto.strumento)) p.push(`${nome}: strumento ${pacchetto.strumento} sconosciuto`);
   for (const [id, c] of Object.entries(pacchetto.clip)) {
     const err = (m) => p.push(`${nome}/${id}: ${m}`);
     if (!ID.test(id)) err("id non valido");
+    if (!noto(c?.strumento)) err(`strumento ${c.strumento} sconosciuto (strumenti del sito: ${(strumenti || []).join(", ")})`);
     const note = c?.note;
     if (!Array.isArray(note) || !note.length) { err("nessuna nota"); continue; }
-    if (note.some((n) => !Array.isArray(n) || n.length < 3 || !n.every(Number.isInteger) || n[0] < 0 || n[1] <= 0 || n[2] < 21 || n[2] > 108)) err("nota non valida ([inizio_ms, durata_ms, midi] interi, midi 21-108)");
+    if (note.some((n) => !Array.isArray(n) || n.length < 3 || n.length > 4 || !n.every(Number.isInteger) || n[0] < 0 || n[1] <= 0 || n[2] < 21 || n[2] > 108 || (n.length === 4 && (n[3] < 1 || n[3] > 127)))) err("nota non valida ([inizio_ms, durata_ms, midi, velocita'?] interi, midi 21-108, velocita' 1-127)");
     else if (note.some((n, i) => i && n[0] < note[i - 1][0])) err("note non in ordine di inizio");
     else if (!Number.isInteger(c.durata_ms) || c.durata_ms <= Math.max(...note.map((n) => n[0] + n[1])) - 1) err("durata_ms non copre le note");
   }
@@ -47,9 +52,38 @@ export function problemiRepertorio(r, err, cercaBrano = null) {
   if (Number.isInteger(r.battuta) && b.battute && !b.battute.includes(String(r.battuta))) err(`brano ${r.brano}: battuta ${r.battuta} assente nel sync.json del player`);
 }
 
-/** Problemi di un capitolo (vuoto = a posto). `clipEsiste(id)`: l'MP3 c'e'; `noteEsistono(id)`: ci sono le note per gli strumenti;
- * `cercaBrano(slug)`: il brano del riquadro «Nel repertorio» (vedi problemiRepertorio; null = solo la forma). Pura. */
-export function problemiCapitolo(c, clipEsiste = () => true, noteEsistono = () => true, cercaBrano = null) {
+// Testo che non deve MAI arrivare sulla pagina: segnaposto non risolti, valori «vuoti» stampati, appunti di lavoro.
+export const SEGNAPOSTO = /\{\{|\}\}|\{%|%\}|\$\{|\bundefined\b|\bnull\b|\bNaN\b|\[object|\bTODO\b|\bXXX\b|\bFIXME\b|\bTBD\b|\?\?\?/;
+
+/** Tutte le stringhe di un valore JSON con il loro percorso: [[percorso, testo]]. Pura. */
+export function stringhe(v, via = "") {
+  if (typeof v === "string") return [[via, v]];
+  if (Array.isArray(v)) return v.flatMap((x, i) => stringhe(x, `${via}[${i}]`));
+  if (v && typeof v === "object") return Object.entries(v).flatMap(([k, x]) => stringhe(x, via ? `${via}.${k}` : k));
+  return [];
+}
+
+/**
+ * Problemi della `figura` di una sezione: {id, alt, didascalia}. L'immagine (SVG di notazione, job_teoria_figure della pipeline)
+ * sta in /teoria/figure/<capitolo>/<id>.svg; `figuraEsiste(capitolo, id)` dice se c'e' ed e' un SVG valido. Il testo
+ * alternativo descrive cio' che si vede (almeno 20 caratteri), la didascalia lo spiega: sono due cose diverse. Pura.
+ */
+export function problemiFigura(f, capId, err, figuraEsiste = () => true) {
+  if (!f || typeof f !== "object") { err("figura non valida"); return; }
+  if (!ID.test(f.id || "")) err(`figura ${f.id}: id non valido`);
+  if (typeof f.alt !== "string" || f.alt.trim().length < 20) err(`figura ${f.id}: «alt» mancante o troppo corto (descrivi cosa si vede)`);
+  if (typeof f.didascalia !== "string" || !f.didascalia.trim()) err(`figura ${f.id}: didascalia mancante`);
+  if (typeof f.alt === "string" && f.alt.trim() === String(f.didascalia || "").trim()) err(`figura ${f.id}: alt e didascalia identici`);
+  if (ID.test(f.id || "") && !figuraEsiste(capId, f.id)) err(`figura ${f.id}: manca src/static${percorsoFigura(capId, f.id)} (o non e' un SVG valido)`);
+}
+
+/** Indirizzo pubblico di una figura. Pura. */
+export const percorsoFigura = (capitolo, id) => `/teoria/figure/${capitolo}/${id}.svg`;
+
+/** Problemi di un capitolo (vuoto = a posto). `clipEsiste(id)`: l'MP3 c'e' (non vuoto); `noteEsistono(id)`: ci sono le note per gli
+ * strumenti; `cercaBrano(slug)`: il brano del riquadro «Nel repertorio» (vedi problemiRepertorio; null = solo la forma);
+ * `figuraEsiste(capitolo, id)`: l'SVG della figura c'e'; `linkEsiste(href)`: un link interno porta a una pagina che esiste. Pura. */
+export function problemiCapitolo(c, clipEsiste = () => true, noteEsistono = () => true, cercaBrano = null, figuraEsiste = () => true, linkEsiste = () => true) {
   const p = [];
   const err = (m) => p.push(`${c?.id ?? "?"}: ${m}`);
   if (!c || typeof c !== "object") return ["capitolo non valido"];
@@ -63,10 +97,18 @@ export function problemiCapitolo(c, clipEsiste = () => true, noteEsistono = () =
     sez.add(s.id);
     if (!s.titolo || !(s.paragrafi || []).length) err(`sezione ${s.id}: senza titolo o testo`);
     if (s.link && (!s.link.testo || !/^\/teoria\/[a-z0-9-]*\/?$/.test(s.link.href || ""))) err(`sezione ${s.id}: link non valido (testo e href interno a /teoria/)`);
+    else if (s.link && !linkEsiste(s.link.href)) err(`sezione ${s.id}: link ${s.link.href} non porta a nessuna pagina`);
+    const viste = new Set();
     for (const cl of s.clip || []) {
+      if (!ID.test(cl?.id || "")) { err(`sezione ${s.id}: clip senza id valido`); continue; }
+      if (viste.has(cl.id)) err(`sezione ${s.id}: clip ${cl.id} ripetuta`);
+      viste.add(cl.id);
+      if (!cl.didascalia) err(`sezione ${s.id}: clip ${cl.id} senza didascalia`);
+      if (cl.tastiera !== undefined && typeof cl.tastiera !== "boolean") err(`sezione ${s.id}: clip ${cl.id}: «tastiera» deve essere true o false`);
       if (!clipEsiste(cl.id)) err(`sezione ${s.id}: clip ${cl.id} inesistente`);
       if (!noteEsistono(cl.id)) err(`sezione ${s.id}: clip ${cl.id} senza note (content/teoria/clip)`);
     }
+    if (s.figura !== undefined) problemiFigura(s.figura, c.id, (m) => err(`sezione ${s.id}: ${m}`), figuraEsiste);
     if (s.repertorio) problemiRepertorio(s.repertorio, (m) => err(`sezione ${s.id}, repertorio: ${m}`), cercaBrano);
   }
   if (!Array.isArray(c.domande) || c.domande.length < 8) err("servono almeno 8 domande per una sessione");
@@ -80,12 +122,27 @@ export function problemiCapitolo(c, clipEsiste = () => true, noteEsistono = () =
     if (!Array.isArray(d.opzioni) || d.opzioni.length < 2 || d.opzioni.length > 5 || new Set(d.opzioni).size !== d.opzioni.length) err(`domanda ${d.id}: opzioni non valide (2-5, senza doppioni)`);
     else if (!Number.isInteger(d.giusta) || d.giusta < 0 || d.giusta >= d.opzioni.length) err(`domanda ${d.id}: «giusta» fuori dalle opzioni`);
     if (d.tipo === "ascolto" && !(d.clip || []).length) err(`domanda ${d.id}: ascolto senza clip`);
+    if (d.tipo === "scelta" && (d.clip || []).length) err(`domanda ${d.id}: le clip servono solo alle domande d'ascolto`);
+    if (Array.isArray(d.opzioni) && d.opzioni.some((o) => typeof o !== "string" || !o.trim())) err(`domanda ${d.id}: opzione vuota`);
     for (const cl of d.clip || []) {
       if (!clipEsiste(cl)) err(`domanda ${d.id}: clip ${cl} inesistente`);
       if (!noteEsistono(cl)) err(`domanda ${d.id}: clip ${cl} senza note (content/teoria/clip)`);
     }
   }
   for (const liv of [1, 2, 3]) if (!(c.domande || []).some((d) => d.livello === liv)) err(`nessuna domanda di livello ${liv}`);
+  const testi = new Set();
+  for (const d of c.domande || []) {
+    if (d.testo && testi.has(d.testo)) err(`domanda ${d.id}: stesso testo di un'altra domanda`);
+    testi.add(d.testo);
+  }
+  for (const k of ["sintesi", "descrizione"]) if (typeof c[k] !== "string" || !c[k].trim()) err(`«${k}» mancante`);
+  if (!Number.isInteger(c.durata_lettura_min) || c.durata_lettura_min < 1 || c.durata_lettura_min > 30) err("«durata_lettura_min» non valida (1-30)");
+  if (!Array.isArray(c.obiettivi) || !c.obiettivi.length) err("nessun obiettivo");
+  for (const [via, t] of stringhe(c)) {
+    if (SEGNAPOSTO.test(t)) err(`testo con segnaposto o valore vuoto in ${via}: «${t.slice(0, 60)}»`);
+    if (t !== t.trim() || /\s{2,}/.test(t)) err(`spazi in piu' in ${via}`);
+    if (t.includes("\uFFFD")) err(`carattere U+FFFD in ${via}`);
+  }
   return p;
 }
 
@@ -178,7 +235,8 @@ export function collegamentiRepertorio(r, { piece, sync = null, playerLinked = f
 /** Indirizzo pubblico dell'MP3 di una clip del pacchetto `pacchetto` (nome del file senza .json). Pura. */
 export const percorsoMp3 = (pacchetto, id) => `/teoria/audio/${pacchetto}/${id}.mp3`;
 
-/** Unisce i pacchetti [{nome: "intervalli.json", dati}] in {clip: {id: {...note, mp3}}, problemi}. Pura. */
+/** Unisce i pacchetti [{nome: "intervalli.json", dati}] in {clip: {id: {...note, mp3}}, problemi}. Lo `strumento` del pacchetto
+ * (se non e' il pianoforte) passa alle sue clip che non ne dichiarano uno: ogni clip sa con che cosa suonare. Pura. */
 export function unisciClip(pacchetti) {
   const clip = {};
   const problemi = [];
@@ -186,10 +244,26 @@ export function unisciClip(pacchetti) {
     const set = nome.replace(/\.json$/, "");
     for (const [id, c] of Object.entries(dati?.clip || {})) {
       if (clip[id]) { problemi.push(`clip ${id}: doppia (${clip[id].mp3.split("/")[3]} e ${set})`); continue; }
-      clip[id] = { ...c, mp3: percorsoMp3(set, id) };
+      const strumento = c?.strumento || (dati.strumento && dati.strumento !== "pianoforte" ? dati.strumento : undefined);
+      clip[id] = { ...c, ...(strumento ? { strumento } : {}), mp3: percorsoMp3(set, id) };
     }
   }
   return { clip, problemi };
+}
+
+/** Numeri di capitolo che mancano tra 1 e il piu' alto pubblicato (es. [4, 5]): l'indice lo dice. Pura. */
+export function capitoliMancanti(capitoli) {
+  const ci = new Set(capitoli.map((c) => c.ordine));
+  const max = Math.max(0, ...ci);
+  return Array.from({ length: max }, (_, i) => i + 1).filter((n) => !ci.has(n));
+}
+
+/** Dimensioni (viewBox) di un SVG di figura, o null se il testo non e' un SVG con viewBox valido, rigo e note. Pura. */
+export function misuraSvg(testo) {
+  const m = /<svg\b[^>]*\bviewBox="([\d.\s-]+)"/.exec(testo || "");
+  if (!m || !/class="staff"/.test(testo) || !/class="note"/.test(testo) || /<text\b/.test(testo) || /<script\b/i.test(testo)) return null;
+  const v = m[1].trim().split(/\s+/).map(Number);
+  return v.length === 4 && v[2] > 0 && v[3] > 0 ? { larghezza: Math.round(v[2]), altezza: Math.round(v[3]) } : null;
 }
 
 /** Indirizzo della pagina di un capitolo (come routeUrl("it", "theory", id)). */
@@ -255,17 +329,39 @@ export function caricaTeoria(dir, staticDir, cercaBrano = cercaBranoSuDisco(path
     ? readdirSync(dirClip).filter((n) => n.endsWith(".json")).sort().map((n) => ({ nome: n, dati: JSON.parse(readFileSync(path.join(dirClip, n), "utf8")) }))
     : [];
   const { clip, problemi: doppie } = unisciClip(pacchetti);
-  const clipEsiste = (id) => !!clip[id] && existsSync(path.join(staticDir, ...clip[id].mp3.split("/").filter(Boolean)));
+  const suDisco = (url) => path.join(staticDir, ...url.split("/").filter(Boolean));
+  const nonVuoto = (f) => existsSync(f) && statSync(f).isFile() && statSync(f).size > 0;
+  const clipEsiste = (id) => !!clip[id] && nonVuoto(suDisco(clip[id].mp3));
   const noteEsistono = (id) => !!clip[id];
+  const misure = new Map();
+  const figuraEsiste = (cap, id) => {
+    const f = suDisco(percorsoFigura(cap, id));
+    const m = nonVuoto(f) ? misuraSvg(readFileSync(f, "utf8")) : null;
+    if (m) misure.set(`${cap}/${id}`, m);
+    return !!m;
+  };
+  const catStrumenti = path.resolve(staticDir, "../assets/strumenti/strumenti.json");
+  const strumenti = existsSync(catStrumenti) ? JSON.parse(readFileSync(catStrumenti, "utf8")).strumenti.map((x) => x.id) : null;
   const letti = existsSync(dir)
-    ? readdirSync(dir).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(path.join(dir, n), "utf8")))
+    ? readdirSync(dir).filter((n) => n.endsWith(".json")).sort().map((n) => ({ ...JSON.parse(readFileSync(path.join(dir, n), "utf8")), _file: n }))
     : [];
-  const problemi = [...pacchetti.flatMap((x) => problemiClip(x.dati, x.nome)), ...doppie,
-    ...letti.flatMap((c) => [...problemiCapitolo(c, clipEsiste, noteEsistono, cercaBrano), ...problemiNomiClip(c, clip)])];
+  // i link interni dei capitoli: un altro capitolo o lo strumento di allenamento
+  const pagine = new Set(["/teoria/", "/teoria/strumento/", ...letti.map((c) => urlCapitolo(c.id))]);
+  const linkEsiste = (href) => pagine.has(href.endsWith("/") ? href : `${href}/`);
+  const problemi = [...pacchetti.flatMap((x) => problemiClip(x.dati, x.nome, strumenti)), ...doppie,
+    ...letti.flatMap((c) => [
+      ...(c._file === `${c.id}.json` ? [] : [`${c._file}: il nome del file deve essere l'id del capitolo (${c.id}.json)`]),
+      ...problemiCapitolo(c, clipEsiste, noteEsistono, cercaBrano, figuraEsiste, linkEsiste), ...problemiNomiClip(c, clip)])];
   const ids = letti.map((c) => c.id);
   if (new Set(ids).size !== ids.length) problemi.push("id di capitolo doppi");
   else problemi.push(...problemiIndice(letti));
   if (problemi.length) throw new Error(`content/teoria non valido:\n  ${problemi.join("\n  ")}`);
-  const capitoli = collegaCapitoli(letti);
-  return { capitoli, clip: { schema: 1, clip }, registro: capitoli.map((c) => ({ id: c.id, domande: c.domande.map((d) => d.id) })) };
+  const pronti = letti.map(({ _file, ...c }) => ({
+    ...c,
+    // tutte le clip del capitolo al pianoforte? (la riga «ascolti al pianoforte» sotto il titolo)
+    soloPianoforte: [...c.sezioni.flatMap((s) => (s.clip || []).map((k) => k.id)), ...c.domande.flatMap((d) => d.clip || [])].every((id) => !clip[id]?.strumento),
+    sezioni: c.sezioni.map((s) => (s.figura ? { ...s, figura: { ...s.figura, src: percorsoFigura(c.id, s.figura.id), ...misure.get(`${c.id}/${s.figura.id}`) } } : s)),
+  }));
+  const capitoli = collegaCapitoli(pronti);
+  return { capitoli, mancanti: capitoliMancanti(capitoli), clip: { schema: 1, clip }, registro: capitoli.map((c) => ({ id: c.id, domande: c.domande.map((d) => d.id) })) };
 }

@@ -15,6 +15,9 @@ export function leggiModo(ricerca = "") {
   return new URLSearchParams(ricerca).get("suono") === "mp3" ? "mp3" : MODO_PREDEFINITO;
 }
 
+/** Lo strumento del sito con cui suona una clip: il suo `strumento` (capitolo 1: flauto, archi, voce, organo) o il pianoforte. Pura. */
+export const strumentoDi = (clip) => (typeof clip?.strumento === "string" && clip.strumento) || "pianoforte";
+
 /** Una clip {note, durata_ms} nella forma che il Synth del player vuole: parti [{chiave, notes}] e durata in secondi. */
 export function partiDaClip(clip, chiave = "clip") {
   return { parti: [{ chiave, notes: clip.note }], durata: clip.durata_ms / 1000 };
@@ -103,10 +106,12 @@ class Motore {
     this.ferma();
     const clip = stato.clip[id];
     if (!clip) throw new Error(`clip senza note: ${id}`);
+    const strumento = strumentoDi(clip);
+    await this.campioni.carica(strumento); // il pianoforte e' gia' caricato; gli altri strumenti al primo ascolto
     const { parti, durata } = partiDaClip(clip);
     const synth = new this.Synth(this.ctx, this.campioni, { clip: this.master });
     synth.setParti(parti, durata);
-    synth.setStrumento("clip", "pianoforte");
+    synth.setStrumento("clip", strumento);
     synth.setTracce(new Set(["clip"]));
     synth.start(0, this.ctx.currentTime + 0.05, 1, null);
     this.synth = synth;

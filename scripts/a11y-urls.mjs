@@ -57,6 +57,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       // calcola lo sfondo (15 falsi errori in CI). Colori gia' misurati sotto; nome del tasto #1c2233 su bianco 15.4:1, su tasto scelto #ffc24d 9.9:1, su tasto che suona #ff8a1f 6.7:1.
       // Anche la tastiera della teoria (.tastiera__svg): axe non sa leggere lo sfondo dei cerchi/tasti SVG. Misurato a mano:
       // numero bianco su #121a2c 17,4:1; nome del tasto (vedi sotto) (la didascalia e' testo HTML ed e' controllata).
+      // Le figure di notazione dei capitoli (figure.figura, SVG verovio) sono <img> con alt: axe le controlla come immagini e
+      // non entra nell'SVG, quindi NON servono esclusioni. Contrasto misurato (07/12/2026): note e righi #000 su carta #fff 21:1,
+      // nota evidenziata #b3261e su #fff 6,54:1 (oggetto grafico, soglia 3:1); la carta resta bianca anche nel tema scuro.
       hideElements: ".score-scroll svg, .stelle, .medaglia__segno, .tastiera__svg, .strumento__svg",
       standard: "WCAG2AA",
       timeout: 60000,

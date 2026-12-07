@@ -101,6 +101,38 @@ test("a11y-urls: i capitoli di teoria si leggono da content/teoria in ordine di 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("teoria: validate-content rifiuta per costruzione clip, figure, link, segnaposto e nomi di file sbagliati", async () => {
+  const { cpSync, readFileSync: leggi, renameSync } = await import("node:fs");
+  const reale = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "../content");
+  // catalogo e player si copiano una volta; i capitoli si ricopiano intatti per ogni caso
+  const dir = mkdtempSync(path.join(tmpdir(), "vav-teoria-"));
+  for (const sub of ["generated", "player"]) cpSync(path.join(reale, sub), path.join(dir, sub), { recursive: true });
+  const prova = (rompi) => {
+    rmSync(path.join(dir, "teoria"), { recursive: true, force: true });
+    cpSync(path.join(reale, "teoria"), path.join(dir, "teoria"), { recursive: true });
+    rompi(dir);
+    return validate(dir).errors;
+  };
+  try {
+  const cambia = (dir, id, f) => {
+    const p = path.join(dir, "teoria", `${id}.json`);
+    const c = JSON.parse(leggi(p, "utf8"));
+    f(c);
+    writeFileSync(p, JSON.stringify(c));
+  };
+  assert.deepEqual(prova(() => {}), [], "la copia intatta e' valida");
+  const ha = (errori, re) => assert.ok(errori.some((e) => re.test(e)), `${re}: ${errori.join(" | ")}`);
+  ha(prova((d) => cambia(d, "alto-basso-lungo-corto", (c) => { c.sezioni[0].clip[0].id = "clip-che-non-esiste"; })), /clip clip-che-non-esiste inesistente/);
+  ha(prova((d) => cambia(d, "rigo-e-chiavi", (c) => { c.sezioni[0].figura.id = "figura-che-non-esiste"; })), /manca src\/static\/teoria\/figure\/rigo-e-chiavi\/figura-che-non-esiste\.svg/);
+  ha(prova((d) => cambia(d, "pulsazione-e-metro", (c) => { c.sezioni.at(-1).link.href = "/teoria/capitolo-4/"; })), /non porta a nessuna pagina/);
+  ha(prova((d) => cambia(d, "pulsazione-e-metro", (c) => { c.sezioni[0].paragrafi[0] = "Testo TODO"; })), /segnaposto/);
+  ha(prova((d) => cambia(d, "rigo-e-chiavi", (c) => { c.prerequisiti = ["pulsazione-e-metro"]; })), /deve venire prima/);
+  ha(prova((d) => cambia(d, "rigo-e-chiavi", (c) => { c.sezioni.find((s) => s.repertorio).repertorio.battuta = 9999; })), /battuta 9999 assente/);
+  ha(prova((d) => renameSync(path.join(d, "teoria", "rigo-e-chiavi.json"), path.join(d, "teoria", "chiavi.json"))), /nome del file deve essere l'id/);
+  ha(prova((d) => writeFileSync(path.join(d, "teoria", "clip", "rigo-e-chiavi.json"), JSON.stringify({ schema: 1, clip: { "do-centrale": { note: [[0, 100, 60, 300]], durata_ms: 200 } } }))), /nota non valida/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("curated/_comuni: lingue mancanti, credit e nome file", () => {
   const riga = { la: "Amen", it: "Amen", en: "Amen", es: "Amén", de: "Amen", fr: "Amen" };
   const ok = `comune: amen\ncredit: C\nlicense: L\nrighe:\n  - ${JSON.stringify(riga)}\n`;

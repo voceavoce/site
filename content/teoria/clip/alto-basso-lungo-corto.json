@@ -1,0 +1,471 @@
+{
+ "schema": 1,
+ "strumento": "pianoforte",
+ "clip": {
+  "altezza-grave-acuto": {
+   "note": [
+    [
+     0,
+     1000,
+     48
+    ],
+    [
+     1000,
+     1600,
+     72
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Una nota grave, poi una acuta"
+  },
+  "altezza-sale": {
+   "note": [
+    [
+     0,
+     500,
+     60
+    ],
+    [
+     500,
+     500,
+     62
+    ],
+    [
+     1000,
+     500,
+     64
+    ],
+    [
+     1500,
+     500,
+     65
+    ],
+    [
+     2000,
+     1600,
+     67
+    ]
+   ],
+   "durata_ms": 3950,
+   "didascalia": "Cinque note che salgono"
+  },
+  "altezza-scende": {
+   "note": [
+    [
+     0,
+     500,
+     67
+    ],
+    [
+     500,
+     500,
+     65
+    ],
+    [
+     1000,
+     500,
+     64
+    ],
+    [
+     1500,
+     500,
+     62
+    ],
+    [
+     2000,
+     1600,
+     60
+    ]
+   ],
+   "durata_ms": 3950,
+   "didascalia": "Cinque note che scendono"
+  },
+  "durata-corte": {
+   "note": [
+    [
+     0,
+     180,
+     67,
+     80
+    ],
+    [
+     500,
+     180,
+     67,
+     80
+    ],
+    [
+     1000,
+     180,
+     67,
+     80
+    ],
+    [
+     1500,
+     180,
+     67,
+     80
+    ]
+   ],
+   "durata_ms": 2030,
+   "didascalia": "Quattro suoni corti, staccati",
+   "strumento": "organo"
+  },
+  "durata-lunghe": {
+   "note": [
+    [
+     0,
+     1800,
+     67,
+     80
+    ],
+    [
+     2100,
+     1800,
+     67,
+     80
+    ]
+   ],
+   "durata_ms": 4250,
+   "didascalia": "Due suoni lunghi",
+   "strumento": "organo"
+  },
+  "durata-corta-lunga": {
+   "note": [
+    [
+     0,
+     220,
+     67,
+     80
+    ],
+    [
+     500,
+     220,
+     67,
+     80
+    ],
+    [
+     1000,
+     2000,
+     67,
+     80
+    ]
+   ],
+   "durata_ms": 3350,
+   "didascalia": "Corto, corto, lungo",
+   "strumento": "organo"
+  },
+  "intensita-piano-forte": {
+   "note": [
+    [
+     0,
+     1200,
+     60,
+     32
+    ],
+    [
+     1200,
+     1600,
+     60,
+     118
+    ]
+   ],
+   "durata_ms": 3150,
+   "didascalia": "La stessa nota, prima piano e poi forte"
+  },
+  "intensita-crescendo": {
+   "note": [
+    [
+     0,
+     450,
+     67,
+     24
+    ],
+    [
+     500,
+     450,
+     67,
+     40
+    ],
+    [
+     1000,
+     450,
+     67,
+     56
+    ],
+    [
+     1500,
+     450,
+     67,
+     74
+    ],
+    [
+     2000,
+     450,
+     67,
+     94
+    ],
+    [
+     2500,
+     450,
+     67,
+     116
+    ]
+   ],
+   "durata_ms": 3300,
+   "didascalia": "La stessa nota sei volte, sempre più forte"
+  },
+  "timbro-pianoforte": {
+   "note": [
+    [
+     0,
+     600,
+     67
+    ],
+    [
+     600,
+     600,
+     71
+    ],
+    [
+     1200,
+     1400,
+     74
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Sol, si, re al pianoforte"
+  },
+  "timbro-flauto": {
+   "note": [
+    [
+     0,
+     600,
+     67
+    ],
+    [
+     600,
+     600,
+     71
+    ],
+    [
+     1200,
+     1400,
+     74
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Le stesse tre note al flauto",
+   "strumento": "flauto"
+  },
+  "timbro-archi": {
+   "note": [
+    [
+     0,
+     600,
+     67
+    ],
+    [
+     600,
+     600,
+     71
+    ],
+    [
+     1200,
+     1400,
+     74
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Le stesse tre note agli archi",
+   "strumento": "archi"
+  },
+  "timbro-voce": {
+   "note": [
+    [
+     0,
+     600,
+     67
+    ],
+    [
+     600,
+     600,
+     71
+    ],
+    [
+     1200,
+     1400,
+     74
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Le stesse tre note con un suono di voce",
+   "strumento": "voce"
+  },
+  "voce-soprano": {
+   "note": [
+    [
+     0,
+     500,
+     67
+    ],
+    [
+     500,
+     500,
+     69
+    ],
+    [
+     1000,
+     500,
+     71
+    ],
+    [
+     1500,
+     500,
+     69
+    ],
+    [
+     2000,
+     1400,
+     67
+    ]
+   ],
+   "durata_ms": 3750,
+   "didascalia": "Nella zona del soprano",
+   "strumento": "voce"
+  },
+  "voce-contralto": {
+   "note": [
+    [
+     0,
+     500,
+     62
+    ],
+    [
+     500,
+     500,
+     64
+    ],
+    [
+     1000,
+     500,
+     66
+    ],
+    [
+     1500,
+     500,
+     64
+    ],
+    [
+     2000,
+     1400,
+     62
+    ]
+   ],
+   "durata_ms": 3750,
+   "didascalia": "Nella zona del contralto",
+   "strumento": "voce"
+  },
+  "voce-tenore": {
+   "note": [
+    [
+     0,
+     500,
+     57
+    ],
+    [
+     500,
+     500,
+     59
+    ],
+    [
+     1000,
+     500,
+     61
+    ],
+    [
+     1500,
+     500,
+     59
+    ],
+    [
+     2000,
+     1400,
+     57
+    ]
+   ],
+   "durata_ms": 3750,
+   "didascalia": "Nella zona del tenore",
+   "strumento": "voce"
+  },
+  "voce-basso": {
+   "note": [
+    [
+     0,
+     500,
+     50
+    ],
+    [
+     500,
+     500,
+     52
+    ],
+    [
+     1000,
+     500,
+     54
+    ],
+    [
+     1500,
+     500,
+     52
+    ],
+    [
+     2000,
+     1400,
+     50
+    ]
+   ],
+   "durata_ms": 3750,
+   "didascalia": "Nella zona del basso",
+   "strumento": "voce"
+  },
+  "stessa-melodia-ottava": {
+   "note": [
+    [
+     0,
+     500,
+     67
+    ],
+    [
+     500,
+     500,
+     69
+    ],
+    [
+     1000,
+     500,
+     71
+    ],
+    [
+     1500,
+     500,
+     55
+    ],
+    [
+     2000,
+     500,
+     57
+    ],
+    [
+     2500,
+     1400,
+     59
+    ]
+   ],
+   "durata_ms": 4250,
+   "didascalia": "Tre note in alto, poi le stesse un'ottava sotto",
+   "strumento": "voce"
+  }
+ }
+}

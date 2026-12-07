@@ -28,6 +28,9 @@ permalink: /teoria/index.html
 </ul>
 
 <h2>I capitoli</h2>
+{%- if teoria.mancanti.length %}
+<p class="teoria__mancanti" data-teoria-mancanti>{% if teoria.mancanti.length == 1 %}Il capitolo {{ teoria.mancanti[0] }} è in preparazione{% else %}I capitoli {% for n in teoria.mancanti %}{{ n }}{% if loop.revindex == 2 %} e {% elif not loop.last %}, {% endif %}{% endfor %} sono in preparazione{% endif %}: per ora la numerazione salta, ma ogni capitolo si legge anche da solo.</p>
+{%- endif %}
 <ul class="teoria-schede">
 {%- for cap in teoria.capitoli %}
   <li class="scheda-capitolo" data-gioco-scheda="{{ cap.id }}">

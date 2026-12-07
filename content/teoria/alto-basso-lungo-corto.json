@@ -1,0 +1,222 @@
+{
+  "id": "alto-basso-lungo-corto",
+  "ordine": 1,
+  "lingua": "it",
+  "titolo": "Alto, basso, lungo, corto",
+  "sintesi": "Le quattro qualità di ogni suono: altezza, durata, intensità e timbro. E le quattro voci del coro, dalla più acuta alla più grave.",
+  "descrizione": "Altezza, durata, intensità e timbro: le qualità del suono spiegate ai coristi con ascolti e un quiz. Soprano, contralto, tenore e basso, e perché uomini e donne cantano la stessa melodia a un'ottava di distanza.",
+  "durata_lettura_min": 8,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "distinguere un suono acuto da uno grave, uno lungo da uno corto, uno forte da uno piano;",
+    "sapere che cos'è il timbro, il «colore» di un suono;",
+    "conoscere le quattro voci del coro: soprano, contralto, tenore, basso;",
+    "capire perché uomini e donne cantano spesso la stessa melodia a un'ottava di distanza."
+  ],
+  "sezioni": [
+    {
+      "id": "altezza",
+      "titolo": "Alto e basso: l'altezza",
+      "paragrafi": [
+        "Ascolta la prima clip qui sotto: due note, una dopo l'altra. La prima è grave, la seconda è acuta. In musica «alto» e «basso» non vogliono dire forte o piano: dicono se un suono è acuto o grave. Questa qualità del suono si chiama altezza.",
+        "Quando una melodia va verso l'acuto si dice che sale; quando va verso il grave, che scende. Sul pianoforte le note gravi sono a sinistra e quelle acute a destra: guarda i tasti accesi sotto ogni ascolto."
+      ],
+      "clip": [
+        { "id": "altezza-grave-acuto", "didascalia": "Una nota grave, poi una acuta." },
+        { "id": "altezza-sale", "didascalia": "Cinque note che salgono." },
+        { "id": "altezza-scende", "didascalia": "Le stesse cinque note che scendono." }
+      ],
+      "riquadro": {
+        "titolo": "Per chi vuole di più",
+        "testo": "Un suono è una vibrazione: l'aria si muove avanti e indietro molte volte al secondo. Più le vibrazioni sono rapide, più il suono è acuto. Il la che di solito si usa per accordarsi vibra 440 volte al secondo."
+      }
+    },
+    {
+      "id": "durata",
+      "titolo": "Lungo e corto: la durata",
+      "paragrafi": [
+        "Un suono può durare un attimo o tanto tempo: è la sua durata. Ascolta prima i suoni corti, poi quelli lunghi, poi un piccolo ritmo: corto, corto, lungo.",
+        "Per queste clip abbiamo scelto l'organo, perché tiene il suono uguale finché il tasto resta abbassato. Il pianoforte invece, dopo il colpo, si spegne piano piano da solo.",
+        "Nel canto tenere una nota per tutta la sua durata, senza chiuderla in anticipo, è importante quanto prenderla giusta. Come si scrivono le durate lo vedrai in un capitolo successivo."
+      ],
+      "clip": [
+        { "id": "durata-corte", "didascalia": "Quattro suoni corti, staccati.", "tastiera": false },
+        { "id": "durata-lunghe", "didascalia": "Due suoni lunghi.", "tastiera": false },
+        { "id": "durata-corta-lunga", "didascalia": "Corto, corto, lungo: sempre la stessa nota.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "intensita",
+      "titolo": "Forte e piano: l'intensità",
+      "paragrafi": [
+        "L'intensità dice quanto un suono è forte o piano. Attenzione alle parole: nella vita di tutti i giorni «alza la voce» vuol dire «parla più forte», ma in musica alzare vuol dire andare verso l'acuto. Forte e piano sono una cosa, acuto e grave un'altra.",
+        "Quando un suono diventa a poco a poco più forte si dice crescendo; quando diventa a poco a poco più piano, diminuendo. Nella partitura il forte si scrive con la lettera f e il piano con la lettera p."
+      ],
+      "clip": [
+        { "id": "intensita-piano-forte", "didascalia": "La stessa nota, prima piano e poi forte." },
+        { "id": "intensita-crescendo", "didascalia": "La stessa nota sei volte, in crescendo.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "timbro",
+      "titolo": "Il colore del suono: il timbro",
+      "paragrafi": [
+        "Ascolta le quattro clip: sono le stesse tre note, sol, si e re, alla stessa altezza e con la stessa durata, suonate da strumenti diversi. Che cosa cambia? Il colore del suono, che si chiama timbro.",
+        "È grazie al timbro che riconosci la voce di un amico al telefono prima ancora che dica chi è: ogni voce ha il suo. Anche in un coro ogni cantante ha il suo timbro, e una sezione lavora perché le voci si fondano in un suono solo."
+      ],
+      "clip": [
+        { "id": "timbro-pianoforte", "didascalia": "Sol, si, re al pianoforte.", "tastiera": false },
+        { "id": "timbro-flauto", "didascalia": "Le stesse note al flauto.", "tastiera": false },
+        { "id": "timbro-archi", "didascalia": "Le stesse note agli archi.", "tastiera": false },
+        { "id": "timbro-voce", "didascalia": "Le stesse note con un suono di voce.", "tastiera": false }
+      ],
+      "riquadro": {
+        "titolo": "Da sapere",
+        "testo": "Il suono di voce delle clip di questo capitolo viene dal sintetizzatore del sito: non è un cantante vero. Le voci cantate le trovi nel brano proposto più avanti, nel riquadro «Nel repertorio»."
+      }
+    },
+    {
+      "id": "voci",
+      "titolo": "Soprano, contralto, tenore, basso",
+      "paragrafi": [
+        "Un coro a quattro voci divide i cantanti in quattro sezioni, dalla più acuta alla più grave: soprano, contralto, tenore e basso. Soprani e contralti sono di solito voci femminili, o di ragazzi prima della muta; tenori e bassi sono voci maschili.",
+        "Le clip qui sotto suonano la stessa piccola frase nella zona in cui ogni voce canta più spesso nei brani del nostro catalogo: l'abbiamo misurato su tutte le note delle parti già pubblicate.",
+        "Il contralto canta un po' più in basso del soprano, il tenore più in basso del contralto e il basso più in basso di tutti. Le zone però si sovrappongono: molte note del contralto le canta anche il tenore."
+      ],
+      "clip": [
+        { "id": "voce-soprano", "didascalia": "Nella zona del soprano.", "tastiera": false },
+        { "id": "voce-contralto", "didascalia": "Nella zona del contralto.", "tastiera": false },
+        { "id": "voce-tenore", "didascalia": "Nella zona del tenore.", "tastiera": false },
+        { "id": "voce-basso", "didascalia": "Nella zona del basso.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "ottava",
+      "titolo": "La stessa melodia, un'ottava sotto",
+      "paragrafi": [
+        "Quando uomini e donne cantano insieme la stessa melodia, di solito gli uomini la cantano un'ottava sotto: le stesse note, più gravi. Ascolta: tre note in alto, poi le stesse tre un'ottava più in basso. Sembrano la stessa melodia, solo più scura.",
+        "Un'ottava è la distanza tra una nota e la prima nota più acuta con lo stesso nome: per esempio da un do al do successivo. La ritroverai nel capitolo 8, «Gli intervalli»."
+      ],
+      "clip": [
+        { "id": "stessa-melodia-ottava", "didascalia": "Tre note in alto, poi le stesse un'ottava sotto.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Musica est Dei donum optimi di Orlando di Lasso è un canone: le quattro voci cantano la stessa melodia, una dopo l'altra. Il soprano comincia da solo alla battuta 1. Alla battuta 3 entra il contralto, con le stesse note del soprano; alla battuta 5 il tenore, un'ottava sotto; alla battuta 7 il basso, con le stesse note del tenore. Alla fine le quattro voci chiudono insieme su una nota lunga, anche se chi è entrato dopo non ha finito la melodia. Ascolta l'inizio e conta le entrate: soprano e contralto qui cantano proprio le stesse note, quindi se senti arrivare il contralto lo stai riconoscendo dal timbro.",
+        "brano": "musica-est-dei-donum-optimi-lasso",
+        "voce": "S",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Apri la tastiera di allenamento: suona un tasto a sinistra e uno a destra e ascolta la differenza di altezza. Poi cerca una nota comoda per la tua voce e cantala.",
+        "Sulla nota che hai scelto cambia una cosa sola alla volta: prima canta più forte e più piano, poi più lungo e più corto, sempre alla stessa altezza. Se l'altezza ti scappa quando canti forte, è normale: è proprio la cosa da allenare.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "cosa-alto", "tipo": "scelta", "livello": 1,
+      "testo": "In musica, che cosa vuol dire che un suono è «alto»?",
+      "opzioni": ["Che è acuto", "Che è forte", "Che dura tanto", "Che lo suona il pianoforte"],
+      "giusta": 0,
+      "spiegazione": "Alto vuol dire acuto, basso vuol dire grave. Forte e piano sono un'altra cosa: l'intensità."
+    },
+    {
+      "id": "ascolta-grave-acuto", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: la seconda nota è più acuta o più grave della prima?",
+      "clip": ["altezza-grave-acuto"],
+      "opzioni": ["Più acuta", "Più grave"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Più acuta: la prima è un do grave, la seconda un do due ottave sopra."
+    },
+    {
+      "id": "ascolta-forte", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta la stessa nota suonata due volte. La seconda è più forte o più piano?",
+      "clip": ["intensita-piano-forte"],
+      "opzioni": ["Più forte", "Più piano"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Più forte: l'altezza non cambia, cambia l'intensità."
+    },
+    {
+      "id": "ascolta-scende", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: la melodia sale o scende?",
+      "clip": ["altezza-scende"],
+      "opzioni": ["Sale", "Scende"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Scende: ogni nota è più grave di quella prima."
+    },
+    {
+      "id": "voce-grave", "tipo": "scelta", "livello": 1,
+      "testo": "Qual è la voce più grave del coro a quattro voci?",
+      "opzioni": ["Soprano", "Contralto", "Tenore", "Basso"],
+      "giusta": 3, "fisse": true,
+      "spiegazione": "Il basso. Dall'acuto al grave: soprano, contralto, tenore, basso."
+    },
+    {
+      "id": "ascolta-lungo", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta tre suoni. Quale dura di più?",
+      "clip": ["durata-corta-lunga"],
+      "opzioni": ["Il primo", "Il secondo", "Il terzo"],
+      "giusta": 2, "fisse": true,
+      "spiegazione": "Il terzo: i primi due sono corti, il terzo è lungo. L'altezza resta sempre la stessa."
+    },
+    {
+      "id": "chi-e-chi", "tipo": "scelta", "livello": 2,
+      "testo": "Due persone cantano la stessa nota, forte uguale e per lo stesso tempo. Che cosa ti fa capire chi è chi?",
+      "opzioni": ["L'altezza", "La durata", "Il timbro", "L'intensità"],
+      "giusta": 2,
+      "spiegazione": "Il timbro, il colore della voce: ognuno ha il suo, anche sulla stessa nota."
+    },
+    {
+      "id": "ascolta-timbro", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta A e poi B: stesse note, stessa durata. Che cosa cambia?",
+      "clip": ["timbro-flauto", "timbro-archi"],
+      "opzioni": ["L'altezza", "Il timbro", "La durata"],
+      "giusta": 1,
+      "spiegazione": "Il timbro: A è un flauto, B sono gli archi. Le note e le durate sono le stesse."
+    },
+    {
+      "id": "piu-piano", "tipo": "scelta", "livello": 2,
+      "testo": "Il direttore dice: «più piano». Che cosa cambi?",
+      "opzioni": ["L'intensità: canti meno forte", "L'altezza: canti più grave", "La durata: canti più corto", "Il timbro: canti con un'altra voce"],
+      "giusta": 0,
+      "spiegazione": "Piano riguarda l'intensità. Le note restano le stesse, alla stessa altezza."
+    },
+    {
+      "id": "crescendo", "tipo": "scelta", "livello": 2,
+      "testo": "Che cosa vuol dire «crescendo»?",
+      "opzioni": ["Il suono diventa a poco a poco più forte", "Il suono diventa a poco a poco più acuto", "Ogni nota dura più della precedente", "Entrano sempre più voci"],
+      "giusta": 0,
+      "spiegazione": "Crescendo riguarda l'intensità: più forte, a poco a poco. Il contrario è diminuendo."
+    },
+    {
+      "id": "ascolta-zona", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta questa frase. In quale zona sta?",
+      "clip": ["voce-basso"],
+      "opzioni": ["Soprano", "Contralto", "Tenore", "Basso"],
+      "giusta": 3, "fisse": true,
+      "spiegazione": "Basso: la frase gira attorno al mi sotto il do centrale, la zona dove il basso canta più spesso nei nostri brani."
+    },
+    {
+      "id": "ascolta-piu-acuta", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta A e poi B. Quale delle due frasi è più acuta?",
+      "clip": ["voce-soprano", "voce-tenore"],
+      "opzioni": ["A", "B"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "A, nella zona del soprano. B è nella zona del tenore, più grave."
+    },
+    {
+      "id": "ottava", "tipo": "scelta", "livello": 3,
+      "testo": "Uomini e donne cantano insieme la stessa melodia. Di solito gli uomini…",
+      "opzioni": ["la cantano un'ottava sotto: stesse note, più gravi", "la cantano un'ottava sopra", "la cantano più forte", "la cantano più lenta"],
+      "giusta": 0,
+      "spiegazione": "Le voci maschili sono più gravi: cantano la stessa melodia un'ottava sotto, come il tenore e il basso nel canone di Lasso."
+    }
+  ]
+}

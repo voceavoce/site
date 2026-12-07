@@ -10,7 +10,7 @@ pagination:
 <p class="eyebrow">Teoria · Capitolo {{ cap.ordine }}</p>
 <h1 data-pagefind-meta="title">{{ cap.titolo }}</h1>
 <p class="lead">{{ cap.sintesi }}</p>
-<p class="meta">{{ cap.durata_lettura_min }} minuti di lettura · ascolti al pianoforte · quiz di {{ cap.domande.length }} domande</p>
+<p class="meta">{{ cap.durata_lettura_min }} minuti di lettura · ascolti{% if cap.soloPianoforte %} al pianoforte{% endif %} · quiz di {{ cap.domande.length }} domande</p>
 {%- if cap.prima.length %}
 <p class="teoria__prima">Se non l'hai ancora letto, parti da {% for p in cap.prima %}<a href="{{ p.url }}">capitolo {{ p.ordine }}, «{{ p.titolo }}»</a>{% if not loop.last %} e {% endif %}{% endfor %}.</p>
 {%- endif %}
@@ -35,10 +35,13 @@ pagination:
   <h2 id="{{ s.id }}-t">{{ s.titolo }}</h2>
   {%- for p in s.paragrafi %}<p>{{ p }}</p>{% endfor %}
   {%- if s.link %}<p><a class="btn" href="{{ s.link.href }}">{{ s.link.testo }}</a></p>{% endif %}
+  {%- if s.figura %}
+  <figure class="figura" id="{{ s.id }}-figura"><img src="{{ s.figura.src }}" alt="{{ s.figura.alt }}" width="{{ s.figura.larghezza }}" height="{{ s.figura.altezza }}" loading="lazy" decoding="async"><figcaption>{{ s.figura.didascalia }}</figcaption></figure>
+  {%- endif %}
   {%- if s.clip %}
   <ul class="clip" data-pagefind-ignore>
     {%- for c in s.clip %}
-    <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="{{ teoria.clip.clip[c.id].mp3 }}" aria-label="{{ c.didascalia }}"></audio>{% if teoria.clip.clip[c.id] %}{{ teoria.clip.clip[c.id].note | tastiera(c.id, c.nomi) | safe }}<a class="clip__prova" href="/teoria/strumento/?note={{ teoria.clip.clip[c.id].note | paramNote }}">Provala sulla tastiera<span class="sr-only">: {{ c.didascalia }}</span></a>{% endif %}</li>
+    <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="{{ teoria.clip.clip[c.id].mp3 }}" aria-label="{{ c.didascalia }}"></audio>{% if teoria.clip.clip[c.id] and c.tastiera !== false %}{{ teoria.clip.clip[c.id].note | tastiera(c.id, c.nomi) | safe }}<a class="clip__prova" href="/teoria/strumento/?note={{ teoria.clip.clip[c.id].note | paramNote }}">Provala sulla tastiera<span class="sr-only">: {{ c.didascalia }}</span></a>{% endif %}</li>
     {%- endfor %}
   </ul>
   {%- endif %}
