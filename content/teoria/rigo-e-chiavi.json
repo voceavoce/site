@@ -1,0 +1,228 @@
+{
+  "id": "rigo-e-chiavi",
+  "ordine": 2,
+  "prerequisiti": ["alto-basso-lungo-corto"],
+  "lingua": "it",
+  "titolo": "Il rigo e le chiavi",
+  "sintesi": "Cinque righe, quattro spazi e un segno all'inizio: come si leggono le note in chiave di violino, in chiave di basso e nella chiave del tenore.",
+  "descrizione": "Il rigo, la chiave di violino, la chiave di basso e la chiave di violino con l'8 dei tenori: capitolo di teoria musicale per coristi, con figure sul rigo, ascolti al pianoforte e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sapere come si contano righe e spazi del rigo;",
+    "leggere le note in chiave di violino e in chiave di basso;",
+    "trovare il do centrale nelle due chiavi;",
+    "capire la chiave del tenore: la chiave di violino con l'8 sotto."
+  ],
+  "sezioni": [
+    {
+      "id": "rigo",
+      "titolo": "Il rigo: cinque righe, quattro spazi",
+      "paragrafi": [
+        "Nel capitolo 1 hai sentito che un suono può essere acuto o grave. Per scriverlo si usa il rigo, o pentagramma: cinque righe orizzontali con quattro spazi in mezzo. Righe e spazi si contano dal basso verso l'alto: la prima riga è quella più in basso.",
+        "Ogni nota sta su una riga, che la attraversa, oppure in uno spazio. Più la nota è in alto sul rigo, più è acuta. Da una riga allo spazio subito sopra si sale di un gradino: è la nota successiva.",
+        "Quando una nota è troppo acuta o troppo grave per stare nel rigo, si aggiungono piccole righe solo per lei: si chiamano tagli addizionali."
+      ],
+      "figura": {
+        "id": "rigo-scala",
+        "alt": "Rigo in chiave di violino con otto note, da sinistra a destra sempre più in alto: la prima sta sotto il rigo su un piccolo taglio addizionale, la seconda appena sotto il rigo, le altre salgono alternando riga e spazio.",
+        "didascalia": "La scala di do, da do4 a do5: ogni nota sta un gradino più in alto della precedente. Il primo do ha bisogno di un taglio addizionale."
+      },
+      "clip": [
+        { "id": "scala-do-su", "didascalia": "La scala di do: ascolta come sale, un gradino alla volta." }
+      ]
+    },
+    {
+      "id": "violino",
+      "titolo": "La chiave di violino",
+      "paragrafi": [
+        "Il rigo da solo non dice quali note sono: serve una chiave, il segno all'inizio del rigo. La chiave di violino, detta anche chiave di sol, si avvolge attorno alla seconda riga e dice: su questa riga c'è il sol, quello subito sopra il do centrale (sol4).",
+        "Da lì si contano tutte le altre note, un gradino alla volta. Sulle cinque righe, dal basso: mi, sol, si, re, fa. Nei quattro spazi: fa, la, do, mi.",
+        "Nel coro leggono in chiave di violino i soprani e i contralti."
+      ],
+      "figura": {
+        "id": "violino-righe-spazi",
+        "alt": "Rigo in chiave di violino diviso in due battute: nella prima cinque note, una su ogni riga dal basso verso l'alto, con la seconda colorata di rosso; nella seconda quattro note, una in ogni spazio.",
+        "didascalia": "Sulle righe: mi, sol (in rosso: la nota della chiave), si, re, fa. Negli spazi: fa, la, do, mi."
+      },
+      "clip": [
+        { "id": "chiave-violino-sol4", "didascalia": "Il sol della seconda riga: sol4." },
+        { "id": "righe-violino", "didascalia": "Le note sulle righe: mi, sol, si, re, fa." },
+        { "id": "spazi-violino", "didascalia": "Le note negli spazi: fa, la, do, mi." }
+      ]
+    },
+    {
+      "id": "basso",
+      "titolo": "La chiave di basso",
+      "paragrafi": [
+        "Le voci gravi, in chiave di violino, avrebbero bisogno di tanti tagli addizionali sotto il rigo. Per loro c'è la chiave di basso, o chiave di fa: i suoi due punti stanno sopra e sotto la quarta riga e dicono: su questa riga c'è il fa, quello sotto il do centrale (fa3).",
+        "Sulle cinque righe, dal basso: sol, si, re, fa, la. Nei quattro spazi: la, do, mi, sol. Nel coro leggono in chiave di basso i bassi."
+      ],
+      "figura": {
+        "id": "basso-righe-spazi",
+        "alt": "Rigo in chiave di basso diviso in due battute: nella prima cinque note, una su ogni riga dal basso verso l'alto, con la quarta colorata di rosso; nella seconda quattro note, una in ogni spazio.",
+        "didascalia": "Sulle righe: sol, si, re, fa (in rosso: la nota della chiave), la. Negli spazi: la, do, mi, sol."
+      },
+      "clip": [
+        { "id": "chiave-basso-fa3", "didascalia": "Il fa della quarta riga: fa3." },
+        { "id": "righe-basso", "didascalia": "Le note sulle righe: sol, si, re, fa, la." },
+        { "id": "spazi-basso", "didascalia": "Le note negli spazi: la, do, mi, sol." }
+      ],
+      "riquadro": {
+        "titolo": "Per chi vuole di più",
+        "testo": "Le chiavi vengono da due lettere. Nella notazione con le lettere, usata per esempio in inglese, le note si chiamano C D E F G A B: G è il sol e F è il fa. La chiave di sol è una G trasformata nei secoli, la chiave di fa una F."
+      }
+    },
+    {
+      "id": "do-centrale",
+      "titolo": "Il do centrale, tra le due chiavi",
+      "paragrafi": [
+        "Il do centrale (do4) è il do che sta più o meno a metà della tastiera del pianoforte. In chiave di violino si scrive su un taglio addizionale sotto il rigo; in chiave di basso su un taglio addizionale sopra il rigo. È la stessa nota e lo stesso tasto.",
+        "Nella musica per pianoforte i due righi sono uniti da una graffa: la mano destra legge di solito il rigo di sopra, in chiave di violino, e la sinistra quello di sotto, in chiave di basso. Il do centrale fa da ponte tra i due."
+      ],
+      "figura": {
+        "id": "do-centrale",
+        "alt": "Due righi uniti da una graffa, sopra in chiave di violino e sotto in chiave di basso. Tra i due righi due note rosse, ognuna su un piccolo taglio addizionale: una appena sotto il rigo di sopra, una appena sopra il rigo di sotto.",
+        "didascalia": "Il do centrale nelle due chiavi: un taglio sotto il rigo di violino, un taglio sopra il rigo di basso."
+      },
+      "clip": [
+        { "id": "do-centrale", "didascalia": "Il do centrale: do4." }
+      ]
+    },
+    {
+      "id": "tenore",
+      "titolo": "La chiave del tenore: violino con l'8",
+      "paragrafi": [
+        "Il tenore canta più in basso del contralto e più in alto del basso. Nelle edizioni moderne la sua parte si scrive di solito in chiave di violino con un piccolo 8 sotto: le note si leggono come in chiave di violino, ma suonano un'ottava sotto.",
+        "Così il sol sulla seconda riga, che per un soprano è sol4, per un tenore è sol3: stesso posto sul rigo, stesso nome, un'ottava più grave. Il tenore legge comodo, con pochi tagli addizionali, e canta nella sua zona.",
+        "In alcune edizioni la parte del tenore è in chiave di violino senza l'8: si canta lo stesso un'ottava sotto."
+      ],
+      "figura": {
+        "id": "chiave-tenore",
+        "alt": "Due righi uno sopra l'altro, tutti e due in chiave di violino; quello di sotto ha un piccolo 8 sotto la chiave. In entrambi c'è una nota sulla seconda riga, quella del rigo di sotto colorata di rosso.",
+        "didascalia": "La stessa nota sulla seconda riga: in chiave di violino è sol4, con l'8 sotto è sol3, un'ottava più grave."
+      },
+      "clip": [
+        { "id": "sol4-sol3", "didascalia": "Sol4, poi sol3: lo stesso sol scritto senza e con l'8." },
+        { "id": "sol-tenore", "didascalia": "Il sol che canta il tenore quando lo legge sulla seconda riga: sol3." }
+      ]
+    },
+    {
+      "id": "tre-chiavi",
+      "titolo": "Lo stesso suono in tre chiavi",
+      "paragrafi": [
+        "Il sol3 si può scrivere in tre modi. In chiave di violino starebbe sotto il rigo, con due tagli addizionali; nella chiave del tenore sta sulla seconda riga; in chiave di basso nel quarto spazio, l'ultimo in alto. Cambia il posto sul rigo, il suono è sempre lo stesso.",
+        "Per questo, quando due voci cantano la stessa nota, sulla carta la nota può stare in posti diversi: dipende dalla chiave di ognuna."
+      ],
+      "figura": {
+        "id": "sol3-tre-chiavi",
+        "alt": "Tre righi uno sopra l'altro: chiave di violino, chiave di violino con l'8 sotto, chiave di basso. In ognuno la stessa nota: nel primo sotto il rigo con due tagli addizionali, nel secondo sulla seconda riga, nel terzo nell'ultimo spazio in alto. Le ultime due sono rosse.",
+        "didascalia": "Sol3 in chiave di violino, nella chiave del tenore e in chiave di basso: tre posti diversi, lo stesso suono."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nel Sicut cervus di Palestrina il tenore comincia da solo: alla battuta 1 canta un sol3 su «Si-», scritto sulla seconda riga della chiave di violino con l'8. Alla battuta 4 entra il soprano con lo stesso inizio di melodia: il suo sol è sulla stessa seconda riga, ma la sua chiave non ha l'8, e suona un'ottava sopra (sol4). Alla battuta 6 entra il basso, ancora su «Si-»: canta lo stesso sol3 del tenore, scritto nel quarto spazio della chiave di basso.",
+        "brano": "sicut-cervus-palestrina",
+        "voce": "T",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Prendi la tua parte e guarda la chiave all'inizio del rigo: violino, violino con l'8 o basso. Cerca la nota della chiave, sol o fa, e conta da lì un gradino alla volta fino alla prima nota che canti. Poi suonala sulla tastiera di allenamento e cantala.",
+        "Un aiuto: impara a memoria le note delle righe, mi sol si re fa in chiave di violino e sol si re fa la in chiave di basso. Le note degli spazi stanno in mezzo.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "quante-righe", "tipo": "scelta", "livello": 1,
+      "testo": "Quante righe ha il rigo?",
+      "opzioni": ["Quattro", "Cinque", "Sei", "Sette"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Cinque righe e quattro spazi, contati dal basso verso l'alto."
+    },
+    {
+      "id": "piu-in-alto", "tipo": "scelta", "livello": 1,
+      "testo": "Più una nota è in alto sul rigo, più è…",
+      "opzioni": ["acuta", "forte", "lunga", "grave"],
+      "giusta": 0,
+      "spiegazione": "Più acuta. Il posto sul rigo dice l'altezza, non la durata né l'intensità."
+    },
+    {
+      "id": "chiave-di-sol", "tipo": "scelta", "livello": 1,
+      "testo": "La chiave di violino si chiama anche chiave di…",
+      "opzioni": ["do", "fa", "sol", "re"],
+      "giusta": 2,
+      "spiegazione": "Chiave di sol: si avvolge attorno alla seconda riga, dove sta il sol."
+    },
+    {
+      "id": "chi-basso", "tipo": "scelta", "livello": 1,
+      "testo": "Nel coro, chi legge di solito in chiave di basso?",
+      "opzioni": ["I soprani", "I contralti", "I bassi", "Tutti"],
+      "giusta": 2,
+      "spiegazione": "I bassi. Soprani e contralti leggono in chiave di violino, i tenori in chiave di violino con l'8."
+    },
+    {
+      "id": "seconda-riga", "tipo": "scelta", "livello": 2,
+      "testo": "In chiave di violino, che nota c'è sulla seconda riga dal basso?",
+      "opzioni": ["Mi", "Sol", "Si", "Fa"],
+      "giusta": 1,
+      "spiegazione": "Sol: è la riga attorno a cui si avvolge la chiave di violino."
+    },
+    {
+      "id": "quarta-riga", "tipo": "scelta", "livello": 2,
+      "testo": "In chiave di basso, che nota c'è sulla quarta riga dal basso?",
+      "opzioni": ["Fa", "Sol", "Re", "La"],
+      "giusta": 0,
+      "spiegazione": "Fa: i due punti della chiave di basso stanno sopra e sotto la quarta riga."
+    },
+    {
+      "id": "spazi-violino", "tipo": "scelta", "livello": 2,
+      "testo": "In chiave di violino, quali note stanno nei quattro spazi, dal basso?",
+      "opzioni": ["Fa, la, do, mi", "Mi, sol, si, re", "La, do, mi, sol", "Sol, si, re, fa"],
+      "giusta": 0,
+      "spiegazione": "Fa, la, do, mi. Sulle righe invece ci sono mi, sol, si, re, fa."
+    },
+    {
+      "id": "do-centrale", "tipo": "scelta", "livello": 2,
+      "testo": "Dove si scrive il do centrale in chiave di violino?",
+      "opzioni": ["Sulla prima riga", "Su un taglio addizionale sotto il rigo", "Nel terzo spazio", "Su un taglio addizionale sopra il rigo"],
+      "giusta": 1,
+      "spiegazione": "Su un taglio addizionale sotto il rigo. In chiave di basso, invece, su un taglio sopra il rigo."
+    },
+    {
+      "id": "otto", "tipo": "scelta", "livello": 3,
+      "testo": "Il tenore legge una chiave di violino con un piccolo 8 sotto. Che cosa vuol dire?",
+      "opzioni": ["Le note suonano un'ottava sotto", "Le note suonano un'ottava sopra", "Il brano ha otto battute", "Bisogna contare fino a otto"],
+      "giusta": 0,
+      "spiegazione": "Si legge come in chiave di violino, ma ogni nota suona un'ottava sotto: il sol della seconda riga è sol3."
+    },
+    {
+      "id": "ascolta-tenore", "tipo": "ascolto", "livello": 3,
+      "testo": "Un sol scritto sulla seconda riga. Ascolta A e poi B: quale canta il tenore che legge la chiave di violino con l'8?",
+      "clip": ["chiave-violino-sol4", "sol-tenore"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "B, il sol3: un'ottava sotto il sol4 che canterebbe un soprano leggendo la stessa riga."
+    },
+    {
+      "id": "righe-basso", "tipo": "scelta", "livello": 3,
+      "testo": "In chiave di basso, quali note stanno sulle cinque righe, dal basso?",
+      "opzioni": ["Sol, si, re, fa, la", "Mi, sol, si, re, fa", "La, do, mi, sol, si", "Fa, la, do, mi, sol"],
+      "giusta": 0,
+      "spiegazione": "Sol, si, re, fa, la. La quarta riga è il fa della chiave."
+    },
+    {
+      "id": "stesso-suono", "tipo": "scelta", "livello": 3,
+      "testo": "In chiave di basso il sol3 sta nel quarto spazio. E nella chiave di violino con l'8 del tenore?",
+      "opzioni": ["Sulla seconda riga", "Nel quarto spazio", "Sotto il rigo, con due tagli addizionali", "Sulla quinta riga"],
+      "giusta": 0,
+      "spiegazione": "Sulla seconda riga, come il sol della chiave di violino, ma un'ottava sotto. Sotto il rigo con due tagli starebbe nella chiave di violino senza l'8."
+    }
+  ]
+}

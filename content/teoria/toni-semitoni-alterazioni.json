@@ -1,6 +1,7 @@
 {
   "id": "toni-semitoni-alterazioni",
   "ordine": 6,
+  "prerequisiti": ["rigo-e-chiavi"],
   "lingua": "it",
   "titolo": "Toni, semitoni, alterazioni",
   "sintesi": "Il passo più piccolo tra due note, i segni che alzano o abbassano un suono e fino a dove valgono nella battuta.",

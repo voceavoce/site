@@ -1,0 +1,180 @@
+{
+ "schema": 1,
+ "strumento": "pianoforte",
+ "clip": {
+  "chiave-violino-sol4": {
+   "note": [
+    [
+     0,
+     1600,
+     67
+    ]
+   ],
+   "durata_ms": 1950,
+   "didascalia": "Il sol della chiave di violino (sol4)"
+  },
+  "righe-violino": {
+   "note": [
+    [
+     0,
+     600,
+     64
+    ],
+    [
+     600,
+     600,
+     67
+    ],
+    [
+     1200,
+     600,
+     71
+    ],
+    [
+     1800,
+     600,
+     74
+    ],
+    [
+     2400,
+     1600,
+     77
+    ]
+   ],
+   "durata_ms": 4350,
+   "didascalia": "Le note sulle righe in chiave di violino"
+  },
+  "spazi-violino": {
+   "note": [
+    [
+     0,
+     600,
+     65
+    ],
+    [
+     600,
+     600,
+     69
+    ],
+    [
+     1200,
+     600,
+     72
+    ],
+    [
+     1800,
+     1600,
+     76
+    ]
+   ],
+   "durata_ms": 3750,
+   "didascalia": "Le note negli spazi in chiave di violino"
+  },
+  "chiave-basso-fa3": {
+   "note": [
+    [
+     0,
+     1600,
+     53
+    ]
+   ],
+   "durata_ms": 1950,
+   "didascalia": "Il fa della chiave di basso (fa3)"
+  },
+  "righe-basso": {
+   "note": [
+    [
+     0,
+     600,
+     43
+    ],
+    [
+     600,
+     600,
+     47
+    ],
+    [
+     1200,
+     600,
+     50
+    ],
+    [
+     1800,
+     600,
+     53
+    ],
+    [
+     2400,
+     1600,
+     57
+    ]
+   ],
+   "durata_ms": 4350,
+   "didascalia": "Le note sulle righe in chiave di basso"
+  },
+  "spazi-basso": {
+   "note": [
+    [
+     0,
+     600,
+     45
+    ],
+    [
+     600,
+     600,
+     48
+    ],
+    [
+     1200,
+     600,
+     52
+    ],
+    [
+     1800,
+     1600,
+     55
+    ]
+   ],
+   "durata_ms": 3750,
+   "didascalia": "Le note negli spazi in chiave di basso"
+  },
+  "do-centrale": {
+   "note": [
+    [
+     0,
+     1600,
+     60
+    ]
+   ],
+   "durata_ms": 1950,
+   "didascalia": "Il do centrale (do4)"
+  },
+  "sol-tenore": {
+   "note": [
+    [
+     0,
+     1600,
+     55
+    ]
+   ],
+   "durata_ms": 1950,
+   "didascalia": "Il sol sulla seconda riga nella chiave del tenore: suona sol3"
+  },
+  "sol4-sol3": {
+   "note": [
+    [
+     0,
+     1000,
+     67
+    ],
+    [
+     1000,
+     1600,
+     55
+    ]
+   ],
+   "durata_ms": 2950,
+   "didascalia": "Sol4, poi sol3: la stessa nota un'ottava sotto"
+  }
+ }
+}
