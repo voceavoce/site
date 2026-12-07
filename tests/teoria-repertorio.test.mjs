@@ -964,3 +964,133 @@ test("capitolo 18: O magnum mysterium (Byrd) bb. 18-21 «ut animalia»: T b. 18,
   }
   assert.deepEqual(noteTra(slug, "T", 18, 20).map((n) => n[2]).slice(1, 7), [67, 62, 63, 58, 60, 62]);
 });
+
+// --- Capitolo 19 «Parola e musica»: sillabe sotto le note, accenti, respiri, voce per voce ---------------------------
+/** La scrittura di una figura (teoria_figure della pipeline) come la restituisce `scritte`: senza le note in evidenza
+ * («*»), le travature («[ ]»), le dinamiche («!p») e i segni di sillaba che continua o si estende («-», «_»). */
+const comeScritto = (righe) => righe.map((r) => r.split(" ").filter((t) => t && t !== "[" && t !== "]" && !t.startsWith("!"))
+  .join(" ").replace(/\*/g, "").replace(/[-_]»/g, "»").replace(/ \]/g, ""));
+/** Ogni nota o pausa di una parte, in ordine: {k: battuta, pausa, respiro, testo, sillabico, inizio (semiminime dall'inizio della battuta), durata}. */
+function sequenza(slug, voce) {
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
+  const out = [];
+  let div = 1;
+  for (const m of doc.querySelectorAll(`part[id="${sp.getAttribute("id")}"] > measure`)) {
+    div = Number(m.querySelector(":scope > attributes > divisions")?.textContent || div);
+    let t = 0;
+    for (const n of m.querySelectorAll(":scope > note")) {
+      if (n.querySelector("chord")) continue;
+      const d = Number(n.querySelector("duration")?.textContent || 0) / div;
+      out.push({ k: Number(m.getAttribute("number")), pausa: !!n.querySelector("rest"), respiro: !!n.querySelector("notations breath-mark"),
+        testo: n.querySelector("lyric text")?.textContent ?? null, sillabico: n.querySelector("lyric syllabic")?.textContent ?? null,
+        nome: n.querySelector("pitch") ? `${NOMI[n.querySelector("step").textContent]}${{ 1: "#", "-1": "b" }[n.querySelector("alter")?.textContent] || ""}${n.querySelector("octave").textContent}` : null,
+        inizio: t, durata: d });
+      t += d;
+    }
+  }
+  return out;
+}
+const sezione19 = (id) => capitolo("parola-e-musica").sezioni.find((s) => s.id === id);
+const DING = "ding-dong-merrily-on-high-wood";
+const CASULANA = "morir-non-puo-il-mio-cuore-casulana";
+
+test("capitolo 19: Ding dong, soprano bb. 2-5 sillabico (14 note, 14 sillabe), come la figura e nel player", () => {
+  const r = sezione19("sillabico").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: DING, voce: "S", battuta: 2 });
+  // teoria_figure.DING_DONG_SOPRANO_2_5
+  const FIG = ["sib4:4«Ding» sib4:4«dong!» [ do5:8«mer-» sib4:8«ri-» ] [ la4:8«ly» sol4:8«on» ]", "fa4:2.«high» fa4:4«in»",
+    "sol4:4«heav'n» sib4:4«the» sib4:4«bells» la4:4«are»", "sib4:2«ring-» sib4:2«ing:»"];
+  assert.deepEqual(scritte(DING, "S", [2, 3, 4, 5]), comeScritto(FIG));
+  const n = sequenza(DING, "S").filter((x) => x.k >= 2 && x.k <= 5 && !x.pausa);
+  assert.equal(n.length, 14);
+  assert.ok(n.every((x) => x.testo), "ogni nota ha la sua sillaba");
+  assert.equal(armatura(DING), -2);
+  assert.equal(noteTra(DING, "S", 2, 6).length, 14, "nel player: 14 note");
+  assert.match(r.testo, /quattordici note e quattordici sillabe/);
+});
+
+test("capitolo 19: Ding dong, soprano bb. 10-15: «Glo-» su 31 note, «ri» sull'ultima croma della b. 15", () => {
+  const r = sezione19("melisma").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: DING, voce: "S", battuta: 10 });
+  // teoria_figure.DING_DONG_SOPRANO_10_15
+  const FIG = ["fa5:4.«Glo-» mib5:8 [ re5:8 mib5:8 fa5:8 re5:8 ]", "mib5:4. re5:8 [ do5:8 re5:8 mib5:8 do5:8 ]",
+    "(re5:4. do5:8 [ sib4:8 do5:8 re5:8 sib4:8 ]", "do5:4. sib4:8 [ la4:8 sib4:8 do5:8 la4:8 ]", "sib4:4. la4:8 [ sol4:8 la4:8 sib4:8 sol4:8) ]",
+    "(la4:4. sol4:8)«ri-» fa4:4«a,» fa4:4«Ho-»"];
+  assert.deepEqual(scritte(DING, "S", [10, 11, 12, 13, 14, 15]), comeScritto(FIG));
+  const s = sequenza(DING, "S").filter((x) => x.k >= 10 && x.k <= 15 && !x.pausa);
+  const da = s.findIndex((x) => x.testo === "Glo"), a = s.findIndex((x) => x.testo === "ri");
+  assert.equal(a - da, 31);
+  assert.deepEqual([s[da].k, s[a].k, s[a].durata, s[a].inizio], [10, 15, 0.5, 1.5], "«ri» sulla croma dopo il la puntato");
+  assert.equal(noteTra(DING, "S", 10, 16).length, 34, "nel player: 31 + «ri-a, Ho-»");
+  assert.match(r.testo, /trentuno note/);
+});
+
+test("capitolo 19: Ave verum (Mozart), soprano bb. 7-10: na e vir sul 1° tempo, ri sul 3°, «ne» semibreve sul 1° col respiro", () => {
+  const r = sezione19("accento-latino").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: AVE_VERUM, voce: "S", battuta: 7 });
+  // teoria_figure.AVE_VERUM_SOPRANO_7_10
+  const FIG = ["*mi4:2.«na-» mi4:4«tum»", "fa#4:4«de» fa#4:4«Ma-» *sol4:4«ri-» sol4:4«a»", "*sol4:2«vir-» fa#4:4 fa#4:4«gi-»", "mi4:1'«ne,»"];
+  assert.deepEqual(scritte(AVE_VERUM, "S", [7, 8, 9, 10]), comeScritto(FIG));
+  const s = sequenza(AVE_VERUM, "S").filter((x) => x.k >= 7 && x.k <= 10);
+  const at = (t) => s.find((x) => x.testo === t);
+  assert.deepEqual(["na", "ri", "vir", "ne,"].map((t) => at(t).inizio), [0, 2, 0, 0]);
+  assert.equal(at("ne,").durata, 4);
+  assert.ok(s.every((x) => x.durata <= 4) && at("ne,").respiro);
+  assert.deepEqual([...new Set(metri(AVE_VERUM, "S").map((x) => x[1]))], ["C"]);
+  assert.match(r.testo, /«na» e «vir» sul primo tempo della battuta, «ri» sul terzo/);
+});
+
+test("capitolo 19: Casulana, soprano bb. 1-6 in 4/2: accenti su 1° o 3° tempo, «pia» sul 4° ed e' la nota piu' alta, «puo'il»", () => {
+  const r = sezione19("accento-italiano").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: CASULANA, voce: "S", battuta: 1 });
+  // teoria_figure.CASULANA_SOPRANO_1_6
+  const FIG = ["sol4:1«Mo-» *sib4:1~«rir»", "sib4:2 sol4:2«non» sib4:2«puo'il» do5:2«mio»", "*sib4:2.«cuo-» [ la4:8 sol4:8 ] la4:1",
+    "sol4:2«re,» sol4:2«uc-» *sib4:4.«ci-» sib4:8«der-» sib4:4«lo» sib4:4«vor-»", "*la4:2«rei,» sol4:2«poi» sib4:4«che» do5:4«vi» *re5:2«pia-»",
+    "si4:1«ce.» pausa:1"];
+  assert.deepEqual(scritte(CASULANA, "S", [1, 2, 3, 4, 5, 6]), comeScritto(FIG));
+  const s = sequenza(CASULANA, "S").filter((x) => x.k >= 1 && x.k <= 6);
+  const at = (t) => s.find((x) => x.testo === t);
+  // in semiminime: 0 = primo tempo, 4 = terzo, 6 = quarto (quattro minime per battuta)
+  assert.deepEqual(["rir", "cuo", "ci", "rei,", "pia"].map((t) => at(t).inizio), [4, 0, 4, 0, 6]);
+  assert.deepEqual([at("ce.").k, at("ce.").inizio, at("ce.").durata], [6, 0, 4]);
+  const PC = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
+  const altezza = (n) => { const m = /^(do|re|mi|fa|sol|la|si)(#|b)?(\d)$/.exec(n); return Number(m[3]) * 12 + PC[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0); };
+  const piuAlta = Math.max(...s.filter((x) => x.nome).map((x) => altezza(x.nome)));
+  assert.equal(altezza(at("pia").nome), piuAlta);
+  assert.equal(s.filter((x) => x.nome && altezza(x.nome) === piuAlta).length, 1, "una sola volta");
+  assert.deepEqual(metri(CASULANA, "S").map((x) => x[1]).slice(0, 1), ["4/2"]);
+  assert.equal(armatura(CASULANA), -1);
+  assert.equal(at("cuo").k, 3);
+  assert.deepEqual(s.filter((x) => x.k === 3).map((x) => x.testo), ["cuo", null, null, null], "piccolo melisma su «cuo»");
+  assert.match(r.testo, /«puo'il»/);
+});
+
+test("capitolo 19: respiri e pause a fine parola (Ave verum: 9 respiri, 3 pause dopo la punteggiatura; Casulana: 6 pause, 5 dopo la punteggiatura)", () => {
+  const r = sezione19("respiro").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: AVE_VERUM, voce: "S", battuta: 10 });
+  /** Per ogni respiro (o gruppo di pause): l'ultima sillaba cantata prima e se chiudeva la parola. */
+  const fermate = (seq, conRespiri) => {
+    const out = [];
+    let ultima = null;
+    seq.forEach((x, i) => {
+      if (x.testo) ultima = x;
+      if (x.pausa && !seq[i - 1]?.pausa && ultima) out.push({ tipo: "pausa", sillaba: ultima });
+      if (conRespiri && x.respiro) out.push({ tipo: "respiro", sillaba: ultima });
+    });
+    return out;
+  };
+  const fineParola = (s) => s.sillabico === "end" || s.sillabico === "single";
+  const punteggiatura = (s) => /[.,;:!?]$/.test(s.testo);
+  const av = fermate(sequenza(AVE_VERUM, "S"), true);
+  assert.equal(av.filter((f) => f.tipo === "respiro").length, 9);
+  assert.equal(av.filter((f) => f.tipo === "pausa").length, 3);
+  assert.ok(av.every((f) => fineParola(f.sillaba)), "mai dentro una parola");
+  assert.ok(av.filter((f) => f.tipo === "pausa").every((f) => punteggiatura(f.sillaba)));
+  const ca = fermate(sequenza(CASULANA, "S"), false);
+  assert.equal(ca.length, 6);
+  assert.ok(ca.every((f) => fineParola(f.sillaba)));
+  assert.equal(ca.filter((f) => punteggiatura(f.sillaba)).length, 5);
+  assert.match(r.testo, /nove segni di respiro e tre pause/);
+  assert.match(r.testo, /si ferma sei volte, sempre alla fine di una parola, e cinque volte su sei/);
+});

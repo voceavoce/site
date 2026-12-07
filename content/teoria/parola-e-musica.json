@@ -1,0 +1,253 @@
+{
+  "id": "parola-e-musica",
+  "ordine": 19,
+  "prerequisiti": ["figure-e-pause"],
+  "lingua": "it",
+  "titolo": "Parola e musica",
+  "sintesi": "Come stanno le parole sotto le note: una nota per sillaba o tante note su una sillaba, l'accento delle parole in latino e in italiano, dove si respira e che cos'è una frase.",
+  "descrizione": "Canto sillabico e melisma, l'accento delle parole latine e italiane e dove cade nella musica, la sinalefe, il respiro e la frase: capitolo di teoria musicale per coristi, con ascolti al coro, figure con le sillabe sotto le note, esempi da Wood, Mozart e Maddalena Casulana e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "riconoscere il canto sillabico e il melisma, ascoltando e leggendo;",
+    "trovare la sillaba accentata di una parola latina o italiana;",
+    "sentire dove l'accento delle parole cade nella musica, e cantare leggere le sillabe deboli;",
+    "respirare alla fine delle parole e delle frasi, mai a metà."
+  ],
+  "sezioni": [
+    {
+      "id": "suono",
+      "titolo": "Prima il suono: una nota per sillaba, tante note su una sillaba",
+      "paragrafi": [
+        "Ascolta due frammenti dello stesso canto natalizio, Ding dong! merrily on high, nella parte del soprano. Nel primo ogni sillaba del testo ha la sua nota: «Ding dong! mer-ri-ly on high». Nel secondo la voce resta sulla sillaba «Glo-» di «Gloria» e ci canta sopra una lunga fila di note veloci, prima di passare alla sillaba dopo.",
+        "Le parole sono le stesse per tutto il coro, ma il modo in cui stanno sotto le note cambia da un passaggio all'altro. Questo capitolo parla di come si legge il testo nella partitura: sillabe, accenti, respiri."
+      ],
+      "clip": [
+        { "id": "ding-dong-sillabico", "didascalia": "Ding dong! merrily on high, soprano, battute 2-5: una nota per sillaba." },
+        { "id": "ding-dong-gloria", "didascalia": "Ding dong! merrily on high, soprano, battute 10-15: «Glo-» su trentuno note." }
+      ]
+    },
+    {
+      "id": "sillabico",
+      "titolo": "Il canto sillabico: una nota per sillaba",
+      "paragrafi": [
+        "Nella partitura il testo sta sotto il rigo, diviso in sillabe. Un trattino fra due sillabe vuol dire che la parola continua: «mer-ri-ly» sono tre sillabe di una parola sola, su tre note.",
+        "Quando ogni sillaba ha la sua nota il canto si chiama sillabico. È il modo più vicino al parlato: il testo si capisce bene e il ritmo delle note segue spesso il ritmo delle parole. Leggendo, basta abbinare a ogni nota la sillaba che ha sotto."
+      ],
+      "figura": {
+        "id": "ding-dong-sillabico",
+        "alt": "Un rigo in chiave di violino con due bemolli e il tempo 2/2, due battute. Sotto le note il testo «Ding dong! mer-ri-ly on high in», una sillaba sotto ogni nota.",
+        "didascalia": "Ding dong! merrily on high, soprano, battute 2-3: otto note e otto sillabe."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di Ding dong! merrily on high, il soprano canta nelle battute 2-5 «Ding dong! mer-ri-ly on high in heav'n the bells are ring-ing:»: quattordici note e quattordici sillabe, una per nota.",
+        "brano": "ding-dong-merrily-on-high-wood",
+        "voce": "S",
+        "battuta": 2
+      }
+    },
+    {
+      "id": "melisma",
+      "titolo": "Il melisma: tante note su una sillaba",
+      "paragrafi": [
+        "Quando una sillaba si canta su più note si parla di melisma, e un passaggio che ne ha molti si dice melismatico. Nella partitura lo riconosci perché sotto il gruppo di note non c'è nessuna sillaba nuova: dopo la sillaba si vede una fila di trattini (se la parola continua) o una linea (se è l'ultima sillaba della parola), fino alla nota dove arriva la sillaba successiva.",
+        "Nel melisma si tiene la vocale: in «Glo-ria» si canta su «o» per tutte le note, e la consonante «r» arriva solo con la sillaba «ri». Ogni nota del melisma si sente, ma senza ripetere la consonante e senza spezzare la vocale."
+      ],
+      "figura": {
+        "id": "ding-dong-gloria",
+        "alt": "Un rigo in chiave di violino con due bemolli e il tempo 2/2, tre battute di note veloci. Sotto la prima nota la sillaba «Glo», poi solo una fila di trattini sotto tutte le altre note.",
+        "didascalia": "Ding dong! merrily on high, soprano, battute 10-12: l'inizio del melisma di «Gloria»."
+      },
+      "clip": [
+        { "id": "ding-dong-gloria", "didascalia": "Il melisma intero, battute 10-15." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di Ding dong! merrily on high, il soprano canta «Glo-» dalla battuta 10 alla 15: trentuno note sulla stessa sillaba. La sillaba «ri» arriva solo sull'ultima croma della battuta 15. Contale con la matita, la prima volta: aiuta a sapere dove finisce il melisma.",
+        "brano": "ding-dong-merrily-on-high-wood",
+        "voce": "S",
+        "battuta": 10
+      }
+    },
+    {
+      "id": "accento-latino",
+      "titolo": "L'accento delle parole latine",
+      "paragrafi": [
+        "Ogni parola ha una sillaba più forte delle altre: è l'accento. Cantando, la sillaba accentata va un po' più in rilievo, e le altre più leggere. Il latino, la lingua di gran parte della musica sacra, segue regole semplici.",
+        "Nelle parole di due sillabe l'accento cade sulla prima: ná-tum, cór-pus, á-ve. Nelle parole più lunghe cade sulla penultima sillaba, se è lunga, altrimenti sulla terzultima: Ma-rí-a, ma vír-gi-ne. La durata delle sillabe latine non si vede dalla scrittura: nel dubbio cerca la parola in un dizionario con gli accenti segnati.",
+        "Spesso i compositori mettono la sillaba accentata su un tempo forte della battuta o su una nota lunga. Non sempre: quando una sillaba debole cade su un tempo forte, cantala comunque leggera, senza spingere."
+      ],
+      "figura": {
+        "id": "ave-verum-accenti",
+        "alt": "Un rigo in chiave di violino con due diesis e il tempo C (quattro quarti), quattro battute. Sotto le note il testo «na-tum de Ma-ri-a vir-gi-ne,»; le note delle sillabe «na», «ri» e «vir» sono in rosso. L'ultima nota, sotto «ne», è una semibreve, seguita dal segno di respiro.",
+        "didascalia": "Ave verum corpus di Mozart, soprano, battute 7-10: in rosso le sillabe accentate."
+      },
+      "clip": [
+        { "id": "ave-verum-accenti", "didascalia": "Ave verum corpus, soprano, battute 7-10." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio dell'Ave verum di Mozart, nelle battute 7-10 del soprano le sillabe accentate di «ná-tum de Ma-rí-a vír-gi-ne» cadono così: «na» e «vir» sul primo tempo della battuta, «ri» sul terzo. L'ultima sillaba, «ne», arriva sul primo tempo della battuta 10 ed è la nota più lunga del passo, una semibreve: è una sillaba debole su un tempo forte, e si canta leggera.",
+        "brano": "ave-verum-corpus-mozart",
+        "voce": "S",
+        "battuta": 7
+      }
+    },
+    {
+      "id": "accento-italiano",
+      "titolo": "L'accento delle parole italiane, e la sinalefe",
+      "paragrafi": [
+        "In italiano l'accento può cadere in quattro posti, e le parole prendono un nome secondo dove cade: tronche sull'ultima sillaba (mo-rír, vor-réi), piane sulla penultima (cuó-re, piá-ce), sdrucciole sulla terzultima (cán-ta-no), bisdrucciole sulla quartultima (uc-cí-der-lo). Le piane sono le più comuni. Lo scritto segna l'accento solo sulle parole di più sillabe che finiscono con la vocale accentata (così, città) e su alcune parole di una sillaba (può, più): per le altre si ascolta come la parola si dice.",
+        "Nella poesia, e quindi nel canto, quando una parola finisce con una vocale e la successiva comincia con una vocale, spesso le due vocali si cantano insieme, su una nota sola: è la sinalefe. Nelle partiture la si trova scritta in vari modi: unita da un apostrofo, da un trattino basso o da un piccolo arco fra le due vocali."
+      ],
+      "figura": {
+        "id": "casulana-accenti",
+        "alt": "Un rigo in chiave di violino con un bemolle e il tempo 4/2, due battute. Sotto le note il testo «re, uc-ci-der-lo vor-rei, poi che vi pia»; le note delle sillabe «ci», «rei» e «pia» sono in rosso.",
+        "didascalia": "Morir non può il mio cuore di Maddalena Casulana, soprano, battute 4-5: in rosso le sillabe accentate."
+      },
+      "clip": [
+        { "id": "casulana-morir", "didascalia": "Morir non può il mio cuore, soprano, battute 1-6: «Morir non può il mio cuore, ucciderlo vorrei, poi che vi piace.»" }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio del madrigale di Maddalena Casulana, nelle battute 1-6 del soprano le sillabe accentate di «mo-rír», «cuó-re», «uc-cí-der-lo» e «vor-réi» cadono tutte sul primo o sul terzo tempo della battuta, i tempi forti del 4/2, e «cuó» ha anche un piccolo melisma. «Piá-ce» ha l'accento sul quarto tempo, ma è la nota più alta della frase; poi «ce.» arriva sul primo tempo della battuta 6, una semibreve da cantare leggera, come il «ne» dell'Ave verum. Nella battuta 2 «può il» è una sinalefe: due vocali su una nota, che l'edizione scrive «puo'il».",
+        "brano": "morir-non-puo-il-mio-cuore-casulana",
+        "voce": "S",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "respiro",
+      "titolo": "Il respiro e la frase",
+      "paragrafi": [
+        "Una frase musicale è un tratto di musica che va da un respiro al successivo, come una frase del testo. Di solito le due coincidono: si respira dove il testo ha una virgola o un punto, e mai a metà di una parola.",
+        "Il respiro si prende rubando un po' di tempo alla nota prima, non ritardando quella dopo: così la frase nuova parte a tempo. Se l'edizione segna il respiro (una piccola virgola sopra il rigo, capitolo 13) o mette una pausa, il punto è deciso; altrimenti segnalo a matita, d'accordo con il direttore.",
+        "Nelle frasi lunghe, dove nessuno può arrivare in fondo con un fiato, il coro respira a turno: ognuno in un punto diverso, senza farsi sentire, e rientra piano."
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio dell'Ave verum di Mozart il soprano ha nove segni di respiro e tre pause: tutti alla fine di una parola, mai dentro, e le tre pause dopo un punto o una virgola. Nel madrigale di Casulana il soprano si ferma sei volte, sempre alla fine di una parola, e cinque volte su sei dopo un punto o una virgola.",
+        "brano": "ave-verum-corpus-mozart",
+        "voce": "S",
+        "battuta": 10
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Prima di cantare un brano nuovo, leggi il testo ad alta voce, a ritmo, sulle note della tua parte: scoprirai dove sono i melismi e dove le sillabe corrono. Poi segna a matita le sillabe accentate delle parole lunghe e i punti dove respiri.",
+        "Nei melismi canta prima su una vocale sola, lentamente, poi a tempo; aggiungi la consonante solo dove arriva la sillaba nuova. Nelle note lunghe sulle sillabe deboli, lascia scendere il suono invece di spingerlo.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": {
+        "testo": "Apri la tastiera di allenamento",
+        "href": "/teoria/strumento/"
+      }
+    }
+  ],
+  "domande": [
+    {
+      "id": "melisma",
+      "tipo": "scelta",
+      "livello": 1,
+      "testo": "Che cos'è un melisma?",
+      "opzioni": ["Una sillaba cantata su più note", "Una nota per ogni sillaba", "Una pausa fra due parole", "Una parola ripetuta due volte"],
+      "giusta": 0,
+      "spiegazione": "Nel melisma la voce resta sulla stessa sillaba e canta più note, come «Glo-» in Ding dong! merrily on high."
+    },
+    {
+      "id": "ascolta-sillabico",
+      "tipo": "ascolto",
+      "livello": 1,
+      "testo": "Ascolta A e poi B. In quale ogni sillaba ha la sua nota?",
+      "clip": ["ding-dong-sillabico", "ding-dong-gloria"],
+      "opzioni": ["A", "B"],
+      "giusta": 0,
+      "fisse": true,
+      "spiegazione": "Nella A il soprano canta «Ding dong! merrily on high...» una nota per sillaba: è canto sillabico. Nella B resta su «Glo-» per trentuno note: è un melisma."
+    },
+    {
+      "id": "trattino",
+      "tipo": "scelta",
+      "livello": 1,
+      "testo": "Sotto le note leggi «mer-ri-ly». Che cosa vuol dire il trattino fra le sillabe?",
+      "opzioni": ["Che la parola continua nella sillaba dopo", "Che lì si respira", "Che la nota va staccata", "Che la sillaba si ripete"],
+      "giusta": 0,
+      "spiegazione": "Il trattino unisce le sillabe di una stessa parola: «mer-ri-ly» è una parola di tre sillabe, su tre note."
+    },
+    {
+      "id": "latino-due-sillabe",
+      "tipo": "scelta",
+      "livello": 2,
+      "testo": "In latino, dove cade l'accento di una parola di due sillabe, come «corpus»?",
+      "opzioni": ["Sulla prima sillaba", "Sull'ultima sillaba", "Dipende dalla musica", "Le parole di due sillabe non hanno accento"],
+      "giusta": 0,
+      "spiegazione": "Nelle parole latine di due sillabe l'accento è sempre sulla prima: cór-pus, ná-tum, á-ve."
+    },
+    {
+      "id": "virgine",
+      "tipo": "scelta",
+      "livello": 2,
+      "testo": "Su quale sillaba di «virgine» cade l'accento?",
+      "opzioni": ["vir", "gi", "ne"],
+      "giusta": 0,
+      "spiegazione": "Vír-gi-ne: la penultima sillaba è breve, quindi l'accento va sulla terzultima. Nell'Ave verum di Mozart «vir» è sul primo tempo della battuta."
+    },
+    {
+      "id": "tronca",
+      "tipo": "scelta",
+      "livello": 2,
+      "testo": "«Morir» ha l'accento sull'ultima sillaba. Come si chiama una parola così?",
+      "opzioni": ["Tronca", "Piana", "Sdrucciola", "Bisdrucciola"],
+      "giusta": 0,
+      "spiegazione": "Le parole con l'accento sull'ultima sillaba sono tronche (mo-rír, vor-réi); sulla penultima piane (cuó-re), sulla terzultima sdrucciole, sulla quartultima bisdrucciole (uc-cí-der-lo)."
+    },
+    {
+      "id": "sinalefe",
+      "tipo": "scelta",
+      "livello": 2,
+      "testo": "Che cos'è la sinalefe?",
+      "opzioni": ["Due vocali di parole vicine cantate su una nota sola", "Una sillaba cantata su molte note", "Una sillaba accentata su un tempo debole", "Il segno di respiro sopra il rigo"],
+      "giusta": 0,
+      "spiegazione": "Quando una parola finisce con una vocale e la successiva comincia con una vocale, le due si possono unire su una nota: «può il» nel madrigale di Casulana."
+    },
+    {
+      "id": "dove-respirare",
+      "tipo": "scelta",
+      "livello": 2,
+      "testo": "Dove è meglio respirare, se l'edizione non lo segna?",
+      "opzioni": ["Alla fine di una parola, dove il testo ha una virgola o un punto", "A metà di una parola lunga", "Sempre all'inizio di ogni battuta", "Mai, finché c'è fiato"],
+      "giusta": 0,
+      "spiegazione": "Si respira dove finisce un pezzo di senso del testo, a fine parola: di solito è anche la fine di una frase musicale."
+    },
+    {
+      "id": "sillaba-debole-lunga",
+      "tipo": "scelta",
+      "livello": 3,
+      "testo": "Nell'Ave verum la sillaba «ne» di «vír-gi-ne» cade sul primo tempo, su una semibreve. Come si canta?",
+      "opzioni": ["Leggera, lasciando scendere il suono", "Con un accento forte, perché è sul primo tempo", "Più corta, per respirare prima", "Più forte di «vir», perché è più lunga"],
+      "giusta": 0,
+      "spiegazione": "È una sillaba debole: anche se cade sul tempo forte ed è lunga, non va spinta. L'accento della parola resta su «vir»."
+    },
+    {
+      "id": "uccidere",
+      "tipo": "scelta",
+      "livello": 3,
+      "testo": "In «uc-cí-der-lo» l'accento è sulla quartultima sillaba. Come si chiama una parola così?",
+      "opzioni": ["Bisdrucciola", "Sdrucciola", "Piana", "Tronca"],
+      "giusta": 0,
+      "spiegazione": "Contando dalla fine: lo, der, ci. L'accento su «ci» è sulla quartultima sillaba: parola bisdrucciola."
+    },
+    {
+      "id": "respiro-tempo",
+      "tipo": "scelta",
+      "livello": 3,
+      "testo": "Per respirare fra due frasi, a quale nota si toglie il tempo?",
+      "opzioni": ["All'ultima nota della frase che finisce", "Alla prima nota della frase che comincia", "A nessuna: si rallenta tutto", "Alla nota più lunga del brano"],
+      "giusta": 0,
+      "spiegazione": "Il respiro si ruba alla nota prima, così la frase nuova comincia a tempo, insieme al coro."
+    }
+  ]
+}

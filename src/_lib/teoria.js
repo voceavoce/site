@@ -274,10 +274,44 @@ export function capitoliMancanti(capitoli) {
   return Array.from({ length: max }, (_, i) => i + 1).filter((n) => !ci.has(n));
 }
 
-/** Dimensioni (viewBox) di un SVG di figura, o null se il testo non e' un SVG con viewBox valido, rigo e note. Pura. */
+/** I gruppi di verovio dentro cui una figura puo' avere testo (capp. 19-20): sillabe sotto le note, «cresc.», caselle, Fine/D.C. */
+export const CLASSI_CON_TESTO = ["syl", "dir", "ending", "repeatMark"];
+
+/** Le scritte di un SVG di figura: { dentro: [testi nei gruppi ammessi], fuori: numero di <text> fuori posto }. Pura. */
+export function testiSvg(testo) {
+  const pila = [], dentro = [];
+  let fuori = 0, corrente = null;
+  for (const m of String(testo || "").matchAll(/<(\/?)([a-zA-Z]+)\b([^>]*?)(\/?)>|([^<]+)/g)) {
+    if (m[5] !== undefined) { if (corrente !== null) corrente += m[5]; continue; }
+    const [, chiude, tag, attr, vuoto] = m;
+    if (tag === "g") {
+      if (chiude) pila.pop();
+      else if (!vuoto) pila.push(((/\bclass="([^"]*)"/.exec(attr) || [])[1] || "").split(/\s+/)[0]);
+    } else if (tag === "text" && !chiude && !vuoto) {
+      if (pila.some((k) => CLASSI_CON_TESTO.includes(k))) corrente = ""; else fuori++;
+    } else if (tag === "text" && chiude && corrente !== null) {
+      dentro.push(corrente.replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/\s+/g, " ").trim());
+      corrente = null;
+    }
+  }
+  return { dentro: dentro.filter(Boolean), fuori };
+}
+
+/** Parole scritte in una figura che il testo alternativo e la didascalia non dicono (chi non vede l'immagine le perderebbe):
+ * ogni sillaba (senza trattini e punteggiatura; «co‿e» vale «co» ed «e») deve comparire in alt o didascalia. Pura. */
+export function paroleSenzaAlt(figura, scritte) {
+  const norma = (s) => String(s || "").toLowerCase().normalize("NFC");
+  const testo = norma(`${figura?.alt || ""} ${figura?.didascalia || ""}`);
+  const pezzi = scritte.flatMap((s) => norma(s).split(/[‿\s]+/)).map((s) => s.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, "")).filter(Boolean);
+  return [...new Set(pezzi.filter((s) => !testo.includes(s)))];
+}
+
+/** Dimensioni (viewBox) di un SVG di figura, o null se il testo non e' un SVG con viewBox valido, rigo e note. Testo solo
+ * nei gruppi ammessi (`CLASSI_CON_TESTO`), niente font da caricare (@font-face: in un <img> non arriva). Pura. */
 export function misuraSvg(testo) {
   const m = /<svg\b[^>]*\bviewBox="([\d.\s-]+)"/.exec(testo || "");
-  if (!m || !/class="staff"/.test(testo) || !/class="note"/.test(testo) || /<text\b/.test(testo) || /<script\b/i.test(testo)) return null;
+  if (!m || !/class="staff"/.test(testo) || !/class="note"/.test(testo) || /<script\b/i.test(testo) || /@font-face/.test(testo)) return null;
+  if (testiSvg(testo).fuori) return null;
   const v = m[1].trim().split(/\s+/).map(Number);
   return v.length === 4 && v[2] > 0 && v[3] > 0 ? { larghezza: Math.round(v[2]), altezza: Math.round(v[3]) } : null;
 }
@@ -349,13 +383,19 @@ export function caricaTeoria(dir, staticDir, cercaBrano = cercaBranoSuDisco(path
   const nonVuoto = (f) => existsSync(f) && statSync(f).isFile() && statSync(f).size > 0;
   const clipEsiste = (id) => !!clip[id] && nonVuoto(suDisco(clip[id].mp3));
   const noteEsistono = (id) => !!clip[id];
-  const misure = new Map();
+  const misure = new Map(), scritte = new Map();
   const figuraEsiste = (cap, id) => {
     const f = suDisco(percorsoFigura(cap, id));
-    const m = nonVuoto(f) ? misuraSvg(readFileSync(f, "utf8")) : null;
-    if (m) misure.set(`${cap}/${id}`, m);
+    const svg = nonVuoto(f) ? readFileSync(f, "utf8") : "";
+    const m = svg ? misuraSvg(svg) : null;
+    if (m) { misure.set(`${cap}/${id}`, m); scritte.set(`${cap}/${id}`, testiSvg(svg).dentro); }
     return !!m;
   };
+  // le parole scritte nelle figure (sillabe, Fine, D.C.) devono arrivare anche a chi non vede l'immagine
+  const paroleMute = (c) => c.sezioni.filter((s) => s.figura && scritte.has(`${c.id}/${s.figura.id}`)).flatMap((s) => {
+    const mute = paroleSenzaAlt(s.figura, scritte.get(`${c.id}/${s.figura.id}`));
+    return mute.length ? [`${c.id}: sezione ${s.id}: figura ${s.figura.id}: alt e didascalia non dicono ${mute.map((x) => `«${x}»`).join(", ")}`] : [];
+  });
   const catStrumenti = path.resolve(staticDir, "../assets/strumenti/strumenti.json");
   const strumenti = existsSync(catStrumenti) ? JSON.parse(readFileSync(catStrumenti, "utf8")).strumenti.map((x) => x.id) : null;
   const letti = existsSync(dir)
@@ -367,7 +407,8 @@ export function caricaTeoria(dir, staticDir, cercaBrano = cercaBranoSuDisco(path
   const problemi = [...pacchetti.flatMap((x) => problemiClip(x.dati, x.nome, strumenti)), ...doppie,
     ...letti.flatMap((c) => [
       ...(c._file === `${c.id}.json` ? [] : [`${c._file}: il nome del file deve essere l'id del capitolo (${c.id}.json)`]),
-      ...problemiCapitolo(c, clipEsiste, noteEsistono, cercaBrano, figuraEsiste, linkEsiste), ...problemiNomiClip(c, clip)])];
+      ...problemiCapitolo(c, clipEsiste, noteEsistono, cercaBrano, figuraEsiste, linkEsiste), ...problemiNomiClip(c, clip),
+      ...(Array.isArray(c.sezioni) ? paroleMute(c) : [])])];
   const ids = letti.map((c) => c.id);
   if (new Set(ids).size !== ids.length) problemi.push("id di capitolo doppi");
   else problemi.push(...problemiIndice(letti));

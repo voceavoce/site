@@ -529,14 +529,14 @@ test("capitoli: 1-8 in fila; prerequisiti come nel piano (2 e 3 dopo l'1, il 4 d
 });
 
 // --- capitoli 1-3: figure, strumenti, velocita', guardie sul contenuto (07/12/2026) -------------------------------------
-import { problemiFigura, percorsoFigura, misuraSvg, capitoliMancanti, stringhe, SEGNAPOSTO } from "../src/_lib/teoria.js";
+import { problemiFigura, percorsoFigura, misuraSvg, testiSvg, paroleSenzaAlt, capitoliMancanti, stringhe, SEGNAPOSTO } from "../src/_lib/teoria.js";
 import { strumentoDi } from "../src/assets/js/gioco/audio.js";
 import { readdirSync, statSync } from "node:fs";
 const TEORIA = () => caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
 const capitoloSpedito = (id) => JSON.parse(readFileSync(new URL(`../content/teoria/${id}.json`, import.meta.url), "utf8"));
 const idCapitoli = () => readdirSync(new URL("../content/teoria/", import.meta.url)).filter((n) => n.endsWith(".json")).map((n) => n.slice(0, -5));
 
-test("capitoli spediti: ognuno valido da solo, con le figure sul disco (SVG con rigo e note, senza testo) e alt descrittivi", () => {
+test("capitoli spediti: ognuno valido da solo, con le figure sul disco (SVG con rigo e note, testo solo nelle sillabe e nei segni) e alt descrittivi", () => {
   const t = TEORIA();
   assert.deepEqual(t.capitoli.map((c) => c.id).sort(), idCapitoli().sort(), "ogni file di content/teoria e' un capitolo");
   for (const c of t.capitoli) {
@@ -641,7 +641,15 @@ test("link di «Come ti alleni»: lo strumento puo' aprirsi col metronomo gia' s
 test("guardie dell'insieme: file col nome sbagliato, prerequisito che viene dopo, figura che non e' un SVG di notazione", () => {
   assert.equal(misuraSvg('<svg viewBox="0 0 10 5"><g class="staff"><g class="note"/></g></svg>').larghezza, 10);
   assert.equal(misuraSvg("<svg/>"), null);
-  assert.equal(misuraSvg('<svg viewBox="0 0 10 5"><g class="staff"><g class="note"/><text>Do</text></g></svg>'), null, "niente testo nell'immagine");
+  assert.equal(misuraSvg('<svg viewBox="0 0 10 5"><g class="staff"><g class="note"/><text>Do</text></g></svg>'), null, "niente testo fuori dalle sillabe e dai segni");
+  // capp. 19-20: sillabe, «cresc.», caselle, Fine/D.C. sono testo ammesso; un font da caricare no (in un <img> non arriva)
+  const conSillaba = '<svg viewBox="0 0 10 5"><g class="staff"><g class="note"/><g class="verse"><g class="syl"><text><tspan>Lul</tspan></text></g></g></g></svg>';
+  assert.equal(misuraSvg(conSillaba).larghezza, 10);
+  assert.deepEqual(testiSvg(conSillaba), { dentro: ["Lul"], fuori: 0 });
+  assert.equal(misuraSvg(conSillaba.replace("</svg>", "<style>@font-face{}</style></svg>")), null, "@font-face");
+  assert.deepEqual(testiSvg('<g class="repeatMark"><text>D.C. al Fine</text></g><g class="ending"><text>1.</text></g><text>x</text>'), { dentro: ["D.C. al Fine", "1."], fuori: 1 });
+  assert.deepEqual(paroleSenzaAlt({ alt: "il testo «Lul-ly, Thou»", didascalia: "D.C. al Fine" }, ["Lul", "ly,", "Thou", "D.C. al Fine", "co‿e"]), ["co"], "«co‿e»: «co» ed «e» separati; «e» c'e' gia'");
+  assert.deepEqual(paroleSenzaAlt({ alt: "x", didascalia: "y" }, ["Glo"]), ["glo"]);
   assert.equal(misuraSvg('<svg viewBox="0 0 10 5"><g class="staff"/></svg>'), null, "senza note");
   assert.equal(misuraSvg('<svg viewBox="0 0 0 5"><g class="staff"><g class="note"/></g></svg>'), null);
   assert.deepEqual(capitoliMancanti([{ ordine: 1 }, { ordine: 2 }, { ordine: 3 }, { ordine: 6 }]), [4, 5]);
