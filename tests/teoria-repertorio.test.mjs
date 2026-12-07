@@ -609,3 +609,76 @@ test("capitolo 15: l'«Amen» della Lacrymosa citato come plagale: sol minore (q
   assert.equal(triade(Object.values(b)), "re maggiore");
   assert.equal((pcDi(a.B) - pcDi(b.B) + 12) % 12, 5, "dal sol al re: il basso scende di una quarta");
 });
+
+// --- Capitolo 16 «Modulazione»: l'alterazione che torna e la cadenza sulla tonica nuova, voce per voce ------------------
+const AVE_VERUM = "ave-verum-corpus-mozart";
+/** Battute (numeri) in cui una voce canta una certa nota («sol♯», «si♭»), tra `da` e `a` inclusi (pause escluse). */
+const battuteCon = (slug, voce, nome, da, a) =>
+  Array.from({ length: a - da + 1 }, (_, i) => da + i).filter((k) => battuta(slug, voce, k).some((n) => n.nome === nome));
+
+test("capitolo 16: Ave verum (Mozart), re maggiore; il sol# arriva al soprano a b. 12 e torna (S 12, 13, 17; A 13, 14, 15); a b. 4 e' di passaggio", () => {
+  const r = capitolo("modulazione").sezioni.find((s) => s.id === "ave-verum-sol-diesis").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: AVE_VERUM, voce: "S", battuta: 12 });
+  assert.equal(armatura(AVE_VERUM), 2, "fa# e do# in chiave: re maggiore, il sol e' naturale");
+  assert.deepEqual([...new Set(metri(AVE_VERUM, "S").map((x) => x[1]))], ["C"]);
+  // le stesse note della figura ave-verum-sol-diesis (teoria_figure.AVE_VERUM_SOPRANO_12_13)
+  assert.deepEqual(senzaSillabe(scritte(AVE_VERUM, "S", [12, 13])), ["(la4:4 sol#4:4) sol#4:2'", "(mi4:4 sol#4:2) si4:4"]);
+  assert.deepEqual(scritte(AVE_VERUM, "S", [12]).join(" ").match(/«[^»]*»/g), ["«pas»", "«sum»"]);
+  assert.deepEqual(battuteCon(AVE_VERUM, "S", "sol♯", 10, 18), [12, 13, 17]);
+  assert.deepEqual(battuteCon(AVE_VERUM, "A", "sol♯", 10, 18), [13, 14, 15]);
+  // b. 4: un sol# isolato seguito subito dal sol naturale, e nessun altro sol# prima della b. 12
+  assert.deepEqual(senzaSillabe(scritte(AVE_VERUM, "S", [4])), ["(la4:4 sol#4:4) sol4:2'"], "come la figura del capitolo 13 (AVE_VERUM_SOPRANO_3_6)");
+  assert.deepEqual(battuteCon(AVE_VERUM, "S", "sol♯", 3, 11), [4]);
+  // nel player: la, sol#, sol# (69, 68, 68) e mi, sol#, si (64, 68, 71)
+  assert.deepEqual(noteTra(AVE_VERUM, "S", 12, 14).map((n) => n[2]), [69, 68, 68, 64, 68, 71]);
+  assert.match(r.testo, /un sol♯ di passaggio/);
+});
+
+test("capitolo 16: Ave verum bb. 17-18 «(pro) ho-mi-ne»: mi maggiore -> la maggiore, B mi3 -> la2, S sol#4 -> la4; poi il coro tace 3 battute", () => {
+  const r = capitolo("modulazione").sezioni.find((s) => s.id === "ave-verum-cadenza").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: AVE_VERUM, voce: "B", battuta: 17 });
+  // le stesse note della figura ave-verum-cadenza-la (teoria_figure.AVE_VERUM_SATB_17_18)
+  assert.deepEqual(satb(AVE_VERUM, 17), { S: "la4:2 sol#4:4 sol#4:4", A: "mi4:2. mi4:4", T: "si3:2. si3:4", B: "mi3:2. mi3:4" });
+  assert.deepEqual(satb(AVE_VERUM, 18), { S: "la4:1", A: "mi4:1", T: "do#4:1", B: "la2:1" });
+  assert.equal(triade(Object.values(ultime(AVE_VERUM, 17))), "mi maggiore");
+  assert.equal(triade(Object.values(prime(AVE_VERUM, 18))), "la maggiore");
+  assert.equal((pcDi("mi3") - pcDi("la2") + 12) % 12, 7, "il basso scende di una quinta (mi3 -> la2)");
+  assert.deepEqual(scritte(AVE_VERUM, "S", [17, 18]).join(" ").match(/«[^»]*»/g), ["«ho»", "«mi»", "«ne.»"]);
+  for (const v of ["S", "A", "T", "B"]) {
+    assert.deepEqual([19, 20, 21].flatMap((k) => battuta(AVE_VERUM, v, k)), [], `${v} tace nelle battute 19-21`);
+    assert.deepEqual(noteTra(AVE_VERUM, v, 19, 22), [], `${v}: nel player niente note nelle battute 19-21`);
+  }
+  assert.deepEqual(suonanoNelPlayer(AVE_VERUM, 18), { S: [69], A: [64], T: [61], B: [45] });
+  assert.deepEqual(suonanoNelPlayer(AVE_VERUM, 17), { S: [69], A: [64], T: [59], B: [52] });
+});
+
+test("capitolo 16: Ave verum bb. 23-25: primo sib del soprano, T do# -> do; b. 25 do-mi-sol-sib poi B do3 -> fa3, A mi4 -> fa4; finale su re", () => {
+  const r = capitolo("modulazione").sezioni.find((s) => s.id === "ave-verum-fa").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: AVE_VERUM, voce: "T", battuta: 23 });
+  assert.deepEqual(senzaSillabe(scritte(AVE_VERUM, "T", [23])), ["do#4:2 (do#4:4 do4:4)"]);
+  assert.deepEqual(scritte(AVE_VERUM, "T", [23]).join(" ").match(/«[^»]*»/g), ["«la»", "«tus»"]);
+  assert.deepEqual(battuteCon(AVE_VERUM, "S", "si♭", 3, 23), [23], "il primo si bemolle del soprano e' alla b. 23 (entra alla 3)");
+  // le stesse note della figura ave-verum-cadenza-fa (teoria_figure.AVE_VERUM_SATB_24_25)
+  assert.deepEqual(satb(AVE_VERUM, 24), { S: "(sib4:4 re5:4) (do5:4 sib4:4)", A: "mi4:2. mi4:4", T: "(do4:4 sib3:4) (la3:4 sol3:4)", B: "do3:2. do3:4" });
+  assert.deepEqual(satb(AVE_VERUM, 25), { S: "(sib4:4 la4:4) la4:2'", A: "(mi4:4 fa4:4) fa4:2'", T: "(sol3:4 la3:4) la3:2'", B: "do3:4 fa3:4 fa3:2'" });
+  assert.deepEqual([...new Set(Object.values(prime(AVE_VERUM, 25)).map(pcDi))].sort((a, b) => a - b), [0, 4, 7, 10], "do, mi, sol, sib");
+  assert.deepEqual([...new Set(Object.values(ultime(AVE_VERUM, 25)).map(pcDi))].sort((a, b) => a - b), [5, 9], "fa e la");
+  assert.deepEqual(suonanoNelPlayer(AVE_VERUM, 25), { S: [70], A: [64], T: [55], B: [48] });
+  // «Esto nobis» (b. 30): torna il fa# al soprano; il brano finisce su re in tutte le voci
+  assert.deepEqual(scritte(AVE_VERUM, "S", [30]), ["fa#4:2.«Es» fa#4:4«to»"]);
+  const parti = JSON.parse(leggi(`content/player/${AVE_VERUM}/note.json`)).parti.filter((p) => p.tipo === "voce");
+  assert.deepEqual(Object.fromEntries(parti.map((p) => [p.voce, p.note.at(-1)[2]])), { S: 62, A: 62, T: 54, B: 50 });
+  assert.match(r.testo, /primo si♭ del brano/);
+});
+
+test("capitolo 16: le figure sintetiche dicono quello che il testo racconta (stessa scrittura della pipeline)", () => {
+  // la frase che va in sol (teoria_figure.VA_IN_SOL): il contralto canta il fa# nella seconda e nella terza battuta
+  const clip = JSON.parse(leggi("content/teoria/clip/modulazione.json")).clip;
+  const alto = clip["va-in-sol-contralto"].note.filter((n) => n[3] === Math.max(...clip["va-in-sol-contralto"].note.map((x) => x[3] ?? 0)));
+  assert.equal(alto.filter((n) => n[2] === 66).length, 2, "due fa# (66) nella voce in evidenza");
+  assert.equal(clip["resta-in-do"].note.filter((n) => n[2] % 12 === 6).length, 0, "nella frase che resta in do nessun fa#");
+  const fine = clip["va-in-sol"].note.filter((n) => n[0] === clip["va-in-sol"].note.at(-1)[0]).map((n) => n[2]).sort((a, b) => a - b);
+  assert.deepEqual(fine, [43, 62, 67, 71], "l'ultimo accordo: sol2, re4, sol4, si4");
+  const d = capitolo("modulazione").domande.find((q) => q.id === "ascolta-contralto");
+  assert.equal(d.opzioni[d.giusta], "Due");
+});

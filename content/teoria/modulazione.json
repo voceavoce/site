@@ -1,0 +1,227 @@
+{
+  "id": "modulazione",
+  "ordine": 16,
+  "prerequisiti": ["armatura-e-tonalita", "cadenze"],
+  "lingua": "it",
+  "titolo": "Modulazione",
+  "sintesi": "Quando la «casa» di un brano si sposta: l'alterazione che arriva a metà e torna, la cadenza sulla tonica nuova, le tonalità vicine.",
+  "descrizione": "Che cos'è la modulazione, come la si riconosce in partitura (un'alterazione che non è in chiave e torna, poi una cadenza sulla tonica nuova), quali sono le tonalità vicine e perché un'alterazione isolata non basta: capitolo di teoria musicale per coristi, con ascolti al coro, figure a quattro voci, esempi dall'Ave verum corpus di Mozart e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire quando la «casa» di un brano si sposta;",
+    "riconoscere in partitura i due segni della modulazione: un'alterazione nuova che torna e una cadenza sulla tonica nuova;",
+    "sapere quali sono le tonalità vicine;",
+    "distinguere una modulazione da una nota alterata di passaggio."
+  ],
+  "sezioni": [
+    {
+      "id": "suono",
+      "titolo": "Prima il suono: la casa si sposta",
+      "paragrafi": [
+        "Ascolta due frasi a quattro voci. Cominciano uguali, in do maggiore. La prima torna a casa: finisce sul do, da dove era partita.",
+        "La seconda, a metà, prende un'altra strada: arriva una nota nuova, la frase si posa su sol e lo conferma con una seconda chiusura. Alla fine il sol non suona più come un punto di passaggio, ma come una casa nuova.",
+        "Quando la tonica di un brano cambia, cioè la casa si sposta, si dice che la musica modula: è la modulazione."
+      ],
+      "figura": {
+        "id": "resta-in-do",
+        "alt": "Quattro righi con l'indicazione 4/4 e tre battute, senza alterazioni in chiave né accanto alle note. Nell'ultima battuta tutte le voci tengono una semibreve: il soprano un do, il basso un do.",
+        "didascalia": "La frase che resta in do maggiore: nessuna alterazione, e alla fine di nuovo il do."
+      },
+      "clip": [
+        { "id": "resta-in-do", "didascalia": "Una frase che resta in do maggiore." },
+        { "id": "va-in-sol", "didascalia": "La stessa frase che va in sol maggiore." }
+      ]
+    },
+    {
+      "id": "segni",
+      "titolo": "I due segni: l'alterazione che torna e la cadenza",
+      "paragrafi": [
+        "Guarda la seconda frase sul rigo. Il do maggiore non ha alterazioni, eppure nella seconda battuta il contralto canta un fa♯, e nella terza lo canta di nuovo. Il fa♯ è la sensibile di sol: la nota che sta un semitono sotto il sol e chiede di salire.",
+        "Poi la frase chiude con una cadenza perfetta in sol maggiore: l'accordo di re maggiore (re, fa♯, la), la dominante di sol, e l'accordo di sol. Il basso canta re e poi scende di una quinta sul sol, come hai visto nel capitolo sulle cadenze.",
+        "Sono i due segni da cercare: un'alterazione che non è in chiave e torna più volte, e una cadenza sulla tonica nuova. L'armatura di solito resta la stessa: le alterazioni nuove si scrivono accanto alle note."
+      ],
+      "figura": {
+        "id": "va-in-sol",
+        "alt": "Quattro righi con l'indicazione 4/4 e quattro battute di minime, senza alterazioni in chiave. Nel rigo del contralto due note sono in rosso: un fa diesis nella seconda battuta e uno nella terza. Nell'ultima battuta il basso canta un sol grave.",
+        "didascalia": "La frase che va in sol: il fa♯ del contralto arriva nella seconda battuta e torna nella terza, poi la cadenza su sol."
+      },
+      "clip": [
+        { "id": "va-in-sol-contralto", "didascalia": "La stessa frase, con il contralto in evidenza: ascolta i due fa♯." }
+      ]
+    },
+    {
+      "id": "vicine",
+      "titolo": "Dove va la casa: le tonalità vicine",
+      "paragrafi": [
+        "Di solito la casa non va lontano. Si sposta più spesso in una tonalità vicina: una tonalità che ha le stesse note di quella di partenza, tranne una.",
+        "Da do maggiore, le vicine sono sol maggiore, che ha un diesis (il fa♯), e fa maggiore, che ha un bemolle (il si♭). Ognuna di queste tre tonalità ha poi la sua relativa minore, con la stessa armatura: la minore, mi minore e re minore. Sono tutte vicine a do maggiore.",
+        "Per questo un diesis nuovo fa pensare a una casa più in alto di una quinta (da do a sol), un bemolle nuovo a una casa più in basso di una quinta (da do a fa): il diesis nuovo è la sensibile della tonica nuova, il bemolle nuovo è il suo quarto grado."
+      ],
+      "figura": {
+        "id": "vicine-di-do",
+        "alt": "Un rigo in chiave di violino con tre battute di una semibreve. Nella prima un do senza alterazioni in chiave; nella seconda un diesis in chiave e un sol; nella terza un bemolle in chiave e un fa.",
+        "didascalia": "Do maggiore e le due tonalità maggiori vicine: sol maggiore (un diesis) e fa maggiore (un bemolle)."
+      },
+      "clip": [
+        { "id": "scala-do-su", "didascalia": "La scala di do maggiore." },
+        { "id": "scala-sol-su", "didascalia": "La scala di sol maggiore: cambia solo il fa, che diventa fa♯." },
+        { "id": "scala-fa-su", "didascalia": "La scala di fa maggiore: cambia solo il si, che diventa si♭." }
+      ]
+    },
+    {
+      "id": "ave-verum-sol-diesis",
+      "titolo": "Ave verum corpus: arriva il sol♯",
+      "paragrafi": [
+        "L'Ave verum corpus di Mozart ha due diesis in chiave, il fa♯ e il do♯: è in re maggiore, e il sol è naturale.",
+        "Ma su «vere passum immolatum» arriva un sol♯, e torna al soprano e al contralto per diverse battute. Il sol♯ è la sensibile di la: la casa si sta spostando da re a la maggiore, la tonalità vicina con un diesis in più."
+      ],
+      "figura": {
+        "id": "ave-verum-sol-diesis",
+        "alt": "Un rigo in chiave di violino con due diesis in chiave e il segno del tempo C, due battute. Tre note sono in rosso, tutte con il diesis davanti: due sol nella prima battuta e uno nella seconda. Legature uniscono le prime note di ogni battuta e un segno di respiro chiude la prima.",
+        "didascalia": "Ave verum corpus, soprano, battute 12-13: «pas-sum im-mo-», il sol♯ arriva e torna."
+      },
+      "clip": [
+        { "id": "ave-verum-sol-diesis", "didascalia": "Ave verum corpus, soprano, battute 12-13." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 12 su «pas-sum» il soprano canta la, sol♯, sol♯, e alla battuta 13 di nuovo un sol♯. Il contralto canta il sol♯ alle battute 13, 14 e 15, e il soprano lo ritrova alla 17. Attenzione alla battuta 4, su «a-ve»: lì il soprano canta un sol♯ e subito dopo il sol naturale. Quello è un sol♯ di passaggio, che non torna: da solo non sposta la casa.",
+        "brano": "ave-verum-corpus-mozart",
+        "voce": "S",
+        "battuta": 12
+      }
+    },
+    {
+      "id": "ave-verum-cadenza",
+      "titolo": "La cadenza in la maggiore",
+      "paragrafi": [
+        "Il secondo segno arriva alla fine della frase, su «pro homine»: una cadenza perfetta in la maggiore. Prima l'accordo di mi maggiore, la dominante di la, con il sol♯ al soprano; poi l'accordo di la maggiore.",
+        "Dopo questa cadenza il coro tace per tre battute. La casa si è spostata davvero: la frase si è chiusa in la maggiore, non in re."
+      ],
+      "figura": {
+        "id": "ave-verum-cadenza-la",
+        "alt": "Quattro righi con due diesis in chiave e il segno del tempo C, due battute. Nella prima il soprano canta la e due sol diesis in rosso, il basso un mi; nella seconda tutte le voci tengono una semibreve, il soprano un la in rosso e il basso un la grave.",
+        "didascalia": "Ave verum corpus, le quattro voci, battute 17-18: «(pro) ho-mi-ne», mi maggiore e poi la maggiore."
+      },
+      "clip": [
+        { "id": "ave-verum-cadenza-la", "didascalia": "Ave verum corpus, battute 17-18: la cadenza in la maggiore." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 17 il basso canta mi, il tenore si, il contralto mi e il soprano la e poi sol♯: l'accordo di mi maggiore. Alla battuta 18, su «-ne», il basso scende di una quinta al la, il tenore sale al do♯, il contralto resta sul mi e il soprano sale dal sol♯ al la: la sensibile va alla tonica nuova.",
+        "brano": "ave-verum-corpus-mozart",
+        "voce": "B",
+        "battuta": 17
+      }
+    },
+    {
+      "id": "ave-verum-fa",
+      "titolo": "Più lontano: si♭ e do naturale",
+      "paragrafi": [
+        "Su «cujus latus perforatum» la musica va più lontano. Arrivano due alterazioni che in re maggiore non ci sono: il si♭ e il do naturale (il do♯ della chiave perde il diesis).",
+        "Do, mi, sol e si♭ formano l'accordo di do maggiore con la settima, che chiede di andare su fa; e infatti la frase si posa su fa, con il basso che salta da do a fa. Fa maggiore non è una tonalità vicina a re maggiore: è un viaggio più lungo, e dura poco.",
+        "Più avanti, su «Esto nobis», tornano il fa♯ e il do♯ della chiave, e il brano finisce su re, la casa di partenza. Una modulazione è un viaggio: spesso si torna a casa."
+      ],
+      "figura": {
+        "id": "ave-verum-cadenza-fa",
+        "alt": "Quattro righi con due diesis in chiave e il segno del tempo C, due battute. In rosso: un si bemolle al soprano, un do con il bequadro al tenore e al basso, e un fa con il bequadro al contralto nella seconda battuta, che finisce con un segno di respiro in ogni voce.",
+        "didascalia": "Ave verum corpus, le quattro voci, battute 24-25: «per-fo-ra-tum», do maggiore con la settima e poi fa."
+      },
+      "clip": [
+        { "id": "ave-verum-cadenza-fa", "didascalia": "Ave verum corpus, battute 24-25: la frase si posa su fa." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 23 su «la-tus» il tenore canta do♯, do♯ e poi do naturale, mentre il soprano canta il primo si♭ del brano. Alla battuta 24 il basso tiene il do; all'inizio della 25 suonano do, mi, sol e si♭, poi il basso sale al fa e il contralto passa dal mi al fa: la frase si posa su fa e la.",
+        "brano": "ave-verum-corpus-mozart",
+        "voce": "T",
+        "battuta": 23
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Sulla tastiera di allenamento suona la scala di do maggiore e poi quella di sol maggiore: senti che cambia una nota sola, il fa che diventa fa♯. Poi suona re, fa♯, la e subito dopo sol, si, re: è la cadenza che porta la casa su sol.",
+        "Nei brani che studi, quando trovi un'alterazione che non è in chiave, chiediti: torna? E qualche battuta dopo c'è una cadenza su una tonica nuova? Se sì, la casa si è spostata, e conviene saperlo: la nota alterata è spesso la sensibile nuova, da cantare ben alta e diretta verso la sua tonica.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "che-cos-e", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è una modulazione?",
+      "opzioni": ["Il passaggio della musica a una tonica nuova: la casa si sposta", "Un cambio di tempo", "Un cambio di dinamica, da piano a forte", "Il ritorno del ritornello"],
+      "giusta": 0,
+      "spiegazione": "Si modula quando la tonica cambia: la musica prende una casa nuova, anche solo per un tratto."
+    },
+    {
+      "id": "ascolta-modula", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta le due frasi, A e poi B. In quale la casa si sposta?",
+      "clip": ["va-in-sol", "resta-in-do"],
+      "opzioni": ["A", "B"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "La A prende il fa♯ e chiude su sol: modula. La B torna sul do da cui era partita."
+    },
+    {
+      "id": "armatura-cambia", "tipo": "scelta", "livello": 1,
+      "testo": "Quando un brano modula, di solito l'armatura…",
+      "opzioni": ["resta la stessa: le alterazioni nuove si scrivono accanto alle note", "cambia sempre", "sparisce", "si scrive due volte"],
+      "giusta": 0,
+      "spiegazione": "Nella maggior parte dei casi l'armatura resta: il segno della modulazione sono le alterazioni scritte accanto alle note."
+    },
+    {
+      "id": "due-segni", "tipo": "scelta", "livello": 2,
+      "testo": "Quali sono i due segni di una modulazione da cercare in partitura?",
+      "opzioni": ["Un'alterazione nuova che torna e una cadenza sulla tonica nuova", "Una corona e un respiro", "Un cambio di metro e un rallentando", "Una pausa lunga e un forte"],
+      "giusta": 0,
+      "spiegazione": "L'alterazione che torna annuncia la casa nuova, la cadenza la conferma."
+    },
+    {
+      "id": "fa-diesis", "tipo": "scelta", "livello": 2,
+      "testo": "In un brano in do maggiore compare più volte un fa♯, e poi una cadenza su sol. Dove è andata la casa?",
+      "opzioni": ["In sol maggiore", "In fa maggiore", "In re minore", "In la♭ maggiore"],
+      "giusta": 0,
+      "spiegazione": "Il fa♯ è la sensibile di sol: sol maggiore, la tonalità vicina con un diesis."
+    },
+    {
+      "id": "vicine-do", "tipo": "scelta", "livello": 2,
+      "testo": "Quali sono le due tonalità maggiori vicine a do maggiore?",
+      "opzioni": ["Sol maggiore e fa maggiore", "Re maggiore e si♭ maggiore", "Mi maggiore e la♭ maggiore", "Do minore e do♯ maggiore"],
+      "giusta": 0,
+      "spiegazione": "Sol maggiore (un diesis) e fa maggiore (un bemolle): hanno le stesse note di do tranne una."
+    },
+    {
+      "id": "ascolta-contralto", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta la frase con il contralto in evidenza. Quante volte il contralto canta il fa♯?",
+      "clip": ["va-in-sol-contralto"],
+      "opzioni": ["Una", "Due", "Tre", "Nessuna"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "Due: nella seconda battuta e nella terza. È l'alterazione che torna."
+    },
+    {
+      "id": "passaggio", "tipo": "scelta", "livello": 3,
+      "testo": "Nell'Ave verum, alla battuta 4, il soprano canta un sol♯ e subito dopo il sol naturale. È una modulazione?",
+      "opzioni": ["No: il sol♯ non torna e non c'è una cadenza nuova, è una nota di passaggio", "Sì: ogni alterazione è una modulazione", "Sì, in sol maggiore", "Non si può dire senza l'armatura"],
+      "giusta": 0,
+      "spiegazione": "Un'alterazione isolata, che subito torna naturale, non sposta la casa: servono l'alterazione che torna e la cadenza."
+    },
+    {
+      "id": "ave-verum-la", "tipo": "scelta", "livello": 3,
+      "testo": "L'Ave verum corpus è in re maggiore. Alle battute 12-18 torna il sol♯ e la frase chiude con mi maggiore, poi la maggiore. In che tonalità è andata?",
+      "opzioni": ["La maggiore", "Mi maggiore", "Sol maggiore", "Re minore"],
+      "giusta": 0,
+      "spiegazione": "Mi maggiore è la dominante di la, e il sol♯ è la sensibile di la: la frase chiude in la maggiore, la tonalità vicina con tre diesis."
+    },
+    {
+      "id": "bemolle-nuovo", "tipo": "scelta", "livello": 3,
+      "testo": "In un brano in do maggiore compare un si♭ che torna, e una cadenza su fa. Che grado è il si♭ nella casa nuova?",
+      "opzioni": ["Il quarto grado di fa maggiore", "La sensibile di fa maggiore", "La tonica", "La dominante"],
+      "giusta": 0,
+      "spiegazione": "Fa, sol, la, si♭: il si♭ è il quarto grado di fa maggiore. Il diesis nuovo è di solito la sensibile, il bemolle nuovo il quarto grado."
+    }
+  ]
+}
