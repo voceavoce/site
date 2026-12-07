@@ -623,6 +623,21 @@ test("guardie del contenuto: un capitolo rotto viene RIFIUTATO con un messaggio 
   const p = []; problemiFigura(undefined, "x", (m) => p.push(m)); assert.deepEqual(p, ["figura non valida"]);
 });
 
+test("link di «Come ti alleni»: lo strumento puo' aprirsi col metronomo gia' scelto, ma solo con parametri che lo strumento capisce", async () => {
+  const { problemiLink } = await import("../src/_lib/teoria.js");
+  const prova = (href) => { const p = []; problemiLink({ testo: "Apri", href }, (m) => p.push(m), (h) => ["/teoria/strumento/", "/teoria/intervalli/"].includes(h)); return p; };
+  assert.deepEqual(prova("/teoria/strumento/"), []);
+  assert.deepEqual(prova("/teoria/strumento/?metro=1&bpm=60&batt=2"), [], "metronomo in 2 a 60");
+  assert.match(prova("/teoria/strumento/?bpm=60&metro=1")[0], /non nella sua forma .*«metro=1&bpm=60»/);
+  assert.match(prova("/teoria/strumento/?metro=1&bpm=999")[0], /capirebbe «metro=1&bpm=200»/, "fuori gamma: lo strumento lo cambierebbe");
+  assert.match(prova("/teoria/strumento/?metro=1&bpm=60&batt=5")[0], /non validi/, "5 battiti: lo strumento non li ha");
+  assert.match(prova("/teoria/intervalli/?metro=1")[0], /valgono solo per \/teoria\/strumento\//);
+  assert.match(prova("/teoria/non-esiste/?metro=1")[0], /non porta a nessuna pagina/);
+  assert.match(prova("https://esempio.it/")[0], /link non valido/);
+  // e i link dei capitoli spediti li passano tutti (la build li controlla con le pagine vere)
+  for (const c of TEORIA().capitoli) for (const s of c.sezioni) if (s.link) assert.deepEqual(prova(s.link.href.startsWith("/teoria/strumento/") ? s.link.href : "/teoria/strumento/"), [], `${c.id}/${s.id}`);
+});
+
 test("guardie dell'insieme: file col nome sbagliato, prerequisito che viene dopo, figura che non e' un SVG di notazione", () => {
   assert.equal(misuraSvg('<svg viewBox="0 0 10 5"><g class="staff"><g class="note"/></g></svg>').larghezza, 10);
   assert.equal(misuraSvg("<svg/>"), null);

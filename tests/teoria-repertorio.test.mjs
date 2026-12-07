@@ -137,7 +137,8 @@ test("capitolo 3: Resonet in laudibus (Gallus), soprano bb. 1-4 in 3/4: lunga-co
 });
 
 /** Le note SCRITTE di alcune battute di una parte, nella scrittura breve della pipeline (teoria_figure): «re5:16», «pausa:8»,
- * col punto «re5:4.», con «~» la legatura di valore, «(» e «)» quella di portamento, «^» la corona; accanto la sillaba. */
+ * col punto «re5:4.», con «~» la legatura di valore, «(» e «)» quella di portamento, «^» la corona, «'» il segno di respiro
+ * (capitolo 13); accanto la sillaba. */
 function scritte(slug, voce, numeri) {
   const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
   const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
@@ -148,10 +149,11 @@ function scritte(slug, voce, numeri) {
     const tied = [...n.querySelectorAll("notations tied")].map((x) => x.getAttribute("type"));
     const slur = [...n.querySelectorAll("notations slur")].map((x) => x.getAttribute("type"));
     const corona = n.querySelector("notations fermata") ? "^" : "";
+    const respiro = n.querySelector("notations breath-mark") ? "'" : "";
     if (n.querySelector("rest")) return `pausa:${d}${corona}`;
     const nome = `${NOMI[n.querySelector("step").textContent]}${ALT[n.querySelector("alter")?.textContent] || ""}${n.querySelector("octave").textContent}`;
     const sillaba = n.querySelector("lyric text")?.textContent;
-    return `${slur.includes("start") ? "(" : ""}${nome}:${d}${tied.includes("start") ? "~" : ""}${corona}${slur.includes("stop") ? ")" : ""}${sillaba ? `«${sillaba}»` : ""}`;
+    return `${slur.includes("start") ? "(" : ""}${nome}:${d}${tied.includes("start") ? "~" : ""}${corona}${respiro}${slur.includes("stop") ? ")" : ""}${sillaba ? `«${sillaba}»` : ""}`;
   }).join(" "));
 }
 /** Durata di un battito (semiminima) in ms alla battuta `k`, dal sync.json del player (battuta di 4/4 senza corone). */
@@ -302,4 +304,63 @@ test("capitolo 10: l'Ave verum (Mozart) del capitolo 8: due diesis (fa, do), re 
   const d = capitolo("intervalli").sezioni.find((s) => s.id === "difficili");
   assert.match(d.repertorio.testo, /re maggiore, la cui armatura ha due diesis \(fa e do\)/);
   assert.equal(d.link?.href, "/teoria/armatura-e-tonalita/");
+});
+
+// --- Capitoli 11-13: metri, emiolia, cambi di metro, respiro, rallentando e corona --------------------------------------
+/** Le indicazioni di tempo di una parte, battuta per battuta: [[numero, "6/8" | "C|" | "C" ...]] (solo dove cambiano). */
+function metri(slug, voce) {
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
+  return [...doc.querySelectorAll(`part[id="${sp.getAttribute("id")}"] > measure`)].flatMap((m) => {
+    const t = m.querySelector(":scope > attributes > time");
+    if (!t) return [];
+    const sym = t.getAttribute("symbol");
+    const f = `${t.querySelector("beats").textContent}/${t.querySelector("beat-type").textContent}`;
+    return [[Number(m.getAttribute("number")), sym === "cut" ? "C|" : sym === "common" ? "C" : f]];
+  });
+}
+/** Durate (ms) delle battute nel player, dal sync.json: {numero: ms}. */
+const durateBattute = (slug) => { const s = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute; return Object.fromEntries(s.slice(0, -1).map((b, i) => [b.numero, (s[i + 1].t - b.t) * 1000])); };
+/** Toglie le sillabe: la scrittura della figura della pipeline. */
+const senzaSillabe = (righe) => righe.map((r) => r.replace(/«[^»]*»/g, ""));
+
+test("capitolo 11: What Child Is This (Stainer), soprano bb. 1-2 in 6/8: due battiti da tre crome, «What child» corto-lungo", () => {
+  const slug = "what-child-is-this-stainer";
+  const r = capitolo("metri-composti-e-tempo-tagliato").sezioni.find((s) => s.id === "what-child").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 1 });
+  assert.deepEqual(metri(slug, "S")[0], [1, "6/8"]);
+  assert.equal(armatura(slug), 1, "un diesis, come nella figura");
+  // le stesse note della figura what-child-sei-otto (pipeline: teoria_figure.WHAT_CHILD_SOPRANO_1_2)
+  assert.deepEqual(scritte(slug, "S", [1, 2]), ["mi4:8«What» sol4:4«child» la4:8«is» si4:8.«this» do5:16", "si4:8«who,» la4:4«laid» fa#4:8«to» re4:8.«rest» mi4:16"]);
+  // nel player: ogni battuta dura tre semiminime e i due battiti si dividono le note a meta' (croma+semiminima | croma, croma col punto, semicroma)
+  const n = noteTra(slug, "S", 1, 2);
+  const croma = n[0][1];
+  assert.deepEqual(n.map((x) => Math.round((x[1] / croma) * 4) / 4), [1, 2, 1, 1.5, 0.5]);
+  assert.match(r.testo, /Due battiti per battuta, non sei/);
+});
+
+test("capitolo 11: Can she excuse my wrongs (Dowland), soprano bb. 1-4 in 3/2: tre minime, poi una semibreve col punto", () => {
+  const slug = "can-she-excuse-my-wrongs-dowland";
+  const r = capitolo("metri-composti-e-tempo-tagliato").sezioni.find((s) => s.id === "dowland").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 1 });
+  assert.deepEqual(metri(slug, "S")[0], [1, "3/2"]);
+  assert.doesNotMatch(leggi(`content/player/${slug}/score.musicxml`), /<fifths>\s*-?[1-9]/, "nessuna alterazione in chiave");
+  assert.deepEqual(scritte(slug, "S", [1, 2, 3, 4]), ["re4:2«Can» la4:2«she» re5:2«ex»", "do5:2.«cuse» si4:4«my» la4:2«wrongs»", "la4:2«with» sol4:2«vir» fa4:2«tues»", "mi4:1.«cloak?»"]);
+  // nel player la b. 4 e' una nota sola lunga come la battuta, tre volte una minima della b. 1
+  const b1 = noteTra(slug, "S", 1, 2), b4 = noteTra(slug, "S", 4, 5);
+  assert.equal(b1.length, 3) ; assert.equal(b4.length, 1);
+  assert.ok(Math.abs(b4[0][1] - 3 * b1[0][1]) < 15, `${b4[0][1]} contro ${b1[0][1]}`);
+});
+
+test("capitolo 11: Os justi (Bruckner), primo soprano bb. 1-4 in tempo tagliato; la Lacrymosa del capitolo 10 e' in 12/8", () => {
+  const slug = "os-justi-bruckner";
+  const r = capitolo("metri-composti-e-tempo-tagliato").sezioni.find((s) => s.id === "os-justi").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S1", battuta: 1 });
+  assert.deepEqual(metri(slug, "S1")[0], [1, "C|"]);
+  assert.deepEqual(scritte(slug, "S1", [1, 2, 3, 4]), ["pausa:2 la4:2«Os»", "la4:2«jus» la4:2«ti»", "pausa:2 la4:4«me» la4:4«di»", "re5:4.«ta» re5:8«bi» re5:2«tur»"]);
+  // «attacca Os sul secondo battito»: nel player la prima nota arriva a meta' della battuta 1
+  const d = durateBattute(slug)["1"];
+  const t1 = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute.find((b) => b.numero === "1").t * 1000;
+  assert.ok(Math.abs(noteTra(slug, "S1", 1, 2)[0][0] - t1 - d / 2) < 15);
+  assert.deepEqual([...new Set(metri("lacrymosa-from-requiem-mozart", "S").map((x) => x[1]))], ["12/8"]);
 });

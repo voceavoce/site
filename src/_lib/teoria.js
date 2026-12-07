@@ -2,6 +2,7 @@
 // build: meglio un errore chiaro adesso che un quiz con la risposta giusta fuori dalle opzioni sul sito.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
+import { leggiParametri, parametriDa } from "../assets/js/gioco/strumento-lib.js";
 
 const ID = /^[a-z0-9-]{1,40}$/;
 const TIPI = new Set(["scelta", "ascolto"]);
@@ -77,6 +78,22 @@ export function problemiFigura(f, capId, err, figuraEsiste = () => true) {
   if (ID.test(f.id || "") && !figuraEsiste(capId, f.id)) err(`figura ${f.id}: manca src/static${percorsoFigura(capId, f.id)} (o non e' un SVG valido)`);
 }
 
+/**
+ * Problemi del link di una sezione: interno a /teoria/; l'indirizzo dello strumento di allenamento puo' portare le sue scelte
+ * (`/teoria/strumento/?metro=1&bpm=60&batt=2`: metronomo acceso in 2 a 60), ma solo nella forma che lo strumento stesso
+ * scrive (leggiParametri -> parametriDa): un parametro sbagliato o fuori gamma lo strumento lo ignorerebbe in silenzio, e il
+ * capitolo prometterebbe un metronomo che non c'e'. Pura.
+ */
+export function problemiLink(link, err, linkEsiste = () => true) {
+  const m = /^(\/teoria\/[a-z0-9-]*\/?)(?:\?([a-z0-9=&,-]+))?$/.exec(link?.href || "");
+  if (!link?.testo || !m) { err("link non valido (testo e href interno a /teoria/)"); return; }
+  if (!linkEsiste(m[1])) { err(`link ${link.href} non porta a nessuna pagina`); return; }
+  if (m[2] === undefined) return;
+  if (m[1] !== "/teoria/strumento/") { err(`link ${link.href}: i parametri valgono solo per /teoria/strumento/`); return; }
+  const canonico = parametriDa(leggiParametri(`?${m[2]}`));
+  if (canonico !== m[2]) err(`link ${link.href}: parametri dello strumento non validi o non nella sua forma (lo strumento capirebbe «${canonico || "niente"}»)`);
+}
+
 /** Indirizzo pubblico di una figura. Pura. */
 export const percorsoFigura = (capitolo, id) => `/teoria/figure/${capitolo}/${id}.svg`;
 
@@ -96,8 +113,7 @@ export function problemiCapitolo(c, clipEsiste = () => true, noteEsistono = () =
     if (!ID.test(s.id || "") || sez.has(s.id)) err(`sezione ${s.id}: id non valido o doppio`);
     sez.add(s.id);
     if (!s.titolo || !(s.paragrafi || []).length) err(`sezione ${s.id}: senza titolo o testo`);
-    if (s.link && (!s.link.testo || !/^\/teoria\/[a-z0-9-]*\/?$/.test(s.link.href || ""))) err(`sezione ${s.id}: link non valido (testo e href interno a /teoria/)`);
-    else if (s.link && !linkEsiste(s.link.href)) err(`sezione ${s.id}: link ${s.link.href} non porta a nessuna pagina`);
+    if (s.link) problemiLink(s.link, (m) => err(`sezione ${s.id}: ${m}`), linkEsiste);
     const viste = new Set();
     for (const cl of s.clip || []) {
       if (!ID.test(cl?.id || "")) { err(`sezione ${s.id}: clip senza id valido`); continue; }

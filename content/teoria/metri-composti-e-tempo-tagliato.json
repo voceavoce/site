@@ -1,0 +1,265 @@
+{
+  "id": "metri-composti-e-tempo-tagliato",
+  "ordine": 11,
+  "prerequisiti": ["figure-e-pause"],
+  "lingua": "it",
+  "titolo": "Metri composti e tempo tagliato",
+  "sintesi": "Quando il battito si divide in tre: il 6/8 che si batte in due, il 3/2 contato a minime e il tempo tagliato, il 4/4 che si dirige in due.",
+  "descrizione": "Metri semplici e composti, il 6/8 in due battiti da tre crome, il 3/2 e il tempo tagliato (alla breve): capitolo di teoria musicale per coristi, con ascolti al pianoforte e battito, figure sul rigo, esempi da What Child Is This, Dowland e Bruckner e un quiz.",
+  "durata_lettura_min": 9,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire se un battito si divide in due o in tre;",
+    "contare il 6/8 in due battiti, con tre crome per battito;",
+    "leggere il 3/2 e il tempo tagliato, dove il battito è la minima;",
+    "riconoscere questi tempi nella propria parte."
+  ],
+  "sezioni": [
+    {
+      "id": "due-o-tre",
+      "titolo": "Sei crome, due modi di contarle",
+      "paragrafi": [
+        "Ascolta le due clip. Sono le stesse sei crome, alla stessa velocità, con una nota grave sotto ogni battito. Nella prima i battiti sono tre e le crome vanno a coppie: «UNO e, DUE e, TRE e». Nella seconda i battiti sono due e le crome vanno a gruppi di tre: «UNO due tre, QUATTRO cinque sei».",
+        "Tutto sta nel raggruppamento. Quando ogni battito si divide in due crome il metro si chiama semplice: sono il 2/4, il 3/4 e il 4/4 del capitolo 3. Quando ogni battito si divide in tre crome il metro si chiama composto."
+      ],
+      "clip": [
+        { "id": "sei-crome-in-tre", "didascalia": "Sei crome in 3/4: tre battiti, a coppie.", "tastiera": false },
+        { "id": "sei-crome-in-due", "didascalia": "Sei crome in 6/8: due battiti, a gruppi di tre.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "sei-otto",
+      "titolo": "Il 6/8: due battiti da tre crome",
+      "paragrafi": [
+        "Nel 6/8 il numero di sopra dice sei crome per battuta, ma il direttore batte in due: ogni battito vale tre crome, cioè una semiminima col punto. Solo nei brani molto lenti si batte in sei.",
+        "Sul rigo lo vedi dalle travature: in 6/8 le crome si uniscono a gruppi di tre, uno per battito. Nella figura la stessa battuta di sei crome è scritta in 3/4, con tre coppie, e in 6/8, con due gruppi da tre. Il segno > mostra dove comincia ogni battito."
+      ],
+      "figura": {
+        "id": "sei-crome",
+        "alt": "Rigo in chiave di violino con due battute di sei note uguali con la codetta. Nella prima, con l'indicazione 3/4, le note sono unite da un tratto a coppie; nella seconda, con l'indicazione 6/8, a gruppi di tre. Un segno di accento segna la prima nota di ogni gruppo.",
+        "didascalia": "Sei crome in 3/4 (tre coppie, tre battiti) e in 6/8 (due gruppi da tre, due battiti)."
+      }
+    },
+    {
+      "id": "ritmi",
+      "titolo": "I ritmi del 6/8",
+      "paragrafi": [
+        "In 6/8 tornano sempre poche figure. La semiminima col punto riempie un battito. Una semiminima seguita da una croma, lungo-corto, riempie anch'essa un battito. Tre crome, un battito. La minima col punto riempie la battuta intera, tutti e due i battiti.",
+        "Lo stesso modo di contare vale per il 9/8, con tre battiti da tre crome, e per il 12/8, con quattro: la Lacrymosa di Mozart, che hai incontrato nel capitolo 10, è in 12/8."
+      ],
+      "figura": {
+        "id": "ritmi-sei-otto",
+        "alt": "Rigo in chiave di violino con l'indicazione 6/8 e quattro battute: due note nere col punto; nota nera, nota con la codetta, nota nera, nota con la codetta; tre note unite da un tratto e una nota nera col punto; una nota bianca col punto.",
+        "didascalia": "Quattro battute di 6/8, sempre due battiti: semiminime col punto, lungo-corto, tre crome, minima col punto."
+      },
+      "clip": [
+        { "id": "ritmi-sei-otto", "didascalia": "Le quattro battute della figura, con il battito in due.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "what-child",
+      "titolo": "Un 6/8 da cantare",
+      "paragrafi": [
+        "What Child Is This si canta sulla melodia di Greensleeves ed è in 6/8. Guarda le prime due battute del soprano, poi ascoltale battendo in due: un colpo su «What child», uno su «is this»."
+      ],
+      "figura": {
+        "id": "what-child-sei-otto",
+        "alt": "Rigo in chiave di violino con un diesis in chiave e l'indicazione 6/8, due battute. In ciascuna: una nota con la codetta, una nota nera, una nota con la codetta, una nota con la codetta e il punto, una nota con due codette.",
+        "didascalia": "What Child Is This, soprano, battute 1-2: «What child is this, who, laid to rest»."
+      },
+      "clip": [
+        { "id": "what-child", "didascalia": "What Child Is This, soprano, battute 1-2, con il battito in due.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di What Child Is This, armonizzato da John Stainer, il soprano comincia in 6/8. Alla battuta 1 «What child» riempie il primo battito con una croma e una semiminima, corto-lungo; «is this» il secondo, con una croma, una croma col punto e una semicroma. La battuta 2, «who, laid to rest», ha lo stesso ritmo. Due battiti per battuta, non sei.",
+        "brano": "what-child-is-this-stainer",
+        "voce": "S",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "tre-mezzi",
+      "titolo": "Il 3/2: tre minime",
+      "paragrafi": [
+        "Il 3/2 è un metro semplice in tre, come il 3/4, ma il battito è la minima: il 2 di sotto indica la minima, come il 4 indicava la semiminima. Tre minime per battuta, la prima più pesante.",
+        "Nelle edizioni moderne della musica del Cinquecento lo trovi spesso, insieme al 2/2 e al 4/2: molte usano la minima come battito."
+      ],
+      "figura": {
+        "id": "tre-mezzi",
+        "alt": "Rigo in chiave di violino con due battute: la prima, con l'indicazione 3/4, ha tre note nere; la seconda, con l'indicazione 3/2, tre note bianche con il gambo. La prima nota di ogni battuta ha l'accento.",
+        "didascalia": "Una battuta di 3/4 (tre semiminime) e una di 3/2 (tre minime): sempre tre battiti."
+      },
+      "clip": [
+        { "id": "tre-minime", "didascalia": "Due battute di 3/2: il battito grave arriva su ogni minima.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "dowland",
+      "titolo": "Un 3/2 di Dowland",
+      "paragrafi": [
+        "Can she excuse my wrongs di John Dowland è in 3/2. Ascolta l'inizio del soprano e conta tre minime per battuta."
+      ],
+      "figura": {
+        "id": "dowland-tre-mezzi",
+        "alt": "Rigo in chiave di violino con l'indicazione 3/2 e quattro battute: tre note bianche con il gambo; una nota bianca col punto, una nera, una bianca; tre note bianche; una nota bianca senza gambo col punto.",
+        "didascalia": "Can she excuse my wrongs, soprano, battute 1-4: «Can she ex-cuse my wrongs with vir-tues cloak?»."
+      },
+      "clip": [
+        { "id": "can-she-excuse", "didascalia": "Can she excuse my wrongs, soprano, battute 1-4, con il battito sulle minime.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio di Can she excuse my wrongs, in 3/2, il soprano canta alla battuta 1 tre minime, «Can she ex-», una per battito. Alla battuta 2 «-cuse» dura un battito e mezzo, «my» mezzo, «wrongs» uno; alla 3 di nuovo tre minime, «with vir-tues»; alla 4 «cloak?» riempie la battuta con una semibreve col punto, tre battiti.",
+        "brano": "can-she-excuse-my-wrongs-dowland",
+        "voce": "S",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "tagliato",
+      "titolo": "Il tempo tagliato",
+      "paragrafi": [
+        "Il segno C, lo hai visto nel capitolo 3, vale 4/4. Se la C è attraversata da una sbarra verticale si chiama tempo tagliato, o alla breve: le figure si scrivono come in 4/4, ma i battiti sono due, uno per ogni minima. Vale come 2/2.",
+        "Ascolta le due clip: le note sono le stesse e vanno alla stessa velocità; cambia il battito sotto, quattro per battuta nella prima e due nella seconda. Contare in due rende la frase più lunga e scorrevole: per questo il tempo tagliato si dirige in due e di solito va un po' più mosso di un 4/4."
+      ],
+      "figura": {
+        "id": "tagliato",
+        "alt": "Rigo in chiave di violino con due battute uguali: una nota bianca con il gambo e due note nere. La prima battuta ha all'inizio una grande C, la seconda una C attraversata da una sbarra verticale.",
+        "didascalia": "La stessa battuta in 4/4 (C) e in tempo tagliato (C con la sbarra): quattro battiti o due."
+      },
+      "clip": [
+        { "id": "in-quattro", "didascalia": "In 4/4: quattro battiti per battuta.", "tastiera": false },
+        { "id": "alla-breve", "didascalia": "Le stesse note alla breve: due battiti per battuta.", "tastiera": false }
+      ]
+    },
+    {
+      "id": "os-justi",
+      "titolo": "Il tempo tagliato in Bruckner",
+      "paragrafi": [
+        "L'Os justi di Anton Bruckner è in tempo tagliato. Ascolta l'inizio del primo soprano battendo in due: ogni sillaba lunga cade su un battito."
+      ],
+      "figura": {
+        "id": "os-justi-tagliato",
+        "alt": "Rigo in chiave di violino con la C attraversata da una sbarra e quattro battute: un rettangolino appoggiato su una riga e una nota bianca; due note bianche; un rettangolino e due note nere; una nota nera col punto, una nota con la codetta e una nota bianca.",
+        "didascalia": "Os justi, primo soprano, battute 1-4: «Os ju-sti me-di-ta-bi-tur»."
+      },
+      "clip": [
+        { "id": "os-justi", "didascalia": "Os justi, primo soprano, battute 1-4, con il battito in due.", "tastiera": false }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio dell'Os justi, in tempo tagliato, il primo soprano tace sul primo battito della battuta 1 e attacca «Os» sul secondo. Alla battuta 2 «ju-sti» sono due minime, una per battito; alla 3 di nuovo una pausa di minima, poi «me-di» su due semiminime nello stesso battito; alla 4 «-ta-bi-tur».",
+        "brano": "os-justi-bruckner",
+        "voce": "S1",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Apri la tastiera con il metronomo in 2 a 60: ogni colpo è un battito del 6/8. Conta sei crome per battuta, «UNO due tre, QUATTRO cinque sei», tre per ogni colpo; poi canta su una nota sola il ritmo lungo-corto, semiminima e croma, una volta per colpo.",
+        "Per il 3/2 metti il metronomo in 3 e pensa una minima per colpo; per il tempo tagliato in 2, sempre una minima per colpo. Prima di cantare un brano guarda l'indicazione di tempo e chiediti: quale figura vale un battito?",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri il metronomo in 2 a 60", "href": "/teoria/strumento/?metro=1&bpm=60&batt=2" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "sei-otto-in-due", "tipo": "scelta", "livello": 1,
+      "testo": "Di solito, in 6/8 il direttore batte…",
+      "opzioni": ["in due", "in sei", "in tre", "in quattro"],
+      "giusta": 0,
+      "spiegazione": "In due: ogni battito vale tre crome. Solo nei brani molto lenti si batte in sei."
+    },
+    {
+      "id": "ascolto-gruppi-di-tre", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta: le crome vanno a coppie o a gruppi di tre?",
+      "clip": ["sei-crome-in-due"],
+      "opzioni": ["A gruppi di tre", "A coppie"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "A gruppi di tre: il battito grave arriva ogni tre crome. È un 6/8."
+    },
+    {
+      "id": "battito-sei-otto", "tipo": "scelta", "livello": 1,
+      "testo": "Che figura vale un battito in 6/8?",
+      "opzioni": ["La semiminima col punto", "La croma", "La semiminima", "La minima"],
+      "giusta": 0,
+      "spiegazione": "La semiminima col punto: vale tre crome, un battito."
+    },
+    {
+      "id": "tagliato-in-due", "tipo": "scelta", "livello": 1,
+      "testo": "Il tempo tagliato, la C con la sbarra, si batte…",
+      "opzioni": ["in due", "in quattro", "in tre", "in otto"],
+      "giusta": 0,
+      "spiegazione": "In due: il battito è la minima. Vale come 2/2."
+    },
+    {
+      "id": "ascolto-alla-breve", "tipo": "ascolto", "livello": 2,
+      "testo": "Le note sono quelle di un 4/4. Ascolta il battito grave: arriva su ogni semiminima o su ogni minima?",
+      "clip": ["alla-breve"],
+      "opzioni": ["Su ogni minima", "Su ogni semiminima"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Su ogni minima: due battiti per battuta. È il tempo tagliato, o alla breve."
+    },
+    {
+      "id": "cos-e-composto", "tipo": "scelta", "livello": 2,
+      "testo": "Un metro si chiama composto quando…",
+      "opzioni": ["ogni battito si divide in tre", "ogni battuta ha tre battiti", "le note sono tutte col punto", "il metro cambia a ogni battuta"],
+      "giusta": 0,
+      "spiegazione": "Quando ogni battito si divide in tre: il 6/8, il 9/8, il 12/8. Il 3/4 ha tre battiti, ma ognuno si divide in due."
+    },
+    {
+      "id": "battito-tre-mezzi", "tipo": "scelta", "livello": 2,
+      "testo": "In 3/2, quale figura vale un battito?",
+      "opzioni": ["La minima", "La semiminima", "La semibreve", "La croma"],
+      "giusta": 0,
+      "spiegazione": "La minima: il 2 di sotto indica la minima. Tre minime per battuta."
+    },
+    {
+      "id": "nome-del-segno", "tipo": "scelta", "livello": 2,
+      "testo": "Come si chiama il segno C attraversato da una sbarra verticale?",
+      "opzioni": ["Tempo tagliato, o alla breve", "Tempo composto", "Corona", "Chiave di do"],
+      "giusta": 0,
+      "spiegazione": "Tempo tagliato, o alla breve: le figure del 4/4, contate in due."
+    },
+    {
+      "id": "lungo-corto-sei-otto", "tipo": "scelta", "livello": 2,
+      "testo": "In 6/8, una semiminima seguita da una croma riempie…",
+      "opzioni": ["un battito", "una battuta", "mezzo battito", "due battiti"],
+      "giusta": 0,
+      "spiegazione": "Un battito: due crome più una, tre crome in tutto."
+    },
+    {
+      "id": "ascolto-semplice-o-composto", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta: è un metro semplice in tre o un metro composto in due?",
+      "clip": ["sei-crome-in-tre"],
+      "opzioni": ["Semplice, in tre", "Composto, in due"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "Semplice, in tre: il battito grave arriva ogni due crome, tre volte per battuta. È un 3/4."
+    },
+    {
+      "id": "dodici-ottavi", "tipo": "scelta", "livello": 3,
+      "testo": "La Lacrymosa di Mozart è in 12/8. Come si conta?",
+      "opzioni": ["Quattro battiti da tre crome", "Dodici battiti da una croma", "Tre battiti da quattro crome", "Sei battiti da due crome"],
+      "giusta": 0,
+      "spiegazione": "Quattro battiti, ognuno di tre crome: è il fratello maggiore del 6/8."
+    },
+    {
+      "id": "semibreve-tagliato", "tipo": "scelta", "livello": 3,
+      "testo": "In tempo tagliato, quanti battiti dura una semibreve?",
+      "opzioni": ["Due", "Quattro", "Uno", "Mezzo"],
+      "giusta": 0,
+      "spiegazione": "Due: il battito è la minima, e la semibreve vale due minime."
+    },
+    {
+      "id": "semibreve-punto-tre-mezzi", "tipo": "scelta", "livello": 3,
+      "testo": "In 3/2, una semibreve col punto dura…",
+      "opzioni": ["tre battiti: la battuta intera", "due battiti", "un battito e mezzo", "sei battiti"],
+      "giusta": 0,
+      "spiegazione": "Tre battiti: la semibreve vale due minime, il punto ne aggiunge una. Come «cloak?» nel brano di Dowland."
+    }
+  ]
+}
