@@ -1,13 +1,12 @@
 // Ascolto delle clip di teoria. Sorgente normale: le note (content/teoria/clip/*.json: [inizio_ms, durata_ms, midi]) suonate dal
 // sintetizzatore del player di studio con i campioni del pianoforte (decisione dell'utente, T-1184: MIDI e MP3 suonano uguale).
-// L'MP3 (/teoria/audio/intervalli/<id>.mp3, controlli nativi <audio>) resta SOLO come ripiego: se i campioni non si caricano o per
+// L'MP3 (/teoria/audio/<pacchetto>/<id>.mp3, campo `mp3` della clip; controlli nativi <audio>) resta SOLO come ripiego: se i campioni non si caricano o per
 // quella clip mancano le note; `?suono=mp3` nell'indirizzo lo forza (per provarlo). Nessun audio parte da solo: solo al clic.
 // Mentre una clip suona accende i tasti della tastiera della lezione (figure.tastiera[data-clip]).
 // Le parti pure sono testate con node:test; il resto usa DOM e Web Audio (le dipendenze di study/ sono import dinamici).
 
 export const MODI = ["strumenti", "mp3"];
 export const MODO_PREDEFINITO = "strumenti";
-const BASE_AUDIO = "/teoria/audio/intervalli/";
 const LIVELLO = 0.6; // il sintetizzatore del player e' tarato per il mix di un brano: da solo coprirebbe l'MP3 di ~4 dB
 const CODA_MS = 350; // dopo l'ultima nota: il tempo del rilascio prima di fermare il sintetizzatore
 
@@ -21,6 +20,8 @@ export function partiDaClip(clip, chiave = "clip") {
   return { parti: [{ chiave, notes: clip.note }], durata: clip.durata_ms / 1000 };
 }
 export const fineAttesaMs = (clip) => clip.durata_ms + CODA_MS;
+/** Indirizzo dell'MP3 di ripiego: sta nella clip (`mp3`, ricavato a build dal pacchetto del capitolo). Pura. */
+export const mp3Di = (clip, id) => clip?.[id]?.mp3 || "";
 
 /** Quando accendere e spegnere ogni tasto: [{midi, onMs, offMs}] dall'inizio della clip. Pura. */
 export function eventiTastiera(note) {
@@ -124,7 +125,7 @@ class Motore {
 const motore = new Motore();
 
 function audioMp3(id, nome, preload) {
-  return nodo("audio", { controls: true, preload, src: `${BASE_AUDIO}${id}.mp3`, "aria-label": nome });
+  return nodo("audio", { controls: true, preload, src: mp3Di(stato.clip, id), "aria-label": nome });
 }
 
 // `etichetta` = testo del pulsante (cio' che si vede); `descrizione` = di cosa si tratta, solo per chi usa lo screen reader

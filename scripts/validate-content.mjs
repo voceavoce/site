@@ -1,4 +1,5 @@
-// Valida content/generated (schema + coerenza) e content/curated (YAML).
+// Valida content/generated (schema + coerenza), content/curated (YAML) e content/teoria (capitoli, clip, quiz: le stesse regole
+// che fermano la build, qui per saperlo prima).
 // Uso: node scripts/validate-content.mjs [cartella-content]
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -6,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import yaml from "js-yaml";
+import { caricaTeoria, cercaBranoSuDisco } from "../src/_lib/teoria.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
@@ -101,6 +103,16 @@ export function validate(dir = path.join(here, "../content")) {
       for (const k of ["la", "it", "en", "es", "de", "fr"]) {
         if (typeof r?.[k] !== "string" || !r[k].trim()) err(rel, `riga ${i + 1}: manca "${k}"`);
       }
+    }
+  }
+
+  // Teoria: capitoli, pacchetti di clip, MP3 nella cartella del capitolo, risposte del quiz, riquadri «Nel repertorio».
+  const teoriaDir = path.join(dir, "teoria");
+  if (existsSync(teoriaDir)) {
+    try {
+      caricaTeoria(teoriaDir, path.join(here, "../src/static"), cercaBranoSuDisco(dir));
+    } catch (e) {
+      for (const riga of String(e.message).split(String.fromCharCode(10)).slice(1)) err("teoria", riga.trim());
     }
   }
 

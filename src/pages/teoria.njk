@@ -5,7 +5,6 @@ description: "Capitoli brevi di teoria musicale per coristi, con ascolti al pian
 lang: it
 routeSection: theory
 soloLingua: true
-noindex: true
 permalink: /teoria/index.html
 ---
 <div class="wrap teoria teoria--colonne">
@@ -13,7 +12,9 @@ permalink: /teoria/index.html
 <p class="eyebrow">Voce a Voce · Teoria</p>
 <h1>Teoria musicale per cantare meglio</h1>
 <p class="lead">Capitoli brevi, con ascolti al pianoforte e un quiz alla fine. Ogni argomento serve a leggere meglio la propria parte.</p>
+{%- if noindex %}
 <p class="teoria__bozza" role="note">Sezione in prova: i contenuti sono bozze e la pagina non è ancora indicizzata.</p>
+{%- endif %}
 
 <div class="gioco__ripasso" data-gioco-ripasso hidden></div>
 

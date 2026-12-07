@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { validate } from "../scripts/validate-content.mjs";
-import { pa11yEntry, sampleUrls } from "../scripts/a11y-urls.mjs";
+import { pa11yEntry, sampleUrls, capitoliTeoria } from "../scripts/a11y-urls.mjs";
 
 const brano = (slug, extra = {}) => ({
   schema: 1, slug, linea: "coro", rank: "1", ranks: ["1"], titolo: "T", generi: [],
@@ -84,9 +84,21 @@ test("contenuto reale del repo", () => {
   assert.deepEqual(validate().errors, []);
 });
 
-test("a11y-urls: home, ricerca nelle 5 lingue, un indice e le pagine di teoria", () => {
+test("a11y-urls: home, ricerca nelle 5 lingue, un indice e le pagine di teoria (tutti i capitoli, in ordine)", () => {
   const urls = sampleUrls("http://x:1", "/inesistente");
-  assert.deepEqual(urls, ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", "/teoria/intervalli/", "/teoria/strumento/"].map((p) => "http://x:1" + p));
+  const capitoli = capitoliTeoria();
+  assert.ok(capitoli.includes("/teoria/intervalli/"));
+  assert.deepEqual(urls, ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", ...capitoli, "/teoria/strumento/"].map((p) => "http://x:1" + p));
+});
+test("a11y-urls: i capitoli di teoria si leggono da content/teoria in ordine di capitolo", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "teoria-"));
+  try {
+    writeFileSync(path.join(dir, "b.json"), JSON.stringify({ id: "dopo", ordine: 8 }));
+    writeFileSync(path.join(dir, "a.json"), JSON.stringify({ id: "prima", ordine: 6 }));
+    mkdirSync(path.join(dir, "clip"));
+    assert.deepEqual(capitoliTeoria(dir), ["/teoria/prima/", "/teoria/dopo/"]);
+    assert.deepEqual(capitoliTeoria(path.join(dir, "manca")), []);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("curated/_comuni: lingue mancanti, credit e nome file", () => {

@@ -11,6 +11,9 @@ pagination:
 <h1>{{ cap.titolo }}</h1>
 <p class="lead">{{ cap.sintesi }}</p>
 <p class="meta">{{ cap.durata_lettura_min }} minuti di lettura · ascolti al pianoforte · quiz di {{ cap.domande.length }} domande</p>
+{%- if cap.prima.length %}
+<p class="teoria__prima">Se non l'hai ancora letto, parti da {% for p in cap.prima %}<a href="{{ p.url }}">capitolo {{ p.ordine }}, «{{ p.titolo }}»</a>{% if not loop.last %} e {% endif %}{% endfor %}.</p>
+{%- endif %}
 {%- if cap.stato_revisione != "pubblicato" %}
 <p class="teoria__bozza" role="note"><strong>Bozza.</strong> Questo capitolo è in prova e non è ancora stato rivisto: la pagina non viene indicizzata.</p>
 {%- endif %}
@@ -35,7 +38,7 @@ pagination:
   {%- if s.clip %}
   <ul class="clip">
     {%- for c in s.clip %}
-    <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="/teoria/audio/intervalli/{{ c.id }}.mp3" aria-label="{{ c.didascalia }}"></audio>{% if teoria.clip.clip[c.id] %}{{ teoria.clip.clip[c.id].note | tastiera(c.id) | safe }}<a class="clip__prova" href="/teoria/strumento/?note={{ teoria.clip.clip[c.id].note | paramNote }}">Provala sulla tastiera<span class="sr-only">: {{ c.didascalia }}</span></a>{% endif %}</li>
+    <li><span>{{ c.didascalia }}</span><audio controls preload="none" data-clip="{{ c.id }}" src="{{ teoria.clip.clip[c.id].mp3 }}" aria-label="{{ c.didascalia }}"></audio>{% if teoria.clip.clip[c.id] %}{{ teoria.clip.clip[c.id].note | tastiera(c.id, c.nomi) | safe }}<a class="clip__prova" href="/teoria/strumento/?note={{ teoria.clip.clip[c.id].note | paramNote }}">Provala sulla tastiera<span class="sr-only">: {{ c.didascalia }}</span></a>{% endif %}</li>
     {%- endfor %}
   </ul>
   {%- endif %}
@@ -73,7 +76,7 @@ pagination:
     <ol>
     {%- for d in cap.domande %}
       <li>{{ d.testo }}
-        {%- if d.clip %}{% for c in d.clip %}<br><audio controls preload="none" src="/teoria/audio/intervalli/{{ c }}.mp3" aria-label="Ascolto {{ loop.index }}"></audio>{% endfor %}{% endif %}
+        {%- if d.clip %}{% for c in d.clip %}<br><audio controls preload="none" src="{{ teoria.clip.clip[c].mp3 }}" aria-label="Ascolto {{ loop.index }}"></audio>{% endfor %}{% endif %}
         <ul>{% for o in d.opzioni %}<li>{{ o }}</li>{% endfor %}</ul>
         <details><summary>Soluzione</summary><p>{{ d.opzioni[d.giusta] }}. {{ d.spiegazione }}</p></details>
       </li>
@@ -81,6 +84,18 @@ pagination:
     </ol>
   </div>
 </section>
+
+<nav class="capitoli-nav" aria-label="Altri capitoli">
+  <ul>
+    {%- if cap.precedente %}
+    <li class="capitoli-nav__prec"><a href="{{ cap.precedente.url }}" rel="prev"><span class="capitoli-nav__dir">Capitolo precedente</span> <span class="capitoli-nav__titolo">{{ cap.precedente.ordine }}. {{ cap.precedente.titolo }}</span></a></li>
+    {%- endif %}
+    {%- if cap.successivo %}
+    <li class="capitoli-nav__succ"><a href="{{ cap.successivo.url }}" rel="next"><span class="capitoli-nav__dir">Capitolo successivo</span> <span class="capitoli-nav__titolo">{{ cap.successivo.ordine }}. {{ cap.successivo.titolo }}</span></a></li>
+    {%- endif %}
+    <li class="capitoli-nav__tutti"><a href="/teoria/">Tutti i capitoli</a></li>
+  </ul>
+</nav>
 
 <nav class="scopri" aria-labelledby="scopri-h">
   <h2 id="scopri-h">Continua a scoprire</h2>

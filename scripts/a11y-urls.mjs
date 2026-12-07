@@ -1,11 +1,21 @@
-// Elenco di pagine campione per pa11y-ci: home e ricerca nelle 5 lingue, un indice (/autori/) + le prime 3 schede in _site/brani/.
+// Elenco di pagine campione per pa11y-ci: home e ricerca nelle 5 lingue, un indice (/autori/), la teoria (indice, tutti i
+// capitoli, strumento) + le prime 3 schede in _site/brani/.
 // Uso: node scripts/a11y-urls.mjs [base-url] [cartella-output]  -> scrive node_modules/.cache/pa11yci.json
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+/** Pagine dei capitoli di teoria in ordine di capitolo (content/teoria/*.json): ogni capitolo nuovo entra da solo nel controllo. */
+export function capitoliTeoria(dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../content/teoria")) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((n) => n.endsWith(".json"))
+    .map((n) => JSON.parse(readFileSync(path.join(dir, n), "utf8")))
+    .sort((a, b) => a.ordine - b.ordine)
+    .map((c) => `/teoria/${c.id}/`);
+}
+
 export function sampleUrls(base = "http://localhost:8080", site = "_site") {
-  const paths = ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", "/teoria/intervalli/", "/teoria/strumento/"];
+  const paths = ["/", "/en/", "/es/", "/de/", "/fr/", "/cerca/", "/en/search/", "/es/buscar/", "/de/suche/", "/fr/recherche/", "/autori/", "/teoria/", ...capitoliTeoria(), "/teoria/strumento/"];
   const dir = path.join(site, "brani");
   if (existsSync(dir)) {
     const schede = readdirSync(dir, { withFileTypes: true })

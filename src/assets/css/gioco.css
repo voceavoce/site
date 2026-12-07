@@ -22,6 +22,16 @@
   .repertorio__dove { font-weight: 400; }
   .repertorio__nota { font-size: var(--step--1); color: var(--muted); }
   .repertorio__nota a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  /* Prerequisiti in testa, «Capitolo precedente / successivo» in fondo */
+  .teoria__prima { border-left: 4px solid var(--border); padding-left: var(--space-3); }
+  .capitoli-nav { margin-top: var(--space-6); border-top: 1px solid var(--border); }
+  .capitoli-nav ul { list-style: none; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .capitoli-nav a { display: grid; gap: var(--space-1); min-height: var(--tap); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); text-decoration: none; }
+  .capitoli-nav__succ a { text-align: right; }
+  .capitoli-nav__dir { color: var(--muted); font-size: var(--step--1); }
+  .capitoli-nav__titolo { font-weight: 700; text-decoration: underline; }
+  .capitoli-nav__tutti { grid-column: 1 / -1; }
+  .capitoli-nav__tutti a { display: inline-flex; align-items: center; border: 0; background: none; padding: 0; font-weight: 700; text-decoration: underline; }
   /* «Continua a scoprire» in fondo al capitolo */
   .scopri { margin-top: var(--space-6); border-top: 1px solid var(--border); }
   .scopri ul { list-style: none; padding: 0; display: grid; gap: var(--space-1); }

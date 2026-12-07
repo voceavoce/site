@@ -169,23 +169,103 @@ export function collegamentiRepertorio(r, { piece, sync = null, playerLinked = f
   };
 }
 
-/** {capitoli (per `ordine`), registro [{id, domande: [id...]}], clip: {id: {note, durata_ms}}}. Lancia con tutti i problemi trovati.
- * `cercaBrano` (vedi problemiRepertorio): di default legge il catalogo in content/, accanto a `dir`. */
+// --- piu' capitoli ---------------------------------------------------------------------------------------------------
+// Ogni capitolo ha il suo pacchetto di clip, content/teoria/clip/<pacchetto>.json, e i suoi MP3 in
+// src/static/teoria/audio/<pacchetto>/<id>.mp3: il percorso dell'MP3 si ricava dal pacchetto in cui sta la clip
+// (campo `mp3` aggiunto al caricamento), mai scritto a mano nelle pagine o nel JS. Gli id delle clip restano unici in
+// tutta la sezione: due pacchetti con lo stesso id fermano la build.
+
+/** Indirizzo pubblico dell'MP3 di una clip del pacchetto `pacchetto` (nome del file senza .json). Pura. */
+export const percorsoMp3 = (pacchetto, id) => `/teoria/audio/${pacchetto}/${id}.mp3`;
+
+/** Unisce i pacchetti [{nome: "intervalli.json", dati}] in {clip: {id: {...note, mp3}}, problemi}. Pura. */
+export function unisciClip(pacchetti) {
+  const clip = {};
+  const problemi = [];
+  for (const { nome, dati } of pacchetti) {
+    const set = nome.replace(/\.json$/, "");
+    for (const [id, c] of Object.entries(dati?.clip || {})) {
+      if (clip[id]) { problemi.push(`clip ${id}: doppia (${clip[id].mp3.split("/")[3]} e ${set})`); continue; }
+      clip[id] = { ...c, mp3: percorsoMp3(set, id) };
+    }
+  }
+  return { clip, problemi };
+}
+
+/** Indirizzo della pagina di un capitolo (come routeUrl("it", "theory", id)). */
+export const urlCapitolo = (id) => `/teoria/${id}/`;
+
+/** Problemi dell'insieme dei capitoli: `ordine` intero e unico, `prerequisiti` che esistono e vengono prima. Pura. */
+export function problemiIndice(capitoli) {
+  const p = [];
+  const perId = new Map(capitoli.map((c) => [c.id, c]));
+  const ordini = new Set();
+  for (const c of capitoli) {
+    if (!Number.isInteger(c.ordine) || c.ordine < 1) p.push(`${c.id}: «ordine» deve essere un numero intero da 1 in su`);
+    else if (ordini.has(c.ordine)) p.push(`${c.id}: ordine ${c.ordine} doppio`);
+    ordini.add(c.ordine);
+    if (c.prerequisiti !== undefined && !Array.isArray(c.prerequisiti)) { p.push(`${c.id}: «prerequisiti» deve essere un elenco di id`); continue; }
+    for (const id of c.prerequisiti || []) {
+      const pre = perId.get(id);
+      if (!pre) p.push(`${c.id}: prerequisito ${id} inesistente`);
+      else if (!(pre.ordine < c.ordine)) p.push(`${c.id}: il prerequisito ${id} deve venire prima`);
+    }
+  }
+  return p;
+}
+
+/**
+ * Capitoli in ordine di `ordine`, ciascuno con `url`, `precedente` / `successivo` ({id, titolo, ordine, url} o null) e
+ * `prima` (i prerequisiti risolti, stessa forma). Non modifica gli oggetti ricevuti. Pura.
+ */
+export function collegaCapitoli(capitoli) {
+  const ord = [...capitoli].sort((a, b) => a.ordine - b.ordine);
+  const rif = (c) => (c ? { id: c.id, titolo: c.titolo, ordine: c.ordine, url: urlCapitolo(c.id) } : null);
+  const perId = new Map(ord.map((c) => [c.id, c]));
+  return ord.map((c, i) => ({
+    ...c,
+    url: urlCapitolo(c.id),
+    precedente: rif(ord[i - 1]),
+    successivo: rif(ord[i + 1]),
+    prima: (c.prerequisiti || []).map((id) => rif(perId.get(id))).filter(Boolean),
+  }));
+}
+
+/** I nomi scritti a mano sotto la tastiera di una clip (`nomi` nella sezione: es. «Re♭4» invece di «Do♯4», che il pianoforte
+ * non distingue) devono essere uno per nota. Pura. */
+export function problemiNomiClip(c, clip) {
+  const p = [];
+  for (const s of c.sezioni || []) {
+    for (const cl of s.clip || []) {
+      if (cl.nomi === undefined) continue;
+      const n = clip[cl.id]?.note?.length;
+      if (!Array.isArray(cl.nomi) || !cl.nomi.every((x) => typeof x === "string" && x.length > 0 && x.length <= 8) || (n && cl.nomi.length !== n)) {
+        p.push(`${c.id}: sezione ${s.id}: clip ${cl.id}: «nomi» deve avere un nome breve per ogni nota (${n ?? "?"})`);
+      }
+    }
+  }
+  return p;
+}
+
+/** {capitoli (per `ordine`, collegati), registro [{id, domande: [id...]}], clip: {id: {note, durata_ms, mp3}}}. Lancia con tutti
+ * i problemi trovati. `cercaBrano` (vedi problemiRepertorio): di default legge il catalogo in content/, accanto a `dir`. */
 export function caricaTeoria(dir, staticDir, cercaBrano = cercaBranoSuDisco(path.resolve(dir, ".."))) {
-  const clipEsiste = (id) => existsSync(path.join(staticDir, "teoria", "audio", "intervalli", `${id}.mp3`));
   const dirClip = path.join(dir, "clip");
   const pacchetti = existsSync(dirClip)
     ? readdirSync(dirClip).filter((n) => n.endsWith(".json")).sort().map((n) => ({ nome: n, dati: JSON.parse(readFileSync(path.join(dirClip, n), "utf8")) }))
     : [];
-  const clip = Object.assign({}, ...pacchetti.map((x) => x.dati.clip || {}));
+  const { clip, problemi: doppie } = unisciClip(pacchetti);
+  const clipEsiste = (id) => !!clip[id] && existsSync(path.join(staticDir, ...clip[id].mp3.split("/").filter(Boolean)));
   const noteEsistono = (id) => !!clip[id];
-  const capitoli = existsSync(dir)
+  const letti = existsSync(dir)
     ? readdirSync(dir).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(path.join(dir, n), "utf8")))
     : [];
-  const problemi = [...pacchetti.flatMap((x) => problemiClip(x.dati, x.nome)), ...capitoli.flatMap((c) => problemiCapitolo(c, clipEsiste, noteEsistono, cercaBrano))];
-  const ids = capitoli.map((c) => c.id);
+  const problemi = [...pacchetti.flatMap((x) => problemiClip(x.dati, x.nome)), ...doppie,
+    ...letti.flatMap((c) => [...problemiCapitolo(c, clipEsiste, noteEsistono, cercaBrano), ...problemiNomiClip(c, clip)])];
+  const ids = letti.map((c) => c.id);
   if (new Set(ids).size !== ids.length) problemi.push("id di capitolo doppi");
+  else problemi.push(...problemiIndice(letti));
   if (problemi.length) throw new Error(`content/teoria non valido:\n  ${problemi.join("\n  ")}`);
-  capitoli.sort((a, b) => a.ordine - b.ordine);
+  const capitoli = collegaCapitoli(letti);
   return { capitoli, clip: { schema: 1, clip }, registro: capitoli.map((c) => ({ id: c.id, domande: c.domande.map((d) => d.id) })) };
 }

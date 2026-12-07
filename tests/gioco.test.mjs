@@ -431,3 +431,76 @@ test("repertorio: i collegamenti compaiono solo per cio' che e' pubblico", () =>
   assert.deepEqual([p.video, p.player, p.brano, p.altri, p.inArrivo], [null, null, null, null, "2026-12-29T15:30:00Z"]);
   assert.equal(collegamentiRepertorio(r, { piece: undefined, url }), null);
 });
+
+// --- piu' capitoli: MP3 per pacchetto, ordine, precedente/successivo, prerequisiti -----------------------------------
+import { percorsoMp3, unisciClip, collegaCapitoli, problemiIndice, problemiNomiClip, urlCapitolo } from "../src/_lib/teoria.js";
+import { mp3Di } from "../src/assets/js/gioco/audio.js";
+import { existsSync } from "node:fs";
+test("capitoli: l'MP3 di una clip sta nella cartella del suo pacchetto (gli indirizzi del capitolo 8 non cambiano)", () => {
+  assert.equal(percorsoMp3("intervalli", "mel-su-quinta"), "/teoria/audio/intervalli/mel-su-quinta.mp3");
+  const { clip, problemi } = unisciClip([
+    { nome: "intervalli.json", dati: { schema: 1, clip: { a: { note: [[0, 100, 60]], durata_ms: 200 } } } },
+    { nome: "scala-maggiore.json", dati: { schema: 1, clip: { b: { note: [[0, 100, 62]], durata_ms: 200 } } } },
+  ]);
+  assert.deepEqual(problemi, []);
+  assert.equal(clip.a.mp3, "/teoria/audio/intervalli/a.mp3");
+  assert.equal(clip.b.mp3, "/teoria/audio/scala-maggiore/b.mp3");
+  assert.deepEqual(clip.b.note, [[0, 100, 62]]);
+  assert.equal(mp3Di(clip, "b"), "/teoria/audio/scala-maggiore/b.mp3");
+  assert.equal(mp3Di(clip, "manca"), "");
+  const doppia = unisciClip([{ nome: "x.json", dati: { clip: { a: {} } } }, { nome: "y.json", dati: { clip: { a: {} } } }]);
+  assert.match(doppia.problemi[0], /clip a: doppia \(x e y\)/);
+});
+test("capitoli: ogni clip spedita ha il suo MP3 sul disco e le note; il capitolo 8 resta su /teoria/audio/intervalli/", () => {
+  const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
+  for (const [id, c] of Object.entries(t.clip.clip)) {
+    assert.ok(existsSync(`${radice}src/static${c.mp3}`), `manca l'MP3 di ${id}: ${c.mp3}`);
+    assert.ok(c.note.length > 0);
+  }
+  assert.equal(t.clip.clip["mel-su-quinta"].mp3, "/teoria/audio/intervalli/mel-su-quinta.mp3");
+  for (const c of t.capitoli) {
+    const usate = [...c.sezioni.flatMap((s) => (s.clip || []).map((k) => k.id)), ...c.domande.flatMap((d) => d.clip || [])];
+    for (const id of usate) assert.ok(t.clip.clip[id], `${c.id}: clip ${id} senza pacchetto`);
+    for (const d of c.domande) assert.ok(Number.isInteger(d.giusta) && d.giusta >= 0 && d.giusta < d.opzioni.length, `${c.id}/${d.id}`);
+  }
+});
+test("capitoli: ordine per numero, precedente/successivo e prerequisiti risolti", () => {
+  const cap = (id, ordine, extra = {}) => ({ id, ordine, titolo: id.toUpperCase(), ...extra });
+  const out = collegaCapitoli([cap("otto", 8, { prerequisiti: ["sette"] }), cap("sei", 6), cap("sette", 7, { prerequisiti: ["sei"] })]);
+  assert.deepEqual(out.map((c) => c.id), ["sei", "sette", "otto"]);
+  assert.equal(out[0].precedente, null);
+  assert.deepEqual(out[0].successivo, { id: "sette", titolo: "SETTE", ordine: 7, url: "/teoria/sette/" });
+  assert.deepEqual([out[1].precedente.id, out[1].successivo.id], ["sei", "otto"]);
+  assert.equal(out[2].successivo, null);
+  assert.deepEqual(out[2].prima, [{ id: "sette", titolo: "SETTE", ordine: 7, url: "/teoria/sette/" }]);
+  assert.deepEqual(out[0].prima, []);
+  assert.equal(out[1].url, urlCapitolo("sette"));
+  assert.deepEqual(problemiIndice(out), []);
+  const male = problemiIndice([cap("a", 6), cap("b", 6), cap("c", 0), cap("d", 9, { prerequisiti: ["zzz"] }), cap("e", 2, { prerequisiti: ["a"] })]);
+  assert.ok(male.some((x) => x.includes("b: ordine 6 doppio")));
+  assert.ok(male.some((x) => x.includes("c: «ordine»")));
+  assert.ok(male.some((x) => x.includes("prerequisito zzz inesistente")));
+  assert.ok(male.some((x) => x.includes("prerequisito a deve venire prima")));
+});
+test("capitoli: i capitoli spediti sono in ordine, collegati e senza buchi nella catena", () => {
+  const t = caricaTeoria(`${radice}content/teoria`, `${radice}src/static`);
+  const ordini = t.capitoli.map((c) => c.ordine);
+  assert.deepEqual(ordini, [...ordini].sort((a, b) => a - b));
+  t.capitoli.forEach((c, i) => {
+    assert.equal(c.precedente?.id ?? null, t.capitoli[i - 1]?.id ?? null);
+    assert.equal(c.successivo?.id ?? null, t.capitoli[i + 1]?.id ?? null);
+  });
+  assert.deepEqual(t.registro.map((r) => r.id), t.capitoli.map((c) => c.id));
+});
+test("tastiera: i nomi scritti nel capitolo sostituiscono quelli del tasto (Re♭ non e' Do♯), uno per nota", () => {
+  const note = [[0, 1000, 62], [1000, 1600, 61]];
+  assert.equal(didascalia(note), "Re4 → Do♯4 · scende di 1 semitono");
+  assert.equal(didascalia(note, ["Re4", "Re♭4"]), "Re4 → Re♭4 · scende di 1 semitono");
+  assert.match(tastieraHtml(note, "x", ["Re4", "Re♭4"]), /<figcaption class="tastiera__nota">Re4 → Re♭4 · scende di 1 semitono<\/figcaption>/);
+  const clip = { x: { note } };
+  const cap = (nomi) => ({ id: "c", sezioni: [{ id: "s", clip: [{ id: "x", nomi }] }] });
+  assert.deepEqual(problemiNomiClip(cap(["Re4", "Re♭4"]), clip), []);
+  assert.deepEqual(problemiNomiClip({ id: "c", sezioni: [{ id: "s", clip: [{ id: "x" }] }] }, clip), []);
+  assert.match(problemiNomiClip(cap(["Re4"]), clip)[0], /un nome breve per ogni nota \(2\)/);
+  assert.equal(problemiNomiClip(cap("Re4"), clip).length, 1);
+});

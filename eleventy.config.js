@@ -50,7 +50,7 @@ export default function (eleventyConfig) {
 
   // t: chiave con punti ("nav.coro"), lingua; ripiega sulla lingua predefinita, poi sulla chiave.
   // JSON sicuro dentro un <script type="application/json">: niente "</script>" ne' "<!--"
-  eleventyConfig.addFilter("tastiera", (note, id) => tastieraHtml(note, id)); // tastiera SVG degli intervalli (/teoria/)
+  eleventyConfig.addFilter("tastiera", (note, id, nomi) => tastieraHtml(note, id, nomi)); // tastiera SVG degli intervalli (/teoria/)
   eleventyConfig.addFilter("paramNote", parametroNote); // «60,67» per il link «Provala sulla tastiera»
   eleventyConfig.addFilter("jsonSafe", (v) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"));
   eleventyConfig.addFilter("t", (key, lang) => fmt.t(String(key), lang));

@@ -49,11 +49,14 @@ export function descriviClip(note) {
 
 const plurale = (n) => `${n} ${n === 1 ? "semitono" : "semitoni"}`;
 
-/** La didascalia a parole (e' anche cio' che legge lo screen reader). */
-export function didascalia(note) {
+/**
+ * La didascalia a parole (e' anche cio' che legge lo screen reader). `nomi` (facoltativo): un nome per nota, nell'ordine in cui
+ * suonano, quando il nome dal tasto non basta (Re♭4 e Do♯4 sono lo stesso tasto: il capitolo sulle alterazioni li distingue).
+ */
+export function didascalia(note, nomi = null) {
   const d = descriviClip(note);
-  const nome = (m) => nomeNota(m);
-  if (d.midi.length === 1) return `${nome(d.midi[0])}: la nota di riferimento`;
+  const nome = (m, i) => (Array.isArray(nomi) && nomi[i]) || nomeNota(m);
+  if (d.midi.length === 1) return `${nome(d.midi[0], 0)}: la nota di riferimento`;
   if (d.insieme) return `${d.midi.map(nome).join(" + ")} suonate insieme · ${plurale(d.semitoni)}`;
   const verso = d.semitoni === 0 ? "stessa nota" : `${d.sale ? "sale" : "scende"} di ${plurale(d.semitoni)}`;
   return `${d.midi.map(nome).join(" → ")} · ${verso}`;
@@ -69,8 +72,8 @@ export function parametroNote(note) {
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-/** `<figure>` con la tastiera e la didascalia. `id` = id della clip (serve al JS per accendere i tasti). */
-export function tastieraHtml(note, id = "") {
+/** `<figure>` con la tastiera e la didascalia. `id` = id della clip (serve al JS per accendere i tasti); `nomi`: vedi didascalia. */
+export function tastieraHtml(note, id = "", nomi = null) {
   if (!Array.isArray(note) || !note.length) return "";
   const d = descriviClip(note);
   const { lo, hi } = estensione(d.midi);
@@ -90,7 +93,7 @@ export function tastieraHtml(note, id = "") {
     const num = d.numeri.get(t.midi);
     parti.push(`<g class="tasto__segno" data-midi="${t.midi}"><circle cx="${cx}" cy="${cy}" r="${num ? 9 : 5}"/>${num ? `<text x="${cx}" y="${cy + 4}" text-anchor="middle">${num}</text>` : ""}</g>`);
   }
-  const testo = didascalia(note);
+  const testo = didascalia(note, nomi);
   return `<figure class="tastiera"${id ? ` data-clip="${esc(id)}"` : ""}>` +
     `<svg class="tastiera__svg" viewBox="-1 -1 ${larghezza + 2} ${ALTO + 2}" aria-hidden="true" focusable="false">${parti.join("")}</svg>` +
     `<figcaption class="tastiera__nota">${esc(testo)}</figcaption></figure>`;
