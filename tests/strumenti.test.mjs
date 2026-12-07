@@ -85,8 +85,8 @@ test("strumenti: equilibrio dei livelli nel catalogo spedito (pianoforte, ruolo 
   const g = Object.fromEntries(cat.strumenti.map((s) => [s.id, s.guadagno]));
   assert.equal(g.pianoforte, 0.5); // -6 dB: a pari note torna al livello degli strumenti tenuti
   for (const id of ["organo", "coro", "voce", "flauto", "archi"]) assert.equal(g[id], 1.0, id);
-  assert.equal(cat.guadagno_accompagnamento, 0.4); // -8 dB: l'accompagnamento raddoppia le voci, deve stare sotto
-  assert.equal(guadagnoRuolo(cat, "accompagnamento"), 0.4);
+  assert.equal(cat.guadagno_accompagnamento, 0.25); // -12 dB: l'organo e' ciclico e dura, il pianoforte decade: a -8 dB dopo ~1,5 s l'organo copriva le voci
+  assert.equal(guadagnoRuolo(cat, "accompagnamento"), 0.25);
   assert.equal(guadagnoRuolo(cat, "voce"), 1);
   assert.equal(guadagnoRuolo({}, "accompagnamento"), 1); // catalogo senza il campo: nessuna attenuazione
   assert.equal(guadagnoRuolo(undefined, "accompagnamento"), 1);

@@ -33,7 +33,7 @@ export function scegliStrumenti(tracce, linea, ids, salvate = {}) {
 
 /**
  * Guadagno del RUOLO della traccia nel player: l'accompagnamento raddoppia le voci (stesse altezze, suono pieno) e a pari
- * livello le copre; il catalogo lo abbassa con `guadagno_accompagnamento` (misure del 07/12/2026: -8 dB tiene le voci sopra l'accompagnamento). Le voci: 1.
+ * livello le copre; il catalogo lo abbassa con `guadagno_accompagnamento` (-12 dB: l'organo e' sostenuto e il pianoforte decade, e a -8 dB dopo ~1,5 s l'organo copriva le voci; RMS dei campioni, 07/12/2026). Le voci: 1.
  */
 export function guadagnoRuolo(catalogo, tipo) {
   if (tipo !== "accompagnamento") return 1;

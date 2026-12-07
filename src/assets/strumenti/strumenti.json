@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "campioni_per_slot": 1,
- "guadagno_accompagnamento": 0.4,
+ "guadagno_accompagnamento": 0.25,
  "strumenti": [
   {
    "id": "pianoforte",
