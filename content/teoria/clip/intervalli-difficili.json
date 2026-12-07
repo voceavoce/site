@@ -1,0 +1,302 @@
+{
+ "schema": 1,
+ "strumento": "pianoforte",
+ "clip": {
+  "salto-ottava": {
+   "note": [
+    [
+     0,
+     1104,
+     60,
+     88
+    ],
+    [
+     1200,
+     1104,
+     72,
+     88
+    ]
+   ],
+   "durata_ms": 2650,
+   "didascalia": "Il salto d'ottava: do, do"
+  },
+  "ponte-ottava": {
+   "note": [
+    [
+     0,
+     552,
+     60,
+     88
+    ],
+    [
+     600,
+     552,
+     67,
+     88
+    ],
+    [
+     1200,
+     1104,
+     72,
+     88
+    ]
+   ],
+   "durata_ms": 2650,
+   "didascalia": "Col ponte: do, sol, do"
+  },
+  "salto-sesta": {
+   "note": [
+    [
+     0,
+     1104,
+     60,
+     88
+    ],
+    [
+     1200,
+     1104,
+     69,
+     88
+    ]
+   ],
+   "durata_ms": 2650,
+   "didascalia": "Il salto di sesta: do, la"
+  },
+  "ponte-sesta": {
+   "note": [
+    [
+     0,
+     552,
+     60,
+     88
+    ],
+    [
+     600,
+     552,
+     67,
+     88
+    ],
+    [
+     1200,
+     1104,
+     69,
+     88
+    ]
+   ],
+   "durata_ms": 2650,
+   "didascalia": "Col ponte: do, sol, la"
+  },
+  "salto-settima": {
+   "note": [
+    [
+     0,
+     1104,
+     62,
+     88
+    ],
+    [
+     1200,
+     1104,
+     72,
+     88
+    ]
+   ],
+   "durata_ms": 2650,
+   "didascalia": "Il salto di settima: re, do"
+  },
+  "ponte-settima-ottava": {
+   "note": [
+    [
+     0,
+     552,
+     62,
+     88
+    ],
+    [
+     600,
+     552,
+     74,
+     88
+    ],
+    [
+     1200,
+     1104,
+     72,
+     88
+    ]
+   ],
+   "durata_ms": 2650,
+   "didascalia": "Col ponte dell'ottava: re, re, do"
+  },
+  "ponte-settima-terze": {
+   "note": [
+    [
+     0,
+     552,
+     62,
+     88
+    ],
+    [
+     600,
+     552,
+     65,
+     88
+    ],
+    [
+     1200,
+     552,
+     69,
+     88
+    ],
+    [
+     1800,
+     552,
+     72,
+     88
+    ]
+   ],
+   "durata_ms": 2700,
+   "didascalia": "Col ponte delle terze: re, fa, la, do"
+  },
+  "salto-tritono": {
+   "note": [
+    [
+     0,
+     1104,
+     65,
+     88
+    ],
+    [
+     1200,
+     1104,
+     71,
+     88
+    ]
+   ],
+   "durata_ms": 2650,
+   "didascalia": "Il tritono: fa, si"
+  },
+  "ponte-tritono": {
+   "note": [
+    [
+     0,
+     552,
+     65,
+     88
+    ],
+    [
+     600,
+     552,
+     67,
+     88
+    ],
+    [
+     1200,
+     552,
+     69,
+     88
+    ],
+    [
+     1800,
+     552,
+     71,
+     88
+    ]
+   ],
+   "durata_ms": 2700,
+   "didascalia": "Col ponte dei tre toni: fa, sol, la, si"
+  },
+  "tritono-risolve": {
+   "note": [
+    [
+     0,
+     1000,
+     65
+    ],
+    [
+     1000,
+     1000,
+     71
+    ],
+    [
+     2000,
+     1600,
+     72
+    ]
+   ],
+   "durata_ms": 3950,
+   "didascalia": "Fa, si, e poi il do: il tritono va a finire"
+  },
+  "salto-sol-dodiesis": {
+   "note": [
+    [
+     0,
+     1000,
+     67
+    ],
+    [
+     1000,
+     1000,
+     61
+    ],
+    [
+     2000,
+     1600,
+     62
+    ]
+   ],
+   "durata_ms": 3950,
+   "didascalia": "Sol, do diesis, re: il tritono che scende"
+  },
+  "ponte-sol-re": {
+   "note": [
+    [
+     0,
+     1000,
+     67
+    ],
+    [
+     1000,
+     1000,
+     62
+    ],
+    [
+     2000,
+     1000,
+     61
+    ],
+    [
+     3000,
+     1600,
+     62
+    ]
+   ],
+   "durata_ms": 4950,
+   "didascalia": "Col ponte: sol, re, do diesis, re"
+  },
+  "ponte-pensato": {
+   "note": [
+    [
+     0,
+     900,
+     67,
+     88
+    ],
+    [
+     2000,
+     900,
+     61,
+     88
+    ],
+    [
+     3000,
+     1600,
+     62,
+     88
+    ]
+   ],
+   "durata_ms": 4950,
+   "didascalia": "Sol, un silenzio dove pensi il re, poi do diesis e re"
+  }
+ }
+}

@@ -217,3 +217,40 @@ test("capitolo 5: Locus iste (Bruckner), b. 29: pausa di minima con la corona in
   assert.ok(rapporto > 1.8 && rapporto < 2.2, `silenzio ${Math.round(t30 - fine)} ms, minima ${Math.round(minima)} ms`);
   assert.match(r.testo, /dura il doppio/);
 });
+
+test("capitolo 9: Stille Nacht (Gruber), soprano bb. 2-3: dal re di «Nacht» al do di «Al-», una settima minore; il fa di «Stil-» e' una quinta sotto quel do", () => {
+  const slug = "stille-nacht-gruber";
+  const r = capitolo("intervalli-difficili").sezioni.find((s) => s.id === "stille-nacht").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 2 });
+  assert.equal(armatura(slug), -2, "due bemolli in chiave, come nella figura");
+  const xml = leggi(`content/player/${slug}/score.musicxml`);
+  assert.match(xml, /<beats>6<\/beats>\s*<beat-type>8<\/beat-type>/);
+  // le stesse note della figura stille-nacht-settima (pipeline: teoria_figure.STILLE_NACHT_SOPRANO_2_3, senza gli «*»)
+  assert.deepEqual(scritte(slug, "S", [2, 3]), ["fa4:8.«hei» sol4:16«li» fa4:8«ge» re4:4.«Nacht.»", "do5:4«Al» do5:8«les» la4:4.«schläft,»"]);
+  const n = noteTra(slug, "S", 2, 4).map((x) => x[2]);
+  assert.deepEqual(n.slice(3, 5), [62, 72], "re4 -> do5 nell'audio del player");
+  assert.equal(n[4] - n[3], 10, "dieci semitoni: settima minore");
+  const prima = battuta(slug, "S", 1)[0];
+  assert.deepEqual([`${prima.nome}${prima.ottava}`, prima.sillaba], ["fa4", "Stil"]);
+  assert.equal(72 - 65, 7, "fa4-do5: quinta giusta");
+  assert.match(r.testo, /settima minore di dieci semitoni/);
+});
+
+test("capitolo 9: O little town of Bethlehem (Redner), contralto bb. 15-16: sol, do# (diesis scritto, armatura col solo fa#), re: tritono che scende", () => {
+  const slug = "o-little-town-of-bethlehem-redner";
+  const r = capitolo("intervalli-difficili").sezioni.find((s) => s.id === "o-little-town").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "A", battuta: 15 });
+  assert.equal(armatura(slug), 1, "un diesis in chiave: il fa");
+  // le stesse note della figura o-little-town-tritono (pipeline: teoria_figure.O_LITTLE_TOWN_CONTRALTO_15_16)
+  assert.deepEqual(scritte(slug, "A", [15, 16]), ["mi4:8«Are» fa#4:8 sol4:4«met» do#4:4«in» re4:4~«thee»", "re4:8 do4:8«to» si3:2.«night.»"]);
+  const b15 = battuta(slug, "A", 15);
+  assert.deepEqual(b15.filter((x) => x.nome === "do♯").map((x) => x.scritto), ["sharp"], "il diesis del do e' scritto accanto alla nota");
+  assert.deepEqual(b15.filter((x) => x.nome === "fa♯").map((x) => x.scritto), [null], "il fa# viene dall'armatura");
+  // nell'audio del player: sol4, do#4, re4 (un solo re: la legatura non ribatte), poi do4 e si3
+  const n = noteTra(slug, "A", 15, 17).map((x) => x[2]);
+  assert.deepEqual(n, [64, 66, 67, 61, 62, 60, 59]);
+  assert.equal(n[2] - n[3], 6, "sei semitoni: tritono");
+  assert.equal(n[2] - n[4], 5, "sol-re: quarta giusta, il ponte");
+  assert.match(r.testo, /un tritono/);
+});
+

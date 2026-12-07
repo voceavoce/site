@@ -1,0 +1,255 @@
+{
+  "id": "intervalli-difficili",
+  "ordine": 9,
+  "prerequisiti": ["intervalli"],
+  "lingua": "it",
+  "titolo": "Intervalli difficili",
+  "sintesi": "Ottave, seste, settime e tritoni: come intonare un salto grande costruendogli un «ponte» con note che conosci già.",
+  "descrizione": "Come preparare i salti difficili (ottava, sesta, settima, tritono) con il «ponte»: le note in mezzo, cantate prima ad alta voce e poi solo pensate. Capitolo di teoria musicale per coristi, con ascolti al pianoforte, figure sul rigo, esempi da Stille Nacht e O little town of Bethlehem e un quiz.",
+  "durata_lettura_min": 8,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "capire perché un salto grande è più difficile di un passo;",
+    "preparare un salto con il «ponte»: le note in mezzo, prima cantate e poi solo pensate;",
+    "riconoscere a orecchio l'ottava, la sesta, la settima e il tritono;",
+    "trovare il ponte giusto per un salto difficile della tua parte."
+  ],
+  "sezioni": [
+    {
+      "id": "perche",
+      "titolo": "Perché un salto è difficile",
+      "paragrafi": [
+        "Quando la melodia va per gradi, da una nota alla vicina, la voce «cammina»: ogni nota prepara la successiva. In un salto grande no: tra la prima e la seconda nota c'è un vuoto, e la seconda va trovata senza appoggi.",
+        "Ascolta un salto d'ottava e uno di settima. Il secondo è più insidioso: la nota d'arrivo è vicina all'ottava, ma non è l'ottava, e il rischio è confonderle."
+      ],
+      "clip": [
+        { "id": "salto-ottava", "didascalia": "Un salto d'ottava: do, do." },
+        { "id": "salto-settima", "didascalia": "Un salto di settima: re, do." }
+      ]
+    },
+    {
+      "id": "ponte",
+      "titolo": "Il ponte: le note in mezzo",
+      "paragrafi": [
+        "Il trucco è costruire un ponte. Tra le due note del salto metti una o più note che l'orecchio conosce già, e prima canta tutto ad alta voce: do, sol, do. Il sol divide l'ottava in una quinta e una quarta, due intervalli facili.",
+        "Poi canta il sol solo dentro di te, senza voce, e salta direttamente al do. La nota pensata fa da appoggio anche se non si sente: è il ponte interno.",
+        "Nella figura la prima battuta è il salto, la seconda è il ponte. Le note rosse sono quelle del salto: sono le stesse nelle due battute."
+      ],
+      "figura": {
+        "id": "ponte-ottava",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute, note rosse e nere. Nella prima battuta due note bianche rosse: una sul taglio sotto il rigo e una nel terzo spazio. Nella seconda le stesse due note rosse con in mezzo una nota nera sulla seconda riga.",
+        "didascalia": "Il salto do–do, poi lo stesso salto col sol in mezzo."
+      },
+      "clip": [
+        { "id": "ponte-ottava", "didascalia": "Col ponte: do, sol, do." },
+        { "id": "salto-ottava", "didascalia": "Ora senza: pensa il sol, canta solo i due do." }
+      ]
+    },
+    {
+      "id": "sesta",
+      "titolo": "La sesta: una quinta e un passo",
+      "paragrafi": [
+        "La sesta maggiore, da do a la, è un salto più largo della quinta. Il ponte più comodo è la quinta: do, sol, e poi un passo in su, al la.",
+        "Prova prima col sol cantato, poi col sol pensato. Se il la arriva troppo basso, torna al ponte cantato e ascolta bene il passo sol–la."
+      ],
+      "figura": {
+        "id": "ponte-sesta",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima due note bianche rosse: una sul taglio sotto il rigo e una nel secondo spazio. Nella seconda le stesse due note rosse con in mezzo una nota nera sulla seconda riga.",
+        "didascalia": "La sesta do–la, poi col sol in mezzo: una quinta e un passo."
+      },
+      "clip": [
+        { "id": "salto-sesta", "didascalia": "La sesta: do, la." },
+        { "id": "ponte-sesta", "didascalia": "Col ponte: do, sol, la." }
+      ]
+    },
+    {
+      "id": "settima",
+      "titolo": "La settima: un'ottava meno un passo",
+      "paragrafi": [
+        "La settima è l'intervallo più insidioso, perché sta a un passo dall'ottava. Un modo sicuro è pensare l'ottava e scendere: per la settima minore da re a do, pensa il re acuto e scendi di un tono. Per la settima maggiore, da do a si, scendi di un semitono soltanto.",
+        "Un altro ponte sono le terze: re, fa, la, do. Sono tre terze una sopra l'altra (minore, maggiore, minore), dieci semitoni in tutto, proprio quelli della settima minore.",
+        "Scegli il ponte che ti viene più naturale: non c'è un modo giusto per tutti."
+      ],
+      "figura": {
+        "id": "ponte-settima",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e tre battute. Nella prima due note bianche rosse, una sotto il rigo e una nel terzo spazio. Nella seconda la stessa nota grave rossa, una nota nera sulla quarta riga e la nota acuta rossa. Nella terza quattro note nere che salgono a salti, la prima e l'ultima rosse.",
+        "didascalia": "La settima re–do; col re acuto in mezzo (un'ottava meno un tono); con le terze re, fa, la, do."
+      },
+      "clip": [
+        { "id": "salto-settima", "didascalia": "La settima: re, do." },
+        { "id": "ponte-settima-ottava", "didascalia": "Col ponte dell'ottava: re, re acuto, do." },
+        { "id": "ponte-settima-terze", "didascalia": "Col ponte delle terze: re, fa, la, do." }
+      ]
+    },
+    {
+      "id": "stille-nacht",
+      "titolo": "La settima in Stille Nacht",
+      "paragrafi": [
+        "Una settima che molti coristi conoscono sta in Stille Nacht di Gruber: dopo «heilige Nacht», il soprano salta in alto su «Alles schläft». Guarda la figura: dal re rosso della prima battuta al do rosso della seconda."
+      ],
+      "figura": {
+        "id": "stille-nacht-settima",
+        "alt": "Rigo in chiave di violino con due bemolli in chiave e l'indicazione 6/8, due battute. Nella prima una nota col punto, una con due codette, una con una codetta e una nota nera col punto rossa, sotto il rigo. Nella seconda una nota nera rossa nel terzo spazio, una nota con la codetta alla stessa altezza e una nota nera col punto.",
+        "didascalia": "Stille Nacht, soprano, battute 2-3: «hei-li-ge Nacht. Al-les schläft»."
+      },
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 2 il soprano chiude «Nacht» su un re; alla battuta 3 attacca «Al-» sul do sopra: re, mi, fa, sol, la, si, do, sette note, una settima minore di dieci semitoni. Due ponti a portata di mano: il re un'ottava sopra, da cui scendere di un tono; oppure il fa con cui comincia il brano, «Stil-», che sta una quinta sotto quel do.",
+        "brano": "stille-nacht-gruber",
+        "voce": "S",
+        "battuta": 2
+      }
+    },
+    {
+      "id": "tritono",
+      "titolo": "Il tritono: tre toni in fila",
+      "paragrafi": [
+        "Il tritono, sei semitoni, l'hai già incontrato nel capitolo sugli intervalli. Il suo nome dice anche come costruirgli un ponte: da fa a si ci sono tre toni interi, fa–sol, sol–la, la–si. Cantali tutti, poi pensa solo quelli in mezzo.",
+        "Il tritono suona instabile e chiede di andare a finire: da fa a si, il si tende a salire di un semitono, al do. Sapere dove va aiuta a trovarlo: in molti brani, subito dopo il tritono, la voce si sposta di un semitono su una nota più stabile, come nell'esempio qui sotto."
+      ],
+      "figura": {
+        "id": "ponte-tritono",
+        "alt": "Rigo in chiave di violino con l'indicazione 4/4 e due battute. Nella prima due note bianche rosse, una nel primo spazio e una sulla terza riga. Nella seconda quattro note nere che salgono per gradi, la prima e l'ultima rosse.",
+        "didascalia": "Il tritono fa–si, poi i tre toni fa, sol, la, si."
+      },
+      "clip": [
+        { "id": "salto-tritono", "didascalia": "Il tritono: fa, si." },
+        { "id": "ponte-tritono", "didascalia": "Col ponte dei tre toni: fa, sol, la, si." },
+        { "id": "tritono-risolve", "didascalia": "Fa, si e poi do: il tritono va a finire." }
+      ],
+      "link": { "testo": "Rivedi il tritono dell'Ave verum nel capitolo 8", "href": "/teoria/intervalli/" }
+    },
+    {
+      "id": "o-little-town",
+      "titolo": "Un tritono che scende",
+      "paragrafi": [
+        "In O little town of Bethlehem di Redner il contralto, su «are met in thee», scende da sol a do diesis e poi sale al re. Il ponte qui è la nota d'arrivo: il re. Da sol a re è una quarta, un intervallo facile; il do diesis sta un semitono sotto il re.",
+        "Ascolta prima col re cantato, poi con il re solo pensato: al suo posto c'è un silenzio, e in quel silenzio il re lo canti dentro di te."
+      ],
+      "figura": {
+        "id": "o-little-town-tritono",
+        "alt": "Rigo in chiave di violino con un diesis in chiave e l'indicazione 4/4, due battute. Nella prima due note con la codetta, poi una nota nera rossa sulla seconda riga, una nota nera rossa col diesis sul taglio sotto il rigo e una nota nera legata alla prima nota della battuta dopo. Nella seconda due note con la codetta e una nota bianca col punto.",
+        "didascalia": "O little town of Bethlehem, contralto, battute 15-16: «are met in thee»."
+      },
+      "clip": [
+        { "id": "salto-sol-dodiesis", "didascalia": "Sol, do diesis, re: il salto." },
+        { "id": "ponte-sol-re", "didascalia": "Col ponte cantato: sol, re, do diesis, re." },
+        { "id": "ponte-pensato", "didascalia": "Col ponte pensato: dopo il sol, un silenzio dove canti il re dentro di te." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 15 il contralto canta sol su «met» e do diesis su «in»: contando le note (sol, fa, mi, re, do) è una quinta, ma con il do diesis diventa diminuita e misura sei semitoni, un tritono. Il diesis è scritto accanto alla nota: l'armatura del brano ha un diesis solo, il fa. Poi su «thee» il do diesis sale di un semitono al re.",
+        "brano": "o-little-town-of-bethlehem-redner",
+        "voce": "A",
+        "battuta": 15
+      }
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Sulla tastiera di allenamento suona la prima nota di un salto e tienila con la nota lunga. Canta il ponte ad alta voce, poi canta di nuovo il salto pensando il ponte. Infine controlla la nota d'arrivo sulla tastiera: se sei calante o crescente, torna al ponte cantato.",
+        "Nella tua parte segna con la matita i salti più grandi di una quinta e scrivi sopra il ponte che usi, per esempio un piccolo «sol» tra i due do. Dopo qualche prova non ti servirà più.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "perche-salto", "tipo": "scelta", "livello": 1,
+      "testo": "Perché un salto grande è più difficile di un passo?",
+      "opzioni": ["Perché tra le due note non ci sono appoggi: la seconda va trovata da sola", "Perché le note acute sono sempre stonate", "Perché i salti si cantano più forte", "Perché nei salti si respira"],
+      "giusta": 0,
+      "spiegazione": "Per gradi ogni nota prepara la successiva; in un salto la nota d'arrivo va trovata senza note vicine."
+    },
+    {
+      "id": "cose-ponte", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è il «ponte» per un salto difficile?",
+      "opzioni": ["Una o più note in mezzo, che conosci già, cantate e poi solo pensate", "Un respiro prima del salto", "Il gesto del direttore", "Una nota tenuta più a lungo"],
+      "giusta": 0,
+      "spiegazione": "Il ponte sono le note in mezzo: prima si cantano ad alta voce, poi si pensano soltanto e fanno da appoggio."
+    },
+    {
+      "id": "ponte-ottava", "tipo": "scelta", "livello": 1,
+      "testo": "Quale nota fa da ponte comodo nel salto d'ottava da do a do?",
+      "opzioni": ["Il sol", "Il re", "Il si", "Il fa diesis"],
+      "giusta": 0,
+      "spiegazione": "Il sol divide l'ottava in una quinta (do–sol) e una quarta (sol–do), due intervalli facili."
+    },
+    {
+      "id": "ascolta-ottava", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta il salto. La seconda nota è la stessa della prima, più acuta: che intervallo è?",
+      "clip": ["salto-ottava"],
+      "opzioni": ["Un'ottava", "Una settima", "Una sesta", "Un tritono"],
+      "giusta": 0,
+      "spiegazione": "È un'ottava: lo stesso nome di nota, otto note più su."
+    },
+    {
+      "id": "ponte-sesta", "tipo": "scelta", "livello": 2,
+      "testo": "Come si costruisce un ponte per la sesta do–la?",
+      "opzioni": ["Una quinta, do–sol, e poi un passo, sol–la", "Un'ottava e poi un passo in giù", "Tre toni interi", "Una terza e poi un'altra terza uguale"],
+      "giusta": 0,
+      "spiegazione": "Do–sol è una quinta; da sol a la manca un tono: la sesta è una quinta più un passo."
+    },
+    {
+      "id": "settima-ottava", "tipo": "scelta", "livello": 2,
+      "testo": "La settima minore re–do è…",
+      "opzioni": ["un'ottava meno un tono", "un'ottava meno un semitono", "una quinta più un semitono", "un'ottava più un tono"],
+      "giusta": 0,
+      "spiegazione": "Da re al re acuto c'è un'ottava; scendendo di un tono si arriva al do. Dieci semitoni in tutto."
+    },
+    {
+      "id": "ascolta-settima", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta i due salti, A e poi B. Quale è un'ottava?",
+      "clip": ["salto-settima", "salto-ottava"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B è l'ottava, do–do. La A è una settima, re–do: arriva un tono sotto l'ottava."
+    },
+    {
+      "id": "stille-nacht-settima", "tipo": "scelta", "livello": 2,
+      "testo": "In Stille Nacht il soprano va dal re di «Nacht» al do di «Alles», più in alto. Che intervallo è?",
+      "opzioni": ["Una settima minore", "Un'ottava", "Una sesta maggiore", "Una quinta"],
+      "giusta": 0,
+      "spiegazione": "Re, mi, fa, sol, la, si, do: sette note, una settima; dieci semitoni, quindi minore."
+    },
+    {
+      "id": "toni-tritono-ponte", "tipo": "scelta", "livello": 2,
+      "testo": "Il ponte del tritono fa–si sono i tre toni interi. Quali note si cantano?",
+      "opzioni": ["Fa, sol, la, si", "Fa, la, si", "Fa, sol, si", "Fa, mi, re, si"],
+      "giusta": 0,
+      "spiegazione": "Fa–sol, sol–la, la–si: tre toni, sei semitoni. Per questo si chiama tritono."
+    },
+    {
+      "id": "ascolta-tritono", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta: due note che salgono. Che intervallo è?",
+      "clip": ["salto-tritono"],
+      "opzioni": ["Un tritono", "Una quarta giusta", "Una quinta giusta", "Una sesta"],
+      "giusta": 0,
+      "spiegazione": "È un tritono, fa–si: sei semitoni, né quarta né quinta. Suona instabile."
+    },
+    {
+      "id": "dove-va-tritono", "tipo": "ascolto", "livello": 3,
+      "testo": "Ascolta: fa, si e poi una terza nota. Dove va a finire il si?",
+      "clip": ["tritono-risolve"],
+      "opzioni": ["Sale di un semitono, al do", "Scende di un tono, al la", "Resta sul si", "Torna al fa"],
+      "giusta": 0,
+      "spiegazione": "Il si sale di un semitono al do: dopo la tensione del tritono arriva una nota di riposo."
+    },
+    {
+      "id": "o-little-town", "tipo": "scelta", "livello": 3,
+      "testo": "In O little town of Bethlehem il contralto scende da sol a do diesis e poi sale al re. Quale nota è il ponte più comodo per il salto?",
+      "opzioni": ["Il re: una quarta sotto il sol, e il do diesis gli sta un semitono sotto", "Il la: un tono sopra il sol", "Il si: a metà strada", "Il fa diesis dell'armatura"],
+      "giusta": 0,
+      "spiegazione": "Sol–re è una quarta, facile; il do diesis sta un semitono sotto il re, che è anche la nota successiva."
+    },
+    {
+      "id": "da-dove-diesis", "tipo": "scelta", "livello": 3,
+      "testo": "In quel passaggio di O little town, da dove viene il diesis del do?",
+      "opzioni": ["È scritto accanto alla nota: l'armatura del brano ha solo il fa diesis", "Dall'armatura", "Dalla chiave di violino", "Il do è sempre diesis"],
+      "giusta": 0,
+      "spiegazione": "L'armatura ha un diesis solo, il fa: il diesis del do è un'alterazione scritta accanto alla nota."
+    }
+  ]
+}
