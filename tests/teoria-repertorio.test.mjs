@@ -682,3 +682,154 @@ test("capitolo 16: le figure sintetiche dicono quello che il testo racconta (ste
   const d = capitolo("modulazione").domande.find((q) => q.id === "ascolta-contralto");
   assert.equal(d.opzioni[d.giusta], "Due");
 });
+
+// --- Capitolo 17 «I modi antichi»: la scala che una voce usa e la finale, sulle note vere (stessa regola di
+// teoria_figure.modo e scala_prevalente: per ogni nome di nota la forma piu' usata, poi la forma rispetto alla finale) ----
+const MODI = { "0,2,3,5,7,9,10": "dorico", "0,1,3,5,7,8,10": "frigio", "0,2,4,6,7,9,11": "lidio", "0,2,4,5,7,9,10": "misolidio", "0,2,3,5,7,8,10": "eolio", "0,2,4,5,7,9,11": "ionico" };
+/** Tutte le note (pause escluse) di una voce in tutto il brano: [{nome: "fa♯", ottava, b: numero di battuta}]. */
+function tutteLeNote(slug, voce) {
+  const doc = new new JSDOM("").window.DOMParser().parseFromString(leggi(`content/player/${slug}/score.musicxml`), "application/xml");
+  const sp = [...doc.querySelectorAll("score-part")].find((p) => p.querySelector("part-name")?.textContent.trim() === voce);
+  return [...doc.querySelectorAll(`part[id="${sp.getAttribute("id")}"] > measure`)].flatMap((m) => [...m.querySelectorAll(":scope > note")]
+    .filter((n) => n.querySelector("pitch") && !n.querySelector("chord")).map((n) => ({
+      nome: NOMI[n.querySelector("step").textContent] + SEGNO[String(Number(n.querySelector("alter")?.textContent || 0))],
+      ottava: Number(n.querySelector("octave").textContent), b: Number(m.getAttribute("number")) })));
+}
+const PC_SEGNO = (nome) => pcDi(`${nome.replace("♯", "#").replace("♭", "b")}4`);
+/** Per ogni nome di nota la forma piu' usata (a parita' quella senza alterazione), nell'ordine do..si. */
+function scalaPrevalente(nomi) {
+  const conta = {};
+  for (const n of nomi) { const l = n.replace(/[♯♭]/, ""); (conta[l] ||= {})[n] = (conta[l][n] || 0) + 1; }
+  return ["do", "re", "mi", "fa", "sol", "la", "si"].filter((l) => conta[l]).map((l) =>
+    Object.entries(conta[l]).sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0]);
+}
+const modo = (nomi, finale) => {
+  const pc = [...new Set(nomi.map(PC_SEGNO))];
+  if (pc.length !== 7 || !pc.includes(PC_SEGNO(finale))) return null;
+  return MODI[pc.map((x) => (x - PC_SEGNO(finale) + 12) % 12).sort((a, b) => a - b).join(",")] ?? null;
+};
+const vociDi = (slug) => JSON.parse(leggi(`content/generated/brani/${slug}.json`)).voci.map((v) => v.codice ?? v.voce ?? v.id ?? v);
+
+test("capitolo 17: le regole pure (scala prevalente, modo) dicono quello che dice la pipeline", () => {
+  assert.equal(modo(["re", "mi", "fa", "sol", "la", "si", "do"], "re"), "dorico");
+  assert.equal(modo(["sol", "la", "si♭", "do", "re", "mi", "fa"], "sol"), "dorico");
+  assert.equal(modo(["mi", "fa♯", "sol", "la", "si", "do", "re"], "mi"), "eolio");
+  assert.equal(modo(["re", "mi", "fa", "fa♯", "sol", "la", "si", "do"], "re"), null);
+  assert.deepEqual(scalaPrevalente(["fa", "fa", "fa♯", "sol", "si", "si♭", "re"]), ["re", "fa", "sol", "si"]);
+  // e le scale delle clip del capitolo: ogni modo cambia UNA nota rispetto alla scala di confronto
+  const clip = JSON.parse(leggi("content/teoria/clip/modi-antichi.json")).clip;
+  const nomiMidi = (k) => clip[k].note.map((n) => ["do", "do♯", "re", "mi♭", "mi", "fa", "fa♯", "sol", "la♭", "la", "si♭", "si"][n[2] % 12]);
+  assert.equal(modo(nomiMidi("modo-dorico"), "re"), "dorico");
+  assert.equal(modo(nomiMidi("modo-frigio"), "mi"), "frigio");
+  assert.equal(modo(nomiMidi("mi-minore"), "mi"), "eolio");
+  assert.equal(modo(nomiMidi("modo-lidio"), "fa"), "lidio");
+  assert.equal(modo(nomiMidi("modo-misolidio"), "sol"), "misolidio");
+});
+
+test("capitolo 17: Salve Regina (Josquin), un bemolle, finale sol, mai mib; il tenore usa solo sol la sib do re mi fa = dorico su sol", () => {
+  const slug = "salve-regina-josquin";
+  const r = capitolo("modi-antichi").sezioni.find((s) => s.id === "salve-regina").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "T", battuta: 1 });
+  assert.equal(armatura(slug), -1);
+  const voci = Object.fromEntries(["S", "A", "T", "B"].map((v) => [v, tutteLeNote(slug, v)]));
+  assert.equal(voci.B.at(-1).nome, "sol"); assert.equal(voci.S.at(-1).nome, "sol");
+  const tutte = Object.values(voci).flat().map((n) => n.nome);
+  assert.equal(tutte.filter((n) => n === "mi♭").length, 0, "nessun mi♭ in tutto il brano");
+  assert.ok(tutte.filter((n) => n === "mi").length > 90, "il mi naturale, sempre");
+  assert.deepEqual([...new Set(voci.T.map((n) => n.nome))].sort(), ["do", "fa", "la", "mi", "re", "si♭", "sol"]);
+  assert.equal(modo(voci.T.map((n) => n.nome), "sol"), "dorico");
+  assert.equal(modo(scalaPrevalente(tutte), "sol"), "dorico", "e la scala prevalente di tutto il brano");
+  // le alterazioni delle altre voci alle cadenze: ogni fa# del soprano sale subito al sol
+  const s = voci.S;
+  const faDiesis = s.map((n, i) => [n, s[i + 1]]).filter(([n]) => n.nome === "fa♯");
+  assert.ok(faDiesis.length >= 5);
+  for (const [n, dopo] of faDiesis) assert.equal(`${dopo.nome}${dopo.ottava}`, `sol${n.ottava}`, `b. ${n.b}`);
+  assert.ok(["A", "S"].every((v) => voci[v].some((n) => n.nome === "do♯")), "qualche do# in soprano e contralto");
+  assert.deepEqual(scritte(slug, "T", [1]), ["pausa:2 re4:2«Sal»"]);
+  assert.deepEqual(noteTra(slug, "T", 1, 2).map((n) => n[2]), [62]);
+});
+
+test("capitolo 17: Parce mihi (Morales) bb. 129-131: fa maggiore -> mi; B fa3 -> mi3, S do5 -> si4, A sol# (ultimo accordo maggiore); fa# solo A bb. 100, 130", () => {
+  const slug = "parce-mihi-domine-morales";
+  const r = capitolo("modi-antichi").sezioni.find((s) => s.id === "parce-mihi").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "B", battuta: 129 });
+  assert.doesNotMatch(leggi(`content/player/${slug}/score.musicxml`), /<fifths>\s*-?[1-9]/, "nessuna alterazione in chiave");
+  assert.deepEqual([...new Set(metri(slug, "S").map((x) => x[1]))], ["2/2"]);
+  // le stesse note della figura parce-mihi-cadenza (teoria_figure.PARCE_MIHI_SATB_129_131)
+  // (la figura non mostra le legature di portamento che vengono dalla b. 128 o vanno oltre: qui si tolgono le parentesi)
+  const senzaPortamento = (o) => Object.fromEntries(Object.entries(o).map(([v, r]) => [v, r.replace(/[()]/g, "")]));
+  assert.deepEqual(senzaPortamento(satb(slug, 129)), { S: "do5:1", A: "la4:1~", T: "fa4:2 mi4:4 re4:4", B: "fa3:1" });
+  assert.deepEqual(senzaPortamento(satb(slug, 130)), { S: "si4:1~", A: "la4:2 sol#4:4 fa#4:4", T: "mi4:1~", B: "mi3:1~" });
+  assert.deepEqual(senzaPortamento(satb(slug, 131)), { S: "si4:1", A: "sol#4:1", T: "mi4:1", B: "mi3:1" });
+  assert.equal(triade(Object.values(prime(slug, 129))), "fa maggiore");
+  assert.equal(triade(Object.values(ultime(slug, 131))), "mi maggiore");
+  assert.equal((pcDi("fa3") - pcDi("mi3") + 12) % 12, 1, "il basso scende di un semitono");
+  const voci = Object.fromEntries(["S", "A", "T", "B"].map((v) => [v, tutteLeNote(slug, v)]));
+  assert.ok(Object.values(voci).every((n) => n.at(-1).nome === "mi" || n.at(-1).nome === "sol♯" || n.at(-1).nome === "si"));
+  assert.equal(voci.B.at(-1).nome, "mi", "la finale: mi");
+  const diesis = Object.entries(voci).flatMap(([v, n]) => n.filter((x) => x.nome === "fa♯").map((x) => `${v}${x.b}`));
+  assert.deepEqual(diesis, ["A100", "A130"]);
+  const tutte = Object.values(voci).flat().map((n) => n.nome);
+  assert.equal(modo(scalaPrevalente(tutte), "mi"), "frigio");
+  assert.deepEqual(suonanoNelPlayer(slug, 129), { S: [72], A: [69], T: [65], B: [53] });
+  assert.deepEqual(suonanoNelPlayer(slug, 131), { S: [71], A: [68], T: [64], B: [52] });
+});
+
+test("capitolo 17: Os justi (Bruckner): 71 battute, nessuna alterazione, tutte e 8 le voci finiscono su fa; S1 bb. 4-7 come la figura", () => {
+  const slug = "os-justi-bruckner";
+  const r = capitolo("modi-antichi").sezioni.find((s) => s.id === "os-justi").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S1", battuta: 4 });
+  const xml = leggi(`content/player/${slug}/score.musicxml`);
+  assert.doesNotMatch(xml, /<alter>|<accidental/, "nessuna alterazione accanto alle note");
+  assert.doesNotMatch(xml, /<fifths>\s*-?[1-9]/, "nessuna in chiave");
+  const voci = vociDi(slug);
+  assert.deepEqual(voci, ["S1", "S2", "A1", "A2", "T1", "T2", "B1", "B2"]);
+  const sync = JSON.parse(leggi(`content/player/${slug}/sync.json`)).battute.map((b) => Number(b.numero)).filter(Number.isFinite);
+  assert.equal(Math.max(...sync), 71);
+  for (const v of voci) assert.equal(tutteLeNote(slug, v).at(-1).nome, "fa", v);
+  const tutte = voci.flatMap((v) => tutteLeNote(slug, v).map((n) => n.nome));
+  assert.equal(modo(tutte, "fa"), "lidio");
+  assert.ok(tutte.filter((n) => n === "si").length > 100);
+  // l'«Alleluja» finale (bb. 70-71): tutte le voci cantano le stesse note, all'unisono o all'ottava
+  const fine = voci.map((v) => scritte(slug, v, [70, 71]).join(" ").replace(/«[^»]*»/g, "").split(" ").map((t) => t.split(":")[0].replace(/\d$/, "")).join(" "));
+  assert.equal(new Set(fine).size, 1, fine.join(" | "));
+  // le stesse note della figura os-justi-sapientiam (teoria_figure.OS_JUSTI_SATB_4_7), voce per voce
+  const fig = { S1: ["re5:4. re5:8 re5:2", "si4:2 do5:4 la4:4", "si4:2. do5:4", "la4:2 pausa:2"],
+    A1: ["la4:4. la4:8 la4:2", "sol4:2 mi4:4 mi4:8 la4:8", "la4:4 sol4:8 fa4:8 mi4:8 re4:8 do4:4", "do4:2 pausa:2"],
+    T1: ["fa4:4. fa4:8 fa4:2", "re4:2 do4:4 do4:4", "si3:4. la3:8 sol3:4 sol3:4", "la3:2 do4:2"],
+    B1: ["re3:4. re3:8 re3:2", "sol3:2 la3:4 la3:4", "mi3:2. mi3:4", "fa3:2 fa3:2"] };
+  for (const [v, righe] of Object.entries(fig)) assert.deepEqual(senzaSillabe(scritte(slug, v, [4, 5, 6, 7])).map((x) => x.replace(/[()]/g, "")), righe, v);
+  assert.deepEqual(scritte(slug, "S1", [5, 6, 7]).map((x) => x.match(/«[^»]*»/)[0]), ["«sa»", "«en»", "«am,»"]);
+  const b7 = Object.fromEntries(Object.keys(fig).map((v) => [v, scritte(slug, v, [7])[0].split(" ")[0].split(":")[0].replace(/[()]/g, "")]));
+  assert.equal(triade(Object.values(b7)), "fa maggiore");
+  assert.deepEqual(noteTra(slug, "S1", 5, 7).map((n) => n[2]), [71, 72, 69, 71, 72]);
+});
+
+test("capitolo 17: Veni sponsa Christi (Palestrina) bb. 129-133: fa maggiore col fa naturale, poi do, re, sol; il soprano ha il fa# solo a b. 132, ambito fa4-sol5", () => {
+  const slug = "veni-sponsa-christi-palestrina";
+  const r = capitolo("modi-antichi").sezioni.find((s) => s.id === "veni-sponsa").repertorio;
+  assert.deepEqual({ brano: r.brano, voce: r.voce, battuta: r.battuta }, { brano: slug, voce: "S", battuta: 129 });
+  assert.doesNotMatch(leggi(`content/player/${slug}/score.musicxml`), /<fifths>\s*-?[1-9]/);
+  // le stesse note della figura veni-sponsa-finale (teoria_figure.VENI_SPONSA_SATB_129_133)
+  const fig = { S: ["la4:2 do5:2~", "do5:4 si4:4 la4:2~", "la4:4 sol4:4 sol4:2~", "sol4:2 fa#4:2", "sol4:1"],
+    A: ["do4:1", "fa4:1", "mi4:1", "re4:1", "re4:1"], T: ["la3:2 la3:2", "do4:1~", "do4:2 si3:2", "la3:1", "sol3:1"],
+    B: ["fa3:1~", "fa3:1", "do3:1", "re3:1", "sol3:1"] };
+  for (const [v, righe] of Object.entries(fig)) {
+    // l'ultimo accordo continua, legato, nella b. 134: la figura si ferma alla 133 senza la legatura
+    const r133 = senzaSillabe(scritte(slug, v, [129, 130, 131, 132, 133])).map((x) => x.replace(/[()]/g, ""));
+    assert.deepEqual([...r133.slice(0, 4), r133[4].replace(/~$/, "")], righe, v);
+    if (r133[4].endsWith("~")) assert.equal(senzaSillabe(scritte(slug, v, [134]))[0].split(" ")[0].split(":")[0].replace(/[()]/g, ""), righe[4].split(":")[0], `${v}: la stessa nota nella b. 134`);
+  }
+  assert.equal(triade(Object.values(prime(slug, 129))), "fa maggiore");
+  const s = tutteLeNote(slug, "S");
+  assert.deepEqual(s.filter((n) => n.nome === "fa♯").map((n) => n.b), [132]);
+  assert.ok(s.filter((n) => n.nome === "fa").length >= 10);
+  assert.equal(s.at(-1).nome + s.at(-1).ottava, "sol4", "la finale del soprano");
+  const midi = (n) => PC_SEGNO(n.nome) + 12 * (n.ottava + 1);
+  assert.deepEqual([Math.min(...s.map(midi)), Math.max(...s.map(midi))], [65, 79], "ambito: fa4 - sol5");
+  const tutte = ["S", "A", "T", "B"].flatMap((v) => tutteLeNote(slug, v).map((n) => n.nome));
+  assert.equal(modo(scalaPrevalente(tutte), "sol"), "misolidio");
+  assert.equal(tutteLeNote(slug, "B").at(-1).nome, "sol");
+  assert.deepEqual(suonanoNelPlayer(slug, 129), { S: [69], A: [60], T: [57], B: [53] });
+  assert.deepEqual(suonanoNelPlayer(slug, 133), { S: [67], A: [62], T: [55], B: [55] });
+});

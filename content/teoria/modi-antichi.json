@@ -1,0 +1,286 @@
+{
+  "id": "modi-antichi",
+  "ordine": 17,
+  "prerequisiti": ["scala-maggiore"],
+  "lingua": "it",
+  "titolo": "I modi antichi",
+  "sintesi": "Dorico, frigio, lidio, misolidio: le scale sui tasti bianchi, come suonano accanto al maggiore e al minore, la finale e l'ambito, e perché Palestrina e Josquin suonano diversi.",
+  "descrizione": "Che cosa sono i modi antichi (dorico, frigio, lidio, misolidio), come suonano rispetto alla scala maggiore e minore, che cosa sono la finale e l'ambito, e come riconoscere un modo dalle note di una voce, con la cautela che chiedono la musica ficta e gli studi sui modi: capitolo di teoria musicale per coristi, con ascolti al pianoforte e al coro, figure sul rigo, esempi da Josquin, Morales, Palestrina e Bruckner e un quiz.",
+  "durata_lettura_min": 10,
+  "stato_revisione": "pubblicato",
+  "obiettivi": [
+    "sentire la differenza fra un modo antico e la scala maggiore o minore più vicina;",
+    "riconoscere dorico, frigio, lidio e misolidio dalla nota che li distingue;",
+    "trovare la finale di un brano e l'ambito di una voce;",
+    "parlare di modi con cautela: dire che cosa si vede nelle note, non che cosa pensava il compositore."
+  ],
+  "sezioni": [
+    {
+      "id": "suono",
+      "titolo": "Prima il suono: una scala sui tasti bianchi",
+      "paragrafi": [
+        "Ascolta due scale che partono dal re. La prima usa solo i tasti bianchi del pianoforte: re, mi, fa, sol, la, si, do, re. La seconda è re minore, che hai visto nel capitolo sull'armatura: ha il si♭.",
+        "Cambia una nota sola, il si, eppure la prima scala ha un colore diverso: né maggiore né minore come siamo abituati a sentirli. È il colore di molta musica del Rinascimento, e anche del canto gregoriano."
+      ],
+      "figura": {
+        "id": "dorico-minore",
+        "alt": "Un rigo in chiave di violino con l'indicazione 4/4 e quattro battute di semiminime: due volte la scala da re a re. Nella prima il si è naturale, in rosso; nella seconda c'è un si bemolle, in rosso.",
+        "didascalia": "La scala da re sui tasti bianchi, con il si, e la scala di re minore, con il si♭: cambia solo il sesto grado."
+      },
+      "clip": [
+        { "id": "modo-dorico", "didascalia": "Da re a re sui tasti bianchi." },
+        { "id": "scala-re-minore", "didascalia": "Re minore, con il si♭." }
+      ]
+    },
+    {
+      "id": "che-cosa",
+      "titolo": "Che cos'è un modo: scala, finale, ambito",
+      "paragrafi": [
+        "Prima che maggiore e minore diventassero la regola, la musica si scriveva nei modi. Un modo è una scala, ma non solo: conta anche la finale, la nota su cui la melodia finisce e si posa, e l'ambito, cioè fra quali note si muove la melodia.",
+        "Se parti da re, da mi, da fa o da sol e suoni solo i tasti bianchi, ottieni quattro scale diverse, perché i semitoni (mi-fa e si-do) cadono in punti diversi. Si chiamano modo dorico (da re), frigio (da mi), lidio (da fa) e misolidio (da sol). Nel 1547 il teorico svizzero Glareano ne aggiunse altri due: l'eolio, da la, che è il nostro minore naturale, e lo ionico, da do, che è il nostro maggiore.",
+        "Un modo si può anche spostare su un'altra nota, come una scala maggiore: allora servono alterazioni, in chiave o accanto alle note. Quello che conta è la forma, cioè dove cadono i semitoni rispetto alla finale."
+      ]
+    },
+    {
+      "id": "dorico",
+      "titolo": "Il dorico: un minore con il sesto grado alto",
+      "paragrafi": [
+        "Il dorico somiglia al minore: la terza sopra la finale è minore. La differenza è il sesto grado, più alto di un semitono: da re, il si invece del si♭.",
+        "Nel canto e nella polifonia questo sesto grado alto dà alla musica un colore più chiaro del minore, un po' sospeso."
+      ]
+    },
+    {
+      "id": "salve-regina",
+      "titolo": "Il tenore del Salve Regina di Josquin",
+      "paragrafi": [
+        "Il Salve Regina a quattro voci di Josquin ha un bemolle in chiave e finisce su sol. Con un bemolle in chiave, un brano che finisce su sol fa pensare a sol minore. Ma sol minore avrebbe due bemolli, il si♭ e il mi♭: qui il mi resta naturale.",
+        "Sol, la, si♭, do, re, mi, fa: è la forma del dorico, spostata da re a sol con un bemolle in chiave."
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio il brano finisce su sol (l'ultima nota del basso e del soprano). In tutto il brano non c'è un solo mi♭: il mi è sempre naturale. Il tenore, dall'inizio alla fine, usa solo sette note, sol, la, si♭, do, re, mi, fa, senza nessuna alterazione accanto alle note: messe in fila a partire dal sol formano la scala del dorico. Le altre voci hanno in più qualche fa♯ e qualche do♯, scritti alle cadenze: ogni fa♯ del soprano sale subito al sol.",
+        "brano": "salve-regina-josquin",
+        "voce": "T",
+        "battuta": 1
+      }
+    },
+    {
+      "id": "frigio",
+      "titolo": "Il frigio: il semitono sopra la finale",
+      "paragrafi": [
+        "Il frigio parte da mi: mi, fa, sol, la, si, do, re. Anche lui ha la terza minore, come il minore; ma la seconda nota è a un semitono dalla finale. Nel mi minore c'è il fa♯; nel frigio il fa naturale, un semitono sopra il mi.",
+        "Per questo nel frigio la melodia arriva spesso alla finale scendendo di un semitono, da fa a mi: un passo scuro e intenso, che si riconosce subito."
+      ],
+      "figura": {
+        "id": "frigio-minore",
+        "alt": "Un rigo in chiave di violino con l'indicazione 4/4 e quattro battute di semiminime: due volte la scala da mi a mi. Nella prima il fa è naturale, in rosso; nella seconda c'è un fa diesis, in rosso.",
+        "didascalia": "La scala da mi sui tasti bianchi, con il fa, e la scala di mi minore, con il fa♯: cambia solo il secondo grado."
+      },
+      "clip": [
+        { "id": "modo-frigio", "didascalia": "Da mi a mi sui tasti bianchi: il frigio." },
+        { "id": "mi-minore", "didascalia": "Mi minore, con il fa♯." }
+      ]
+    },
+    {
+      "id": "parce-mihi",
+      "titolo": "La fine di Parce mihi Domine",
+      "paragrafi": [
+        "Parce mihi Domine di Cristóbal de Morales non ha alterazioni in chiave e finisce su mi. Le note che usa sono quelle dei tasti bianchi: il fa è naturale quasi sempre, il fa♯ compare solo due volte. Sui tasti bianchi, con la finale mi, è la forma del frigio.",
+        "Ascolta la fine: l'accordo di fa maggiore, poi l'accordo sul mi. Il basso scende da fa a mi, un semitono, e il soprano scende da do a si."
+      ],
+      "figura": {
+        "id": "parce-mihi-cadenza",
+        "alt": "Quattro righi con l'indicazione 2/2 e tre battute di semibrevi, molte legate. In rosso il do del soprano e il fa del basso nella prima battuta, il si del soprano e il mi del basso nella seconda. Nella seconda battuta il contralto canta un sol diesis e un fa diesis.",
+        "didascalia": "Parce mihi Domine, le quattro voci, battute 129-131: fa maggiore, poi l'accordo sulla finale mi."
+      },
+      "clip": [
+        { "id": "parce-mihi-cadenza", "didascalia": "Parce mihi Domine, battute 129-131." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 129 il basso canta fa, il tenore fa, il contralto la e il soprano do: l'accordo di fa maggiore. Alla battuta 130 il basso scende di un semitono al mi, la finale, e il soprano dal do al si; il contralto canta sol♯ e fa♯ e chiude sul sol♯, così l'ultimo accordo, mi, sol♯, si, è maggiore. Chiudere su un accordo maggiore era un uso comune in quell'epoca. In tutto il brano il fa♯ compare solo due volte, al contralto (battute 100 e 130).",
+        "brano": "parce-mihi-domine-morales",
+        "voce": "B",
+        "battuta": 129
+      }
+    },
+    {
+      "id": "lidio",
+      "titolo": "Il lidio: il quarto grado alto",
+      "paragrafi": [
+        "Il lidio parte da fa: fa, sol, la, si, do, re, mi. Somiglia al fa maggiore, ma il quarto grado è più alto di un semitono: il si invece del si♭. Fra fa e si ci sono tre toni interi, un intervallo che i cantori chiamavano tritono e che si cantava con cautela.",
+        "Nella polifonia del Cinquecento il lidio puro è raro: spesso al posto del si compare il si♭, e allora la scala diventa quella di fa maggiore."
+      ],
+      "figura": {
+        "id": "lidio-maggiore",
+        "alt": "Un rigo in chiave di violino con l'indicazione 4/4 e quattro battute di semiminime: due volte la scala da fa a fa. Nella prima il si è naturale, in rosso; nella seconda c'è un si bemolle, in rosso.",
+        "didascalia": "La scala da fa sui tasti bianchi, con il si, e la scala di fa maggiore, con il si♭: cambia solo il quarto grado."
+      },
+      "clip": [
+        { "id": "modo-lidio", "didascalia": "Da fa a fa sui tasti bianchi: il lidio." },
+        { "id": "scala-fa-su", "didascalia": "Fa maggiore, con il si♭." }
+      ]
+    },
+    {
+      "id": "os-justi",
+      "titolo": "Os justi di Bruckner: nessuna alterazione",
+      "paragrafi": [
+        "Un esempio chiaro di scala lidia non viene dal Rinascimento ma dall'Ottocento: Os justi di Anton Bruckner, del 1879, a otto voci. Nelle sue 71 battute non c'è una sola alterazione, né in chiave né accanto alle note, e tutte le otto voci finiscono su fa.",
+        "Le note sono dunque quelle dei tasti bianchi, con la finale fa: il si è sempre naturale, e la musica suona lidia."
+      ],
+      "figura": {
+        "id": "os-justi-sapientiam",
+        "alt": "Quattro righi con il segno del tempo tagliato e quattro battute, senza alterazioni. In rosso il si del primo soprano nella seconda e nella terza battuta e il si del primo tenore nella terza. Nell'ultima battuta soprano e contralto hanno una minima e una pausa.",
+        "didascalia": "Os justi, primo soprano, primo contralto, primo tenore e primo basso, battute 4-7: «(me-di)-ta-bi-tur sa-pi-en-ti-am»."
+      },
+      "clip": [
+        { "id": "os-justi-sapientiam", "didascalia": "Os justi, battute 4-7: il si sempre naturale, poi l'accordo di fa." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio, alla battuta 5 su «sa-» il primo soprano canta un si naturale, e alla battuta 6 di nuovo, su «-en-»; alla battuta 7, su «-am», la frase si posa sull'accordo di fa. In tutto il brano non c'è un si♭: il si è sempre naturale. Le ultime due battute sono un «Alleluja» cantato all'unisono e all'ottava, che finisce su fa in tutte le voci.",
+        "brano": "os-justi-bruckner",
+        "voce": "S1",
+        "battuta": 4
+      }
+    },
+    {
+      "id": "misolidio",
+      "titolo": "Il misolidio: il settimo grado basso",
+      "paragrafi": [
+        "Il misolidio parte da sol: sol, la, si, do, re, mi, fa. Somiglia al sol maggiore, ma il settimo grado è più basso di un semitono: il fa invece del fa♯. Non c'è la sensibile, il semitono che spinge verso la finale.",
+        "Per questo alle cadenze la sensibile spesso si aggiunge: il fa diventa fa♯ appena prima del sol. Il resto del brano resta sul fa naturale."
+      ],
+      "figura": {
+        "id": "misolidio-maggiore",
+        "alt": "Un rigo in chiave di violino con l'indicazione 4/4 e quattro battute di semiminime: due volte la scala da sol a sol. Nella prima il fa è naturale, in rosso; nella seconda c'è un fa diesis, in rosso.",
+        "didascalia": "La scala da sol sui tasti bianchi, con il fa, e la scala di sol maggiore, con il fa♯: cambia solo il settimo grado."
+      },
+      "clip": [
+        { "id": "modo-misolidio", "didascalia": "Da sol a sol sui tasti bianchi: il misolidio." },
+        { "id": "scala-sol-su", "didascalia": "Sol maggiore, con il fa♯." }
+      ]
+    },
+    {
+      "id": "veni-sponsa",
+      "titolo": "La fine di Veni sponsa Christi",
+      "paragrafi": [
+        "Veni sponsa Christi di Palestrina non ha alterazioni in chiave e finisce su sol. Il fa naturale è molto più frequente del fa♯: è la forma del misolidio. Nelle ultime battute il basso canta fa, do, re e sol: prima un accordo di fa maggiore, con il fa naturale, poi la cadenza su sol, dove il soprano canta il suo unico fa♯."
+      ],
+      "figura": {
+        "id": "veni-sponsa-finale",
+        "alt": "Quattro righi con l'indicazione 4/4 e cinque battute, con molte note lunghe e legate. In rosso il fa del basso nelle prime due battute e il fa del contralto nella seconda. Nella quarta battuta il soprano canta sol e fa diesis, nell'ultima tutte le voci tengono una semibreve.",
+        "didascalia": "Veni sponsa Christi, le quattro voci, battute 129-133: fa maggiore, do, re, poi la finale sol."
+      },
+      "clip": [
+        { "id": "veni-sponsa-finale", "didascalia": "Veni sponsa Christi, battute 129-133." }
+      ],
+      "repertorio": {
+        "titolo": "Nel repertorio",
+        "testo": "Nella nostra edizione di studio il soprano finisce sul sol e canta il fa♯ una volta sola in tutto il brano, alla battuta 132, appena prima della finale; per il resto canta il fa naturale. Alle battute 129 e 130 il basso tiene il fa, la nota che il misolidio ha e il sol maggiore no. L'ambito del soprano va dal fa, un tono sotto la finale, al sol un'ottava sopra la finale.",
+        "brano": "veni-sponsa-christi-palestrina",
+        "voce": "S",
+        "battuta": 129
+      }
+    },
+    {
+      "id": "cautela",
+      "titolo": "Una cautela: musica ficta e modi",
+      "paragrafi": [
+        "Nel Rinascimento molte alterazioni non si scrivevano: i cantori sapevano dove alzare o abbassare una nota, soprattutto alle cadenze. Si chiama musica ficta. Le edizioni moderne la scrivono, accanto o sopra le note, ma non tutti gli editori fanno le stesse scelte. Per questo, per riconoscere un modo, conviene guardare la scala che una voce usa più spesso e la finale, non ogni singola alterazione.",
+        "Sui modi gli studiosi discutono ancora: come li pensavano i compositori, quanti erano (otto prima di Glareano, dodici dopo), se un brano polifonico sia davvero «in» un modo. In questo capitolo diciamo solo quello che si vede nelle note della nostra edizione: quali note usa una voce, su che nota finisce il brano, e quindi a quale scala somiglia. Dire «questa voce usa la scala dorica» è un fatto; dire che il compositore voleva il dorico non lo è."
+      ]
+    },
+    {
+      "id": "allenarsi",
+      "titolo": "Come ti alleni",
+      "paragrafi": [
+        "Sulla tastiera di allenamento suona solo i tasti bianchi partendo dal re, poi dal mi, dal fa e dal sol. Ogni volta canta la scala e cerca la nota che la distingue: il si nel dorico, il fa nel frigio, il si nel lidio, il fa nel misolidio.",
+        "Nei brani del Rinascimento che studi, guarda l'ultima nota del basso: è la finale. Poi guarda le alterazioni che tornano spesso e quelle che compaiono solo alle cadenze. Quando la tua parte canta la nota che distingue il modo, come il si naturale nel dorico o il fa nel frigio, non correggerla verso la scala maggiore o minore che ti è più familiare.",
+        "Il quiz qui sotto ti aiuta a fissare tutto. Le risposte sbagliate non tolgono niente: leggi la spiegazione e riprova quando vuoi."
+      ],
+      "link": { "testo": "Apri la tastiera di allenamento", "href": "/teoria/strumento/" }
+    }
+  ],
+  "domande": [
+    {
+      "id": "che-cos-e", "tipo": "scelta", "livello": 1,
+      "testo": "Che cos'è la finale di un modo?",
+      "opzioni": ["La nota su cui la melodia finisce e si posa", "L'ultima battuta del brano", "La nota più acuta della voce", "La cadenza perfetta"],
+      "giusta": 0,
+      "spiegazione": "La finale è la nota di arrivo: nel dorico re, nel frigio mi, nel lidio fa, nel misolidio sol (se il modo non è spostato)."
+    },
+    {
+      "id": "da-re", "tipo": "scelta", "livello": 1,
+      "testo": "Se suoni solo i tasti bianchi partendo dal re, che modo ottieni?",
+      "opzioni": ["Il dorico", "Il frigio", "Il lidio", "Il misolidio"],
+      "giusta": 0,
+      "spiegazione": "Da re il dorico, da mi il frigio, da fa il lidio, da sol il misolidio."
+    },
+    {
+      "id": "ascolta-dorico", "tipo": "ascolto", "livello": 1,
+      "testo": "Ascolta le due scale da re, A e poi B. Quale usa solo i tasti bianchi, cioè il dorico?",
+      "clip": ["scala-re-minore", "modo-dorico"],
+      "opzioni": ["A", "B"],
+      "giusta": 1, "fisse": true,
+      "spiegazione": "La B ha il si naturale: è il dorico. La A ha il si♭: è re minore."
+    },
+    {
+      "id": "ambito", "tipo": "scelta", "livello": 2,
+      "testo": "Che cos'è l'ambito di una melodia?",
+      "opzioni": ["Lo spazio fra la sua nota più grave e la più acuta", "Il suo tempo", "La sua prima nota", "Il numero di battute"],
+      "giusta": 0,
+      "spiegazione": "L'ambito dice fra quali note si muove la melodia: per esempio dal fa al sol un'ottava sopra la finale."
+    },
+    {
+      "id": "frigio-nota", "tipo": "scelta", "livello": 2,
+      "testo": "Che cosa distingue il frigio (da mi) dal mi minore?",
+      "opzioni": ["Il fa naturale, un semitono sopra la finale", "Il sol♯", "Il do♯", "Il si♭"],
+      "giusta": 0,
+      "spiegazione": "Il mi minore ha il fa♯; il frigio il fa naturale, a un semitono dalla finale."
+    },
+    {
+      "id": "ascolta-frigio", "tipo": "ascolto", "livello": 2,
+      "testo": "Ascolta le due scale da mi, A e poi B. Quale è il frigio?",
+      "clip": ["modo-frigio", "mi-minore"],
+      "opzioni": ["A", "B"],
+      "giusta": 0, "fisse": true,
+      "spiegazione": "La A, con il fa naturale: il secondo passo è un semitono. La B è mi minore, con il fa♯."
+    },
+    {
+      "id": "misolidio-nota", "tipo": "scelta", "livello": 2,
+      "testo": "Il misolidio da sol somiglia al sol maggiore. Che nota cambia?",
+      "opzioni": ["Il settimo grado: fa invece di fa♯", "Il terzo grado: si♭ invece di si", "Il quarto grado: do♯ invece di do", "Nessuna"],
+      "giusta": 0,
+      "spiegazione": "Nel misolidio il settimo grado è basso: manca la sensibile, che spesso si aggiunge solo alle cadenze."
+    },
+    {
+      "id": "salve-regina", "tipo": "scelta", "livello": 3,
+      "testo": "Un brano ha un bemolle in chiave, finisce su sol e non ha mai il mi♭. A che scala somiglia?",
+      "opzioni": ["Al dorico spostato su sol", "A sol minore", "A fa maggiore", "Al frigio"],
+      "giusta": 0,
+      "spiegazione": "Sol, la, si♭, do, re, mi, fa: la terza minore con il sesto grado alto. Sol minore avrebbe anche il mi♭. È il caso del Salve Regina di Josquin."
+    },
+    {
+      "id": "os-justi", "tipo": "scelta", "livello": 3,
+      "testo": "Os justi di Bruckner non ha alterazioni e finisce su fa. Quale nota lo fa suonare lidio invece che fa maggiore?",
+      "opzioni": ["Il si naturale", "Il mi naturale", "Il do", "Il fa"],
+      "giusta": 0,
+      "spiegazione": "Fa maggiore ha il si♭; con il si naturale, da fa, la scala è quella del lidio."
+    },
+    {
+      "id": "ficta", "tipo": "scelta", "livello": 3,
+      "testo": "In un brano del Cinquecento il fa♯ compare solo alle cadenze, prima del sol. Che cosa ne puoi dire?",
+      "opzioni": ["È un'alterazione di cadenza (musica ficta): la scala di fondo ha il fa naturale", "Il brano è in sol maggiore", "È un errore di stampa", "Il brano modula ogni volta"],
+      "giusta": 0,
+      "spiegazione": "Le alterazioni di cadenza non cambiano la scala di fondo: per riconoscere il modo guarda le note più frequenti e la finale."
+    },
+    {
+      "id": "cautela", "tipo": "scelta", "livello": 3,
+      "testo": "Quale di queste frasi si può verificare sulle note?",
+      "opzioni": ["«Questa voce usa la scala del dorico e il brano finisce su re»", "«Il compositore voleva esprimere tristezza con il dorico»", "«Il compositore pensava in modo dorico»", "«Il dorico era il modo preferito del compositore»"],
+      "giusta": 0,
+      "spiegazione": "Le note dicono quale scala usa una voce e su che nota finisce il brano; le intenzioni del compositore non si leggono nelle note."
+    }
+  ]
+}
